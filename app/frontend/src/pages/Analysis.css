@@ -148,11 +148,30 @@
   font-weight: 500;
   letter-spacing: -0.035em;
 }
+.analysis-chart-range {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid #34363c;
+  border-radius: 9px;
+  background: #1b1c20;
+}
+.analysis-chart-range button {
+  min-height: 34px;
+  padding-inline: 11px;
+  color: #a5a9b2;
+  font-size: 12px;
+}
+.analysis-chart-range button[aria-pressed="true"] {
+  color: #f0f0f2;
+  background: #303138;
+}
 .analysis-legend {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
+  justify-content: flex-start;
   gap: 16px;
+  margin: 0 0 16px;
 }
 .analysis-legend span {
   display: inline-flex;
@@ -178,7 +197,7 @@
 }
 .analysis-chart-body {
   height: 315px;
-  margin: 21px 0 16px -6px;
+  margin: 21px 0 12px -6px;
 }
 .analysis-chart-body .empty-state {
   height: 100%;
@@ -378,6 +397,12 @@
   .analysis-chart-heading {
     align-items: flex-start;
     flex-direction: column;
+  }
+  .analysis-chart-actions {
+    max-width: 100%;
+  }
+  .analysis-chart-range {
+    flex-wrap: wrap;
   }
   .analysis-legend {
     justify-content: flex-start;

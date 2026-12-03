@@ -2,9 +2,8 @@ import { useMemo, useState } from "react";
 import { ArrowDownToLine, ArrowUpRight, Check, RefreshCw } from "lucide-react";
 import {
   Area,
+  AreaChart,
   CartesianGrid,
-  ComposedChart,
-  Line,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -30,6 +29,7 @@ interface AnalysisProps {
 }
 
 const HOURS = [18, 19, 20, 21, 22, 23];
+type ChartPeriod = "all" | "early" | "late";
 
 function initialStation() {
   try {
@@ -44,6 +44,7 @@ function initialStation() {
 
 export function Analysis({ date, rows, loading, error, retry }: AnalysisProps) {
   const [stationId, setStationId] = useState(initialStation);
+  const [chartPeriod, setChartPeriod] = useState<ChartPeriod>("all");
   const station = STATIONS.find((item) => item.id === stationId) ?? STATIONS[0];
   const stationRows = useMemo(
     () =>
@@ -85,6 +86,13 @@ export function Analysis({ date, rows, loading, error, retry }: AnalysisProps) {
   );
 
   const coverage = hourly.filter((row) => row.complete).length;
+  const chartRows = hourly.filter((row) =>
+    chartPeriod === "all"
+      ? true
+      : chartPeriod === "early"
+        ? row.hour <= 20
+        : row.hour >= 21,
+  );
   const isReady = !loading && !error && !!date;
   const entryTotal = isReady
     ? completeTotal(stationRows, "origin_count")
@@ -207,19 +215,25 @@ export function Analysis({ date, rows, loading, error, retry }: AnalysisProps) {
                 <div className="eyebrow">HOURLY FLOW</div>
                 <h2>逐時人流</h2>
               </div>
-              <div className="analysis-legend">
-                <span>
-                  <i className="legend-origin" />
-                  起站人次
-                </span>
-                <span>
-                  <i className="legend-destination" />
-                  目的站人次（同來源時段）
-                </span>
-                <span>
-                  <i className="legend-baseline" />
-                  一般日起站基準
-                </span>
+              <div className="analysis-chart-actions">
+                <div className="analysis-chart-range" role="group" aria-label="選擇圖表時段">
+                  {([
+                    ["all", "全部"],
+                    ["early", "18–20 時"],
+                    ["late", "21–23 時"],
+                  ] as const).map(([value, label]) => (
+                    <Button
+                      key={value}
+                      type="button"
+                      variant={chartPeriod === value ? "secondary" : "ghost"}
+                      size="sm"
+                      aria-pressed={chartPeriod === value}
+                      onClick={() => setChartPeriod(value)}
+                    >
+                      {label}
+                    </Button>
+                  ))}
+                </div>
               </div>
             </div>
             <div className="analysis-chart-body">
@@ -236,8 +250,8 @@ export function Analysis({ date, rows, loading, error, retry }: AnalysisProps) {
                 </div>
               ) : (
                 <ResponsiveContainer width="100%" height="100%" minHeight={270}>
-                  <ComposedChart
-                    data={hourly}
+                  <AreaChart
+                    data={chartRows}
                     margin={{ top: 16, right: 14, left: 2, bottom: 6 }}
                     accessibilityLayer
                   >
@@ -252,13 +266,23 @@ export function Analysis({ date, rows, loading, error, retry }: AnalysisProps) {
                         <stop
                           offset="0%"
                           stopColor="#e7e5e4"
-                          stopOpacity={0.22}
+                          stopOpacity={0.3}
                         />
                         <stop
                           offset="100%"
                           stopColor="#e7e5e4"
-                          stopOpacity={0.01}
+                          stopOpacity={0.02}
                         />
+                      </linearGradient>
+                      <linearGradient
+                        id="destination-flow-fill"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop offset="0%" stopColor="#91a4b8" stopOpacity={0.32} />
+                        <stop offset="100%" stopColor="#91a4b8" stopOpacity={0.02} />
                       </linearGradient>
                     </defs>
                     <CartesianGrid
@@ -306,11 +330,21 @@ export function Analysis({ date, rows, loading, error, retry }: AnalysisProps) {
                       }
                     />
                     <Area
-                      type="linear"
+                      type="monotone"
+                      dataKey="destination"
+                      name="目的站人次（同來源時段）"
+                      stroke="#91a4b8"
+                      strokeWidth={2}
+                      fill="url(#destination-flow-fill)"
+                      connectNulls={false}
+                      isAnimationActive={false}
+                    />
+                    <Area
+                      type="monotone"
                       dataKey="origin"
                       name="起站人次"
                       stroke="#ecebea"
-                      strokeWidth={2.3}
+                      strokeWidth={2.4}
                       fill="url(#origin-flow-fill)"
                       connectNulls={false}
                       isAnimationActive={false}
@@ -321,35 +355,30 @@ export function Analysis({ date, rows, loading, error, retry }: AnalysisProps) {
                         strokeWidth: 2,
                       }}
                     />
-                    <Line
-                      type="linear"
-                      dataKey="destination"
-                      name="目的站人次（同來源時段）"
-                      stroke="#8d939d"
-                      strokeWidth={1.8}
-                      dot={{ r: 2.5, fill: "#8d939d", strokeWidth: 0 }}
-                      connectNulls={false}
-                      isAnimationActive={false}
-                    />
-                    <Line
-                      type="linear"
+                    <Area
+                      type="monotone"
                       dataKey="baseline"
                       name="一般日起站基準"
                       stroke="#74706a"
                       strokeWidth={1.6}
                       strokeDasharray="5 5"
-                      dot={false}
+                      fill="none"
                       connectNulls={false}
                       isAnimationActive={false}
                     />
-                  </ComposedChart>
+                  </AreaChart>
                 </ResponsiveContainer>
               )}
+            </div>
+            <div className="analysis-legend" aria-label="圖表圖例">
+              <span><i className="legend-origin" />起站人次</span>
+              <span><i className="legend-destination" />目的站人次（同來源時段）</span>
+              <span><i className="legend-baseline" />一般日起站基準</span>
             </div>
             <p className="analysis-chart-note">
               目的站人次沿用原始 OD
               的來源時段，尚不能解讀為實際出站小時。一般日基準採既有資料的 28
-              日比較設定；缺值保留空白。
+              日比較設定；缺值保留空白。曲線只連接逐時數值，並非分鐘人流。
             </p>
           </section>
 
