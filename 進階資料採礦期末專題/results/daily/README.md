@@ -22,3 +22,7 @@ python extension/verify_daily.py
 ```
 
 逐筆預設重建示範日。若已取得全季清理後的起迄站資料，執行 `python extension/daily_ticks.py --all` 後再執行 `python extension/audit_ticks.py`。
+
+## 大稻埕煙火案例
+
+另跑 `python extension/event_case.py`。僅取 2025–2026 夏季六個施放日的北門、大橋頭、雙連、民權西路，18–23 時共 144 筆，與原專案逐筆核對。fireworks_counts.csv 列出各站每小時偏高的場數。它描述這四站的活動時段，不能據此推論因果。
