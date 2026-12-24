@@ -36,6 +36,7 @@ jobs:
         run: |
           mkdir -p '統計實務/app/frontend/dist/stations'
           cp '進階資料採礦期末專題/output/stations/index.html' '統計實務/app/frontend/dist/stations/index.html'
+          cp -R '進階資料採礦期末專題/output/stations/figures' '統計實務/app/frontend/dist/stations/'
       - uses: actions/upload-pages-artifact@v4
         with:
           path: 統計實務/app/frontend/dist
