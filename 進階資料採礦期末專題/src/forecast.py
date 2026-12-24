@@ -20,7 +20,9 @@ def poisson(df, y, train):
         x[name]=df[name].fillna(0).clip(-2,2)
         x[name+'_NA']=df[name].isna().astype(float)
     x['weekend']=df.weekday.isin([0,6]).astype(float)
-    x=pd.concat([x,pd.get_dummies(df.target_hour,prefix='hour',dtype=float)],axis=1)
+    indicators=pd.get_dummies(df.target_hour,prefix='hour',dtype=float)
+    known=[f'hour_{h}' for h in sorted(df.loc[train,'target_hour'].unique())]
+    x=pd.concat([x,indicators[known]],axis=1)
     model=PoissonRegressor(alpha=0.001, solver='lbfgs',max_iter=250,tol=1e-7)
     model.fit(x[train],y[train]/exposure[train],sample_weight=exposure[train])
     mu=model.predict(x)*exposure

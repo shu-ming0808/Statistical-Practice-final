@@ -1,0 +1,13 @@
+﻿period,scope,keys,strata,hits,eligible_hits,kept,rate_direction,rate_control,rd
+autumn,all,station+target_hour+weekend,3030,14260,14260,1.000000,0.314656,0.048658,0.265998
+autumn,all,station+target_hour+weekend+level,5841,11964,14260,0.838990,0.261953,0.150716,0.111236
+autumn,unordered_hit,station+target_hour+weekend,1572,7604,14260,0.533240,0.299842,0.206374,0.093468
+autumn,unordered_hit,station+target_hour+weekend+level,1526,3280,14260,0.230014,0.274695,0.233892,0.040803
+summer,all,station+target_hour+weekend,2694,10972,10972,1.000000,0.301039,0.048643,0.252396
+summer,all,station+target_hour+weekend+level,4776,9847,10972,0.897466,0.271453,0.144310,0.127143
+summer,unordered_hit,station+target_hour+weekend,1422,6216,10972,0.566533,0.293115,0.241724,0.051390
+summer,unordered_hit,station+target_hour+weekend+level,1339,3029,10972,0.276066,0.265434,0.239656,0.025779
+validation,all,station+target_hour+weekend,1729,4468,4468,1.000000,0.265891,0.042874,0.223017
+validation,all,station+target_hour+weekend+level,2339,3952,4468,0.884512,0.231781,0.120510,0.111271
+validation,unordered_hit,station+target_hour+weekend,605,1856,4468,0.415398,0.248384,0.236932,0.011452
+validation,unordered_hit,station+target_hour+weekend+level,473,973,4468,0.217771,0.235355,0.223981,0.011374

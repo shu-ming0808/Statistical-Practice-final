@@ -10,8 +10,6 @@ import duckdb
 import numpy as np
 import pandas as pd
 
-
-
 from networks import PROJECT, sql_path
 BASE = [
     "station_id", "target_hour", "weekday", "month", "observed_count",
@@ -228,9 +226,10 @@ def make_features(con):
     frame['target_high'] = events[d,target_h,s]  # evaluation only
     train = (frame.split == 'train').to_numpy()
     # Placebo directions: Bernoulli rate among unordered hits per station/rank, learned on train only.
-    rng = np.random.default_rng(42)
     groups['placebo'] = []
     for i, (a,b) in enumerate(zip(groups['unordered'],groups['ordered'])):
+        # Separate RNGs by rank so that appending future dates cannot change training draws.
+        rng = np.random.default_rng([42, i])
         active = frame[a].to_numpy()==1
         valid = train & active
         hits = np.bincount(s[valid], minlength=len(stations))
@@ -280,4 +279,3 @@ if __name__ == '__main__':
         files.append(PROJECT/'inputs/new.parquet')
     prepare(con,files)
     make_features(con)
-

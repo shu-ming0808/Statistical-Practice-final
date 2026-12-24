@@ -1,0 +1,100 @@
+{
+  "measure": "monthly mean across observed hours of log1p(actual physical-station origin count) minus log1p(prior-date median baseline)",
+  "spatial_unit": "physical station; line-specific 板橋 labels aggregated",
+  "weights": "directed 5-nearest physical station centers, row-standardized",
+  "coordinate_source": "https://data.taipei/dataset/detail?id=cfa4778c-62c1-497b-b704-756231de348b",
+  "permutations": 999,
+  "seed": 42,
+  "null_hypothesis": "monthly station deviations are exchangeable over fixed geographic locations",
+  "results": [
+    {
+      "month": "2025-07",
+      "physical_stations": 118,
+      "hourly_bins_per_station_min": 525,
+      "hourly_bins_per_station_max": 525,
+      "moran_i": 0.234594,
+      "expected_null": -0.008547008547008548,
+      "null_mean": -0.010677,
+      "null_sd": 0.05132,
+      "p_positive": 0.001,
+      "p_two_sided": 0.001
+    },
+    {
+      "month": "2025-08",
+      "physical_stations": 118,
+      "hourly_bins_per_station_min": 651,
+      "hourly_bins_per_station_max": 651,
+      "moran_i": 0.162777,
+      "expected_null": -0.008547008547008548,
+      "null_mean": -0.009462,
+      "null_sd": 0.054854,
+      "p_positive": 0.002,
+      "p_two_sided": 0.002
+    },
+    {
+      "month": "2026-07",
+      "physical_stations": 118,
+      "hourly_bins_per_station_min": 525,
+      "hourly_bins_per_station_max": 525,
+      "moran_i": -0.063907,
+      "expected_null": -0.008547008547008548,
+      "null_mean": -0.007304,
+      "null_sd": 0.055071,
+      "p_positive": 0.851,
+      "p_two_sided": 0.305
+    },
+    {
+      "month": "2026-08",
+      "physical_stations": 118,
+      "hourly_bins_per_station_min": 651,
+      "hourly_bins_per_station_max": 651,
+      "moran_i": 0.105157,
+      "expected_null": -0.008547008547008548,
+      "null_mean": -0.009276,
+      "null_sd": 0.051727,
+      "p_positive": 0.014,
+      "p_two_sided": 0.024
+    },
+    {
+      "month": "2026-09",
+      "physical_stations": 118,
+      "hourly_bins_per_station_min": 630,
+      "hourly_bins_per_station_max": 630,
+      "moran_i": 0.134616,
+      "expected_null": -0.008547008547008548,
+      "null_mean": -0.009353,
+      "null_sd": 0.055084,
+      "p_positive": 0.01,
+      "p_two_sided": 0.012
+    },
+    {
+      "month": "2026-10",
+      "physical_stations": 118,
+      "hourly_bins_per_station_min": 651,
+      "hourly_bins_per_station_max": 651,
+      "moran_i": 0.478802,
+      "expected_null": -0.008547008547008548,
+      "null_mean": -0.006616,
+      "null_sd": 0.054959,
+      "p_positive": 0.001,
+      "p_two_sided": 0.001
+    },
+    {
+      "month": "2026-11",
+      "physical_stations": 118,
+      "hourly_bins_per_station_min": 630,
+      "hourly_bins_per_station_max": 630,
+      "moran_i": 0.098397,
+      "expected_null": -0.008547008547008548,
+      "null_mean": -0.008658,
+      "null_sd": 0.051645,
+      "p_positive": 0.03,
+      "p_two_sided": 0.046
+    }
+  ],
+  "notes": [
+    "This is a monthly spatial autocorrelation test, not proof of causes or a prediction score.",
+    "Only stations matched to official entrance coordinates and present in training are included.",
+    "Entrance-coordinate centroids approximate stations; the network is geographic distance, not rail or OD connectivity."
+  ]
+}
