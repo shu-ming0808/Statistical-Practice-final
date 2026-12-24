@@ -1,6 +1,7 @@
 import React,{useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import data from './data.json'
+import Spatial from './Spatial.jsx'
 
 const {stops,links,hours,real,pred,scores}=data
 const names=stops.map(x=>x[0]), dates=[...new Set(hours.map(x=>x[0]))]
@@ -12,7 +13,7 @@ const xx=stops.map(d=>d[2]*Math.cos(25*Math.PI/180)), yy=stops.map(d=>d[1])
 const xmin=Math.min(...xx),ymax=Math.max(...yy)
 const scale=Math.min(500/(Math.max(...xx)-xmin),482/(ymax-Math.min(...yy)))
 const coords=stops.map((s,i)=>[300+(xx[i]-(Math.max(...xx)+xmin)/2)*scale,273-(yy[i]-(ymax+Math.min(...yy))/2)*scale])
-const labels={'淡水':[13,1],'新北投':[10,-10],'南港展覽館':[10,5],'動物園':[10,15],'新店':[10,12],'頂埔':[12,16],'迴龍':[-11,-8],'蘆洲':[-12,-13],'新北產業園區':[-14,-8],'廣慈/奉天宮':[12,7],'內湖':[5,-16],'板橋':[-13,-6]}
+const labels={'淡水':[13,1],'新北投':[10,-10],'南港展覽館':[1,21],'動物園':[10,15],'新店':[10,12],'頂埔':[12,16],'迴龍':[-11,-8],'蘆洲':[-12,-13],'新北產業園區':[-14,-8],'廣慈/奉天宮':[12,7],'內湖':[5,-16],'板橋':[-13,-6]}
 const color=(v,mode)=>mode===2?(v<0?'#bf562a':v>0?'#336ba8':'#a3adad'):mode===1?'#346798':'#006754'
 const radius=(v,mode)=>2.6+Math.min(7,Math.sqrt(Math.abs(v))*(mode===2 ? .24 : .066))
 function MapPanel({time,site,select,mode,change}){
@@ -33,7 +34,7 @@ function MapPanel({time,site,select,mode,change}){
    {links.map(([l,a,b])=><line key={l+a+'-'+b} x1={coords[a][0]} y1={coords[a][1]} x2={coords[b][0]} y2={coords[b][1]} stroke={palette[l]} strokeWidth={2.9/z} opacity=".78" strokeLinecap="round"/>)}
    {Object.entries(labels).map(([name,[dx,dy]])=>{
      const id=names.indexOf(name),[ax,ay]=coords[id]
-     return id!==aim&&Math.hypot(ax-x,ay-y)>52/z?<text key={name} x={ax+dx/z} y={ay+dy/z} fontSize={13.1/z} textAnchor={dx<0?'end':'start'} dominantBaseline="central" fill="#4a615e" stroke="#f2f6f3" strokeWidth={4/z} paintOrder="stroke">{name}</text>:null
+     return id!==aim&&Math.hypot(ax-x,ay-y)>52/z?<text key={name} x={ax+dx/z} y={ay+dy/z} fontSize={13.6/z} textAnchor={name==='南港展覽館'?'middle':dx<0?'end':'start'} dominantBaseline="central" fill="#4a615e" stroke="#f5f7f7" strokeWidth={4/z} paintOrder="stroke">{name}</text>:null
    })}
    {coords.map(([a,b],i)=><circle key={i} cx={a} cy={b} r={radius(val(i),mode)/z} fill={color(val(i),mode)} stroke="white" strokeWidth={1.35/z}/>)}
    {!zoom&&<path d={'M'+tagX+','+(tagY+12)+' L'+x+','+y} stroke="#20433d" strokeWidth="1.2" strokeDasharray="3 4" pointerEvents="none"/>}
@@ -64,6 +65,12 @@ function Series({items,site,time,pick}){
 }
 
 function App(){
+ const [space,toggle]=useState(location.hash==='#spatial')
+ React.useEffect(()=>{
+  const change=()=>toggle(location.hash==='#spatial')
+  window.addEventListener('hashchange',change)
+  return ()=>window.removeEventListener('hashchange',change)
+ },[])
  const [time,setTime]=useState(hours.findIndex(([d,h])=>d==='2026-11-30'&&h===18))
  const [site,setSite]=useState(names.indexOf('北門'))
  const [mode,setMode]=useState(0)
@@ -75,12 +82,16 @@ function App(){
   setTime(hours.findIndex(([d,h])=>d===v&&h===(hour===2?1:hour)))
  }
  return <main>
- <header><div><h1>臺北捷運人流預測</h1><p>2026 秋季歷史回放　·　119 個站點　·　XGBoost</p></div>
+ <header><div><h1>臺北捷運人流預測</h1><p>2026 年秋季　·　119 個站點　·　XGBoost</p></div>
+ <nav aria-label="分析頁面"><a href="#forecast" aria-current={!space?'page':undefined}>逐時預測</a><a href="#spatial" aria-current={space?'page':undefined}>空間統計</a></nav>
+ </header>
+ {space?<Spatial coords={coords} labels={labels}/>:<>
+ <div className="topic"><h2>下一小時，各站會有多少人進站？</h2>
  <div className="toolbar">
  <label>日期<select aria-label="日期" value={day} onChange={e=>pickDay(e.target.value)}>{dates.map(d=><option key={d}>{d}</option>)}</select></label>
  <label>預測時段<select aria-label="預測時段" value={time} onChange={e=>setTime(+e.target.value)}>{items.map(i=><option key={i} value={i}>{hh(hours[i][1])}</option>)}</select></label>
  <div className="steps"><button aria-label="前一筆" onClick={()=>setTime(time-1)} disabled={!time}>‹</button><button aria-label="下一筆" disabled={time===hours.length-1} onClick={()=>setTime(time+1)}>›</button></div>
- </div></header>
+ </div></div>
  <div className="grid">
   <MapPanel time={time} site={site} mode={mode} change={setMode} select={setSite}/>
   <aside>
@@ -93,7 +104,8 @@ function App(){
     {order.slice(0,5).map((i,j)=><button className="row" key={i} onClick={()=>setSite(i)}><span>{names[i]}</span><span className="bar"><span style={{width:(100*pred[time][i]/(pred[time][order[0]]||1))+'%'}}/></span><b>{fmt(pred[time][i])}</b></button>)}
    </aside>
  </div>
- <footer>黃點為選取車站，板橋合計兩個路線標籤。線段依鄰站關係連接出入口中心，僅示意位置。逐時預測使用本站、全網與地理鄰站資料，數值四捨五入至人次。公開資料按月更新，這是歷史模擬。 <a href="https://github.com/shu-ming0808/Statistical-Practice-final/tree/main/進階資料採礦期末專題/extension">資料與方法</a></footer>
+ </>}
+ <footer>{!space&&'黃點是選取的車站，預測與實際人次均四捨五入。'}地圖合併板橋兩個起站標籤，路線依出入口中心連線示意。逐時資料按月公布，此處為歷史回測。 <a href="https://github.com/shu-ming0808/Statistical-Practice-final/tree/main/進階資料採礦期末專題/extension">資料與方法</a></footer>
  </main>
 }
 createRoot(document.getElementById('root')).render(<App/>)
