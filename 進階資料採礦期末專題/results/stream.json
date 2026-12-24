@@ -1,0 +1,97 @@
+{
+  "date": "2025-08-30",
+  "seed": 114225015,
+  "ticks": 1989714,
+  "stations": 119,
+  "repetitions": 3,
+  "timing": "median wall seconds, sorted inputs resident, Python + NumPy",
+  "bytes": "peak retained numeric payload only, excludes Python metadata, temporary buffers and shared input",
+  "windows": {
+    "raw": {
+      "windows": 1142,
+      "station_queries": 135898,
+      "peak_payload_bytes": 1061798,
+      "seconds": 0.01516,
+      "mae": 0.0,
+      "max_error": 0.0,
+      "p95_abs": 0.0
+    },
+    "minute": {
+      "windows": 1142,
+      "station_queries": 135898,
+      "peak_payload_bytes": 29036,
+      "seconds": 0.00509,
+      "mae": 0.0,
+      "max_error": 0.0,
+      "p95_abs": 0.0
+    },
+    "tiered": {
+      "windows": 1142,
+      "station_queries": 135898,
+      "peak_payload_bytes": 10472,
+      "seconds": 0.00764,
+      "mae": 3.73725,
+      "max_error": 82.133,
+      "p95_abs": 12.6
+    }
+  },
+  "support": 0.001,
+  "frequency": [
+    {
+      "width": 0,
+      "epsilon": 0,
+      "peak_keys": 12436,
+      "final_keys": 12436,
+      "seconds": 0.14847,
+      "true_hot": 91,
+      "reported": 91,
+      "recall": 1.0,
+      "precision": 1.0,
+      "bound": 0,
+      "max_undercount": 0,
+      "mean_undercount": 0.0
+    },
+    {
+      "width": 10000,
+      "epsilon": 0.0001,
+      "peak_keys": 5377,
+      "final_keys": 5142,
+      "seconds": 0.22662,
+      "true_hot": 91,
+      "reported": 91,
+      "recall": 1.0,
+      "precision": 1.0,
+      "bound": 198,
+      "max_undercount": 198,
+      "mean_undercount": 79.86
+    },
+    {
+      "width": 5000,
+      "epsilon": 0.0002,
+      "peak_keys": 3590,
+      "final_keys": 3435,
+      "seconds": 0.2421,
+      "true_hot": 91,
+      "reported": 91,
+      "recall": 1.0,
+      "precision": 1.0,
+      "bound": 397,
+      "max_undercount": 397,
+      "mean_undercount": 105.5472
+    },
+    {
+      "width": 2000,
+      "epsilon": 0.0005,
+      "peak_keys": 1828,
+      "final_keys": 1689,
+      "seconds": 0.23902,
+      "true_hot": 91,
+      "reported": 94,
+      "recall": 1.0,
+      "precision": 0.96809,
+      "bound": 994,
+      "max_undercount": 994,
+      "mean_undercount": 133.94725
+    }
+  ]
+}
