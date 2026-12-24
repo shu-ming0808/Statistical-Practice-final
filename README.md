@@ -7,4 +7,6 @@
 
 [進階資料採礦期末報告](進階資料採礦期末專題/output/pdf/114225015_進階資料採礦期末報告.pdf) · [煙火人流與班表互動網站](https://shu-ming0808.github.io/Statistical-Practice-final/)
 
+[XGBoost 全站回測與空間檢定](進階資料採礦期末專題/extension/) · [119 站逐時回放](https://shu-ming0808.github.io/Statistical-Practice-final/stations/) · [空間統計互動圖](https://shu-ming0808.github.io/Statistical-Practice-final/stations/#spatial)
+
 兩個研究的預測時點、評估樣本與目的不同，誤差不宜直接比較。請先進入各自資料夾，再執行該專案的指令。統計實務搬移前的版本為 [317ac2c](https://github.com/shu-ming0808/Statistical-Practice-final/tree/317ac2c)。

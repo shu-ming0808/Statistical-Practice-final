@@ -4,6 +4,8 @@
 
 [期末報告 PDF](output/pdf/114225015_進階資料採礦期末報告.pdf) · [可編輯原稿](report/main.tex) · [事先固定的研究設計](研究設計.md) · [程式重現](重現分析.md) · [資料及校驗紀錄](inputs/)
 
+[XGBoost 全站回測與空間檢定](extension/) · [119 站逐時回放](https://shu-ming0808.github.io/Statistical-Practice-final/stations/) · [空間統計互動圖](https://shu-ming0808.github.io/Statistical-Practice-final/stations/#spatial)
+
 2025 年 8 月 30 日 20 時，北門記錄了 4,912 人次。下一小時有 10,251 人次，雙鄰站模型只估出 3,253。這個失敗案例讓我想問兩件事。知道其他站目前比平常忙多少，能不能改善下一小時預測？知道哪一站先變忙，還能多改善多少？
 
 ## 用新月份檢驗
