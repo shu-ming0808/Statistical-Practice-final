@@ -1,0 +1,32 @@
+[
+  {
+    "source_file": "202609.csv",
+    "source_sha256": "ff4878a3b9bf73a7bc4bf3c54ffc165d5876f65fbc88cf7d17103a8b0b2cb86a",
+    "source_rows": 8240400,
+    "clean_rows": 8240400,
+    "exact_duplicate_rows_removed": 0,
+    "invalid_rows": 0,
+    "conflicting_keys": 0,
+    "passengers": 64273963
+  },
+  {
+    "source_file": "202610.csv",
+    "source_sha256": "0e1bf2a951ab7351cbd20cb496ba7a48b3cadde6839143a90edfa168e556cb03",
+    "source_rows": 8528160,
+    "clean_rows": 8528160,
+    "exact_duplicate_rows_removed": 0,
+    "invalid_rows": 0,
+    "conflicting_keys": 0,
+    "passengers": 65319056
+  },
+  {
+    "source_file": "202611.csv",
+    "source_sha256": "23a4bb6d5d9a2680a11c3ce772edcf637103ec62d275c02bd6a8f79ec44555fb",
+    "source_rows": 8240400,
+    "clean_rows": 8240400,
+    "exact_duplicate_rows_removed": 0,
+    "invalid_rows": 0,
+    "conflicting_keys": 0,
+    "passengers": 67946914
+  }
+]

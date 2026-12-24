@@ -14,3 +14,18 @@
 | old.json | 原月檔雜湊、列數、重複值及人次清單 |
 
 統計實務的原站名不擅自更動。每一來源時段用觀察到的迄站集合檢查起站是否有完整配對，若彙總後總人次有損失即停止。此方式不保證來源沒有漏掉整個站或時段。
+
+## 時間外測試
+
+new.parquet 是另取 2026 年 9、10、11 月的站點逐時加總。new.json 保留清理紀錄，202609.json、202610.json、202611.json 另列來源 URL、版本、長度、雜湊與校驗方式。取得來源前已提交[驗證規則](https://github.com/shu-ming0808/Statistical-Practice-final/commit/0eda853)。
+
+三份檔案回傳的 Content-MD5 都與本機整檔不符，原因未知。固定 ETag 重新發送每段最多 4 MiB 的 Range 請求，共 221 段。每段都與伺服器該段 Content-MD5 一致，各月重組檔也與另一次整檔下載的 SHA-256 完全相同。三個月共 25,008,960 筆 OD，重複列、無效列與衝突鍵均為零。每月彙總總量與逐筆加總相符。這些檢查支持下載內容可重現，無法替上游的整檔標示差異背書。
+
+已有彙總檔即可重跑模型。如需重建新月份，在專題目錄執行下列指令，另需約 5 GB 可用空間。舊 17 個月另可用 src/aggregate.py --stage old --stats 與本機統計實務原專案路徑，該路徑須含 data/interim/clean_od 及 results/preprocessing/monthly。
+
+~~~sh
+python src/fetch.py
+python src/aggregate.py --stage new
+~~~
+
+若日後供應者替換月檔，需比對本次提交的檔案版本與雜湊，勿直接混用。
