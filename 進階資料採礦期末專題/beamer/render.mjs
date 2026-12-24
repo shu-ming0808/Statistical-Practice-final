@@ -29,6 +29,35 @@ try{
  await out('workflow')
  await page.goto(pathToFileURL(resolve('../output/stations/index.html')).href+'#spatial')
  await page.locator('.diagnosis').waitFor()
+ // Reuse the station coordinates, but populate the figures from the daily model.
+ const rows=(await readFile('../results/daily/october.csv','utf8')).trim().split(/\r?\n/).slice(1)
+ const monthly=(await readFile('../results/daily/moran.csv','utf8')).trim().split(/\r?\n/).slice(1)
+ const globalI=Number(monthly.find(row=>row.startsWith('10,')).split(',')[1])
+ await page.evaluate(({rows,globalI})=>{
+  const data=new Map(rows.map(line=>{const [name,z,lag]=line.split(',');return [name,[+z,+lag]]}))
+  const names=Array.from(document.querySelectorAll('.network .point'),p=>p.dataset.region)
+  if(names.length!==119 || new Set(names).size!==data.size || !names.every(n=>data.has(n)))throw Error('station mapping')
+  const aim=document.querySelector('.network .tag text').textContent.trim()
+  const ordered=names.map(n=>data.get(n))
+  if(Math.abs(ordered.reduce((s,[z,lag])=>s+z*lag,0)/119-globalI)>.00001)throw Error('Moran slope')
+  const palette=['#174e91','#629bd0','#bed4e8','#f1cba9','#d98443','#aa441e']
+  const color=z=>palette[z < -1.25?0:z < -.5?1:z<0?2:z<.5?3:z<1.25?4:5]
+  const map=document.querySelectorAll('.network circle:not(.point)')
+  const scatter=document.querySelectorAll('.scatter circle:not(.point)')
+  if(map.length!==121 || scatter.length!==120)throw Error('marker count')
+  const [z]=data.get(aim)
+  map[120].setAttribute('fill',color(z))
+  document.querySelector('.network .tag text:last-child').textContent='z = '+z.toFixed(2).replace('-','−')
+  ordered.concat([data.get(aim)]).forEach(([x,y],i)=>{
+   if(i<119)map[i].setAttribute('fill',color(x))
+   scatter[i].setAttribute('cx',208+45*x)
+   scatter[i].setAttribute('cy',102-43*y)
+   scatter[i].setAttribute('fill',color(x))
+  })
+  const line=document.querySelector('.scatter line[stroke]')
+  line.setAttribute('y1',102+43*3.6*globalI)
+  line.setAttribute('y2',102-43*3.6*globalI)
+ },{rows,globalI})
  const plots=await page.evaluate(()=>['.network','.scatter'].map(q=>{
   const svg=document.querySelector(q).cloneNode(true)
   svg.querySelectorAll('.point').forEach(p=>p.remove())
