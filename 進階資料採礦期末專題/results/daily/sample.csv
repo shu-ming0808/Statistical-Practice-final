@@ -1,0 +1,5 @@
+﻿split,rows,sites,days
+autumn,205870,119,91
+summer,264584,119,118
+train,706388,118,328
+validation,132278,118,59
