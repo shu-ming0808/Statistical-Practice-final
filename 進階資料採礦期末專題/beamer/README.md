@@ -1,8 +1,8 @@
-# 臺北捷運跨站人流前兆與下一小時進站人次預測
+# 臺北捷運全站人流預測與跨站序列探勘
 
-[投影用簡報](main.pdf)　[三頁一張 A4 的講稿](../output/pdf/114225015_MRT_講稿_三頁一張.pdf)　[逐頁純文字講稿](講稿.md)
+[簡報](main.pdf)　[每三頁一張 A4 的講稿](../output/pdf/114225015_MRT_講稿_三頁一張.pdf)　[逐頁純文字講稿](講稿.md)　[全站回放](https://shu-ming0808.github.io/Statistical-Practice-final/stations/daily/)
 
-報告以 12 分鐘安排。共 18 頁，講述時間 11 分 30 秒，換頁及停頓保留 30 秒。第 4 頁是 Mermaid 流程圖，第 14 頁的地圖與散布圖取自本專案的空間統計頁。第 18 頁連結到逐時回放與空間統計，課堂離線播放不影響其他內容。
+18 頁，預計講述 11 分 30 秒，另留 30 秒換頁。以市政府站開場，從 119 站日常預測檢查順序的價值。第 4 頁為 Mermaid 工作流程，第 16 頁可開啟逐時回放。大稻埕煙火只在第 17 頁獨立討論周邊四站。離線播放時可略過網頁操作。
 
 ## 編譯
 
@@ -21,12 +21,15 @@ xelatex handout.tex
 
 ## 內容及資料
 
-- 第 2、17 頁的北門逐時數值與煙火分組見 [beimen.csv](../results/beimen.csv) 和 [slices.csv](../results/slices.csv)。折線圖直接以 PGFPlots 繪製，保留六個時點。
-- 第 3 至 5 頁的預測單位、時段與串流回放見 [研究設計](../研究設計.md) 及 [stream.json](../results/stream.json)。小時內的刷卡順序為模擬資料。
-- 第 6 至 10 頁的序列與 HGB 來自 [逐時事件](../results/beimen_windows.csv)、[條件比例](../results/association.csv)、[模型表現](../results/scores.csv) 及 [主要比較](../results/contrasts.csv)。選定方向可與相反方向同時命中。僅在沒有選定方向時歸入反向組。
-- 第 11 至 16 頁的全站預測沿用[延伸實驗](../extension/)。[分區表](../results/xgb/zone_tests.csv)中 all 列為 119 站的指標。先合併兩個板橋標籤，再計算 MAE。第 13 頁將 [sites.csv](../results/xgb/sites.csv) 的 system 減去 system_geo，按改善量排序，數值在 picture/mrt-gains.dat。圖用 PGFPlots 畫出。
-- 第 14、15 頁採用 [Moran 全域結果](../results/xgb/residual_moran.csv)及[局部結果](../results/xgb/local_moran.csv)。預測時的 8 鄰站依距離加權，檢定時的 5 鄰站等權重。全域檢定與局部檢定的多重比較範圍不同。
+本版沿用曾探索過的月份，重算所有日常模型，排除 21 個實際施放日，並在訓練前合併板橋兩個代碼。[實驗設計](../extension/日常探勘設計.md) 和 [結果及重跑方式](../results/daily/README.md) 說明資料範圍。舊版報告及原網站的評估口徑不同，不可直接混用數值。
+
+- 第 2、3、16 頁見 [市政府站與全站個案](../results/daily/example_18.csv)、[樣本](../results/daily/sample.csv) 及 [遮去未來後的核對](../results/daily/cutoff_checks.csv)。17 時指 17:00 至 18:00，該時段結束才預測 18:00 至 19:00。
+- 第 5 至 7 頁見 [92 筆模擬刷卡](../results/daily/example_92.csv)、[逐時核對](../results/daily/roundtrip.csv) 和 [視窗與熱門站對](../results/daily/stream.json)。一筆旅次一個 tick，毫秒為合成時間，不能用來推論真實分鐘級的進站順序。
+- 第 8 至 11 頁見 [偏高事件範例](../results/daily/sequence_example.csv)、[有向站對](../results/daily/patterns.csv) 及 [提升度](../results/daily/association.csv)。以三小時內的兩站前綴延伸實作，不涵蓋任意長度的 PrefixSpan 搜尋。
+- 第 12 至 14 頁見 [同樣本模型比較](../results/daily/scores.csv)、[誤差差值](../results/daily/comparison.csv) 及 [逐站 MAE](../results/daily/station_mae.csv)。B 減去 C 的差值依序存入 picture/mrt-gains.dat。
+- 第 15 頁用 [空間檢定](../results/daily/moran.csv) 與 [十月標準化殘差](../results/daily/october.csv)。預測時取 8 個鄰站按距離加權，檢定時取 5 個鄰站等權重。三個月份的全域檢定採 Bonferroni 校正。
+- 第 17 頁只用 [四站六場](../results/daily/fireworks_four_stations.csv) 的 [逐時偏高場數](../results/daily/fireworks_counts.csv)。
 
 ## 重新製圖
 
-Mermaid 原始碼在 [mrt-workflow.mmd](picture/mrt-workflow.mmd)。PDF 輸出供 XeLaTeX 嵌入，另附 PNG 以便快速預覽。若要從專案重建流程圖及空間圖，在本目錄安裝 mermaid@11 和 playwright-core@1.56.1，再執行 node render.mjs。此步驟需要相鄰的 output/stations/index.html。預設使用 Windows 的 Google Chrome，也可以用 CHROME_PATH 指定瀏覽器。
+[Mermaid 原始碼](picture/mrt-workflow.mmd) 與圖檔均已附上。在本目錄安裝 mermaid@11 和 playwright-core@1.56.1，再執行 node render.mjs 即可重繪。程式從 output/stations/index.html 讀取路網座標，套用 results/daily 下的十月資料，檢查站名對應及 Moran 斜率。預設使用 Windows 的 Google Chrome，也可以用 CHROME_PATH 指定瀏覽器。
