@@ -1,0 +1,65 @@
+{
+  "local": [
+    "station_id",
+    "target_hour",
+    "weekday",
+    "month",
+    "observed_count",
+    "prev_count",
+    "prev2_count",
+    "target_baseline",
+    "observed_baseline",
+    "target_n_history",
+    "recent_observations_fallback",
+    "days_since_similar",
+    "own_deviation_now",
+    "target_count_days_ago_1",
+    "target_count_days_ago_7",
+    "target_count_days_ago_14"
+  ],
+  "od": [
+    "od_mean_t0",
+    "od_mean_t1",
+    "od_mean_t2",
+    "od_positive_t0",
+    "od_negative_t0",
+    "od_available_t0"
+  ],
+  "geo": [
+    "geo_mean_t0",
+    "geo_mean_t1",
+    "geo_mean_t2",
+    "geo_positive_t0",
+    "geo_negative_t0",
+    "geo_available_t0"
+  ],
+  "unordered": [
+    "unordered_pair_1",
+    "unordered_pair_2",
+    "unordered_pair_3",
+    "unordered_pair_4",
+    "unordered_pair_5",
+    "unordered_pair_6"
+  ],
+  "ordered": [
+    "ordered_pair_1",
+    "ordered_pair_2",
+    "ordered_pair_3",
+    "ordered_pair_4",
+    "ordered_pair_5",
+    "ordered_pair_6"
+  ],
+  "system": [
+    "system_0",
+    "system_1",
+    "system_2"
+  ],
+  "placebo": [
+    "placebo_1",
+    "placebo_2",
+    "placebo_3",
+    "placebo_4",
+    "placebo_5",
+    "placebo_6"
+  ]
+}

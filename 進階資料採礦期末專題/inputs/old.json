@@ -1,0 +1,172 @@
+[
+  {
+    "source_file": "201701.csv",
+    "source_sha256": "3a8d26519d5fbfbd0c40f94406c0a15f8b826c5f820d03fc1f365280bb8a9b26",
+    "source_rows": 7581600,
+    "clean_rows": 7581600,
+    "exact_duplicate_rows_removed": 0,
+    "invalid_rows": 0,
+    "conflicting_keys": 0,
+    "passengers": 59973936
+  },
+  {
+    "source_file": "201708.csv",
+    "source_sha256": "539566991475080958cbc3ba8497c4f9067a6a288736ff61b5276347b4aea021",
+    "source_rows": 7593264,
+    "clean_rows": 7593264,
+    "exact_duplicate_rows_removed": 0,
+    "invalid_rows": 0,
+    "conflicting_keys": 0,
+    "passengers": 63239147
+  },
+  {
+    "source_file": "201808.csv",
+    "source_sha256": "e9c9d8160862c5f2efb7e4f074e6264dd56ee2405a64080dffd2531dc21830b7",
+    "source_rows": 7593264,
+    "clean_rows": 7593264,
+    "exact_duplicate_rows_removed": 0,
+    "invalid_rows": 0,
+    "conflicting_keys": 0,
+    "passengers": 64614051
+  },
+  {
+    "source_file": "201907.csv",
+    "source_sha256": "7638fffaba089a79e802493d1c2582fe16a262cf804228bfea8c5c28b3779f93",
+    "source_rows": 7593264,
+    "clean_rows": 7593264,
+    "exact_duplicate_rows_removed": 0,
+    "invalid_rows": 0,
+    "conflicting_keys": 0,
+    "passengers": 66478986
+  },
+  {
+    "source_file": "201908.csv",
+    "source_sha256": "7f5280674f3da891fa3c743562c273f9ff4833ce514c3dc9de4d290be47fb542",
+    "source_rows": 7593264,
+    "clean_rows": 7593264,
+    "exact_duplicate_rows_removed": 0,
+    "invalid_rows": 0,
+    "conflicting_keys": 0,
+    "passengers": 64999987
+  },
+  {
+    "source_file": "202008.csv",
+    "source_sha256": "63511a61579f37c60f759b5c09c48f48f68773116b75af1ff816187e1650b1c3",
+    "source_rows": 9218811,
+    "clean_rows": 9218811,
+    "exact_duplicate_rows_removed": 0,
+    "invalid_rows": 0,
+    "conflicting_keys": 0,
+    "passengers": 59893321
+  },
+  {
+    "source_file": "202110.csv",
+    "source_sha256": "8b30fbc63b617ae960413283809cda6630480503c65e289922e76d5193b48ac3",
+    "source_rows": 9218811,
+    "clean_rows": 9218811,
+    "exact_duplicate_rows_removed": 0,
+    "invalid_rows": 0,
+    "conflicting_keys": 0,
+    "passengers": 48377801
+  },
+  {
+    "source_file": "202207.csv",
+    "source_sha256": "1406c9daa17b25e65bd524dd4585bb5855904ffb452bd373f93f4f0fb887cddb",
+    "source_rows": 9218811,
+    "clean_rows": 9218811,
+    "exact_duplicate_rows_removed": 0,
+    "invalid_rows": 0,
+    "conflicting_keys": 0,
+    "passengers": 47341039
+  },
+  {
+    "source_file": "202306.csv",
+    "source_sha256": "7646975a65fef8b9f97100fd19f2630e9478ad1e0e45d39692d6892bd49ebc24",
+    "source_rows": 8096760,
+    "clean_rows": 8096760,
+    "exact_duplicate_rows_removed": 0,
+    "invalid_rows": 0,
+    "conflicting_keys": 0,
+    "passengers": 54957401
+  },
+  {
+    "source_file": "202307.csv",
+    "source_sha256": "cb2250292b0a6422feb79c5d25ebf9360f531adac1368b196b0b08c316b8e323",
+    "source_rows": 8366652,
+    "clean_rows": 8366652,
+    "exact_duplicate_rows_removed": 0,
+    "invalid_rows": 0,
+    "conflicting_keys": 0,
+    "passengers": 57984531
+  },
+  {
+    "source_file": "202308.csv",
+    "source_sha256": "45ca7a880684ac15353607dbf084e4eedb70787d18ad2933229537b08d864794",
+    "source_rows": 8366652,
+    "clean_rows": 8366652,
+    "exact_duplicate_rows_removed": 0,
+    "invalid_rows": 0,
+    "conflicting_keys": 0,
+    "passengers": 58785688
+  },
+  {
+    "source_file": "202407.csv",
+    "source_sha256": "823b55cb430fc62a5524cfa3c11dc8f8ac89f52ee6cd546bde2fc387b261a074",
+    "source_rows": 8366652,
+    "clean_rows": 8366652,
+    "exact_duplicate_rows_removed": 0,
+    "invalid_rows": 0,
+    "conflicting_keys": 0,
+    "passengers": 58782580
+  },
+  {
+    "source_file": "202408.csv",
+    "source_sha256": "53a1d0b3050e53bc525f00fbb50c42c3639b282353445a20fe979465cd4857ed",
+    "source_rows": 8366652,
+    "clean_rows": 8366652,
+    "exact_duplicate_rows_removed": 0,
+    "invalid_rows": 0,
+    "conflicting_keys": 0,
+    "passengers": 62454705
+  },
+  {
+    "source_file": "202507.csv",
+    "source_sha256": "b3f2a847fa37e47ecff72d17eca1205fea743bea47d09830e6da068b6cc09935",
+    "source_rows": 8366652,
+    "clean_rows": 8366652,
+    "exact_duplicate_rows_removed": 0,
+    "invalid_rows": 0,
+    "conflicting_keys": 0,
+    "passengers": 64009217
+  },
+  {
+    "source_file": "202508.csv",
+    "source_sha256": "fe69c699e20da1be8d6c5df49c2c131c77cc7ea8062dc9b50f278a1d1959ad73",
+    "source_rows": 8366652,
+    "clean_rows": 8366652,
+    "exact_duplicate_rows_removed": 0,
+    "invalid_rows": 0,
+    "conflicting_keys": 0,
+    "passengers": 64783615
+  },
+  {
+    "source_file": "202607.csv",
+    "source_sha256": "1e331e0e4aa704b2f39fe505192ce4d9e9a456d0c822c30d694d8deed24681b9",
+    "source_rows": 8366652,
+    "clean_rows": 8366652,
+    "exact_duplicate_rows_removed": 0,
+    "invalid_rows": 0,
+    "conflicting_keys": 0,
+    "passengers": 63379613
+  },
+  {
+    "source_file": "202608.csv",
+    "source_sha256": "fa17140855d4984e1101b42763c34d3dd1e47be912b9d242f24f16efd5bbddae",
+    "source_rows": 8515080,
+    "clean_rows": 8515080,
+    "exact_duplicate_rows_removed": 0,
+    "invalid_rows": 0,
+    "conflicting_keys": 0,
+    "passengers": 64714014
+  }
+]

@@ -1,0 +1,6 @@
+inputs/entrances.csv -text
+*.parquet -text
+*.pdf -text
+*.csv text eol=lf
+*.json text eol=lf
+*.py text eol=lf

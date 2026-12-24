@@ -1,0 +1,3810 @@
+{
+  "BL板橋": [
+    {
+      "first": "海山",
+      "second": "新莊",
+      "training_days": 41
+    },
+    {
+      "first": "海山",
+      "second": "台北車站",
+      "training_days": 34
+    },
+    {
+      "first": "新莊",
+      "second": "台北車站",
+      "training_days": 31
+    },
+    {
+      "first": "海山",
+      "second": "西門",
+      "training_days": 31
+    },
+    {
+      "first": "海山",
+      "second": "市政府",
+      "training_days": 30
+    },
+    {
+      "first": "海山",
+      "second": "新埔",
+      "training_days": 30
+    }
+  ],
+  "Y板橋": [
+    {
+      "first": "幸福",
+      "second": "中原",
+      "training_days": 28
+    },
+    {
+      "first": "新莊",
+      "second": "幸福",
+      "training_days": 28
+    },
+    {
+      "first": "景平",
+      "second": "幸福",
+      "training_days": 28
+    },
+    {
+      "first": "景平",
+      "second": "板新",
+      "training_days": 28
+    },
+    {
+      "first": "幸福",
+      "second": "中和",
+      "training_days": 27
+    },
+    {
+      "first": "中原",
+      "second": "板新",
+      "training_days": 26
+    }
+  ],
+  "七張": [
+    {
+      "first": "新店",
+      "second": "小碧潭",
+      "training_days": 46
+    },
+    {
+      "first": "秀朗橋",
+      "second": "小碧潭",
+      "training_days": 34
+    },
+    {
+      "first": "小碧潭",
+      "second": "台北車站",
+      "training_days": 32
+    },
+    {
+      "first": "萬隆",
+      "second": "小碧潭",
+      "training_days": 32
+    },
+    {
+      "first": "小碧潭",
+      "second": "西門",
+      "training_days": 32
+    },
+    {
+      "first": "小碧潭",
+      "second": "中山",
+      "training_days": 31
+    }
+  ],
+  "三和國中": [
+    {
+      "first": "蘆洲",
+      "second": "徐匯中學",
+      "training_days": 56
+    },
+    {
+      "first": "蘆洲",
+      "second": "三民高中",
+      "training_days": 53
+    },
+    {
+      "first": "大橋頭站",
+      "second": "中山",
+      "training_days": 52
+    },
+    {
+      "first": "大橋頭站",
+      "second": "徐匯中學",
+      "training_days": 52
+    },
+    {
+      "first": "三民高中",
+      "second": "大橋頭站",
+      "training_days": 51
+    },
+    {
+      "first": "三民高中",
+      "second": "徐匯中學",
+      "training_days": 51
+    }
+  ],
+  "三民高中": [
+    {
+      "first": "蘆洲",
+      "second": "徐匯中學",
+      "training_days": 56
+    },
+    {
+      "first": "大橋頭站",
+      "second": "中山",
+      "training_days": 52
+    },
+    {
+      "first": "大橋頭站",
+      "second": "徐匯中學",
+      "training_days": 52
+    },
+    {
+      "first": "蘆洲",
+      "second": "大橋頭站",
+      "training_days": 51
+    },
+    {
+      "first": "大橋頭站",
+      "second": "菜寮",
+      "training_days": 50
+    },
+    {
+      "first": "三和國中",
+      "second": "徐匯中學",
+      "training_days": 49
+    }
+  ],
+  "三重": [
+    {
+      "first": "迴龍",
+      "second": "大橋頭站",
+      "training_days": 59
+    },
+    {
+      "first": "大橋頭站",
+      "second": "北門",
+      "training_days": 53
+    },
+    {
+      "first": "大橋頭站",
+      "second": "菜寮",
+      "training_days": 50
+    },
+    {
+      "first": "迴龍",
+      "second": "新莊",
+      "training_days": 50
+    },
+    {
+      "first": "迴龍",
+      "second": "菜寮",
+      "training_days": 50
+    },
+    {
+      "first": "新莊",
+      "second": "大橋頭站",
+      "training_days": 48
+    }
+  ],
+  "三重國小": [
+    {
+      "first": "大橋頭站",
+      "second": "中山",
+      "training_days": 52
+    },
+    {
+      "first": "大橋頭站",
+      "second": "徐匯中學",
+      "training_days": 52
+    },
+    {
+      "first": "大橋頭站",
+      "second": "菜寮",
+      "training_days": 50
+    },
+    {
+      "first": "三和國中",
+      "second": "徐匯中學",
+      "training_days": 49
+    },
+    {
+      "first": "大橋頭站",
+      "second": "忠孝復興",
+      "training_days": 48
+    },
+    {
+      "first": "菜寮",
+      "second": "徐匯中學",
+      "training_days": 46
+    }
+  ],
+  "中原": [
+    {
+      "first": "景平",
+      "second": "板新",
+      "training_days": 28
+    },
+    {
+      "first": "Y板橋",
+      "second": "板新",
+      "training_days": 26
+    },
+    {
+      "first": "南勢角",
+      "second": "Y板橋",
+      "training_days": 24
+    },
+    {
+      "first": "新北產業園區",
+      "second": "Y板橋",
+      "training_days": 23
+    },
+    {
+      "first": "Y板橋",
+      "second": "中和",
+      "training_days": 21
+    },
+    {
+      "first": "橋和",
+      "second": "新北產業園區",
+      "training_days": 21
+    }
+  ],
+  "中和": [
+    {
+      "first": "幸福",
+      "second": "Y板橋",
+      "training_days": 36
+    },
+    {
+      "first": "幸福",
+      "second": "中原",
+      "training_days": 28
+    },
+    {
+      "first": "景平",
+      "second": "幸福",
+      "training_days": 28
+    },
+    {
+      "first": "景平",
+      "second": "板新",
+      "training_days": 28
+    },
+    {
+      "first": "Y板橋",
+      "second": "板新",
+      "training_days": 26
+    },
+    {
+      "first": "中原",
+      "second": "板新",
+      "training_days": 26
+    }
+  ],
+  "中山": [
+    {
+      "first": "淡水",
+      "second": "劍潭",
+      "training_days": 32
+    },
+    {
+      "first": "台北101/世貿",
+      "second": "北門",
+      "training_days": 32
+    },
+    {
+      "first": "北門",
+      "second": "雙連",
+      "training_days": 32
+    },
+    {
+      "first": "善導寺",
+      "second": "台北101/世貿",
+      "training_days": 32
+    },
+    {
+      "first": "圓山",
+      "second": "台北101/世貿",
+      "training_days": 31
+    },
+    {
+      "first": "台北車站",
+      "second": "北門",
+      "training_days": 29
+    }
+  ],
+  "中山國中": [
+    {
+      "first": "港墘",
+      "second": "西湖",
+      "training_days": 35
+    },
+    {
+      "first": "大直",
+      "second": "西湖",
+      "training_days": 33
+    },
+    {
+      "first": "大直",
+      "second": "港墘",
+      "training_days": 31
+    },
+    {
+      "first": "台北車站",
+      "second": "忠孝復興",
+      "training_days": 30
+    },
+    {
+      "first": "大直",
+      "second": "萬芳醫院",
+      "training_days": 29
+    },
+    {
+      "first": "松山機場",
+      "second": "萬芳醫院",
+      "training_days": 28
+    }
+  ],
+  "中山國小": [
+    {
+      "first": "大橋頭站",
+      "second": "中山",
+      "training_days": 52
+    },
+    {
+      "first": "蘆洲",
+      "second": "大橋頭站",
+      "training_days": 51
+    },
+    {
+      "first": "大橋頭站",
+      "second": "忠孝復興",
+      "training_days": 48
+    },
+    {
+      "first": "大橋頭站",
+      "second": "西門",
+      "training_days": 43
+    },
+    {
+      "first": "大橋頭站",
+      "second": "雙連",
+      "training_days": 43
+    },
+    {
+      "first": "蘆洲",
+      "second": "中山",
+      "training_days": 40
+    }
+  ],
+  "中正紀念堂": [
+    {
+      "first": "善導寺",
+      "second": "台北101/世貿",
+      "training_days": 32
+    },
+    {
+      "first": "圓山",
+      "second": "台北101/世貿",
+      "training_days": 31
+    },
+    {
+      "first": "台北車站",
+      "second": "中山",
+      "training_days": 29
+    },
+    {
+      "first": "台北車站",
+      "second": "西門",
+      "training_days": 28
+    },
+    {
+      "first": "小南門",
+      "second": "台北101/世貿",
+      "training_days": 27
+    },
+    {
+      "first": "善導寺",
+      "second": "小南門",
+      "training_days": 27
+    }
+  ],
+  "丹鳳": [
+    {
+      "first": "迴龍",
+      "second": "新莊",
+      "training_days": 50
+    },
+    {
+      "first": "迴龍",
+      "second": "BL板橋",
+      "training_days": 47
+    },
+    {
+      "first": "迴龍",
+      "second": "頭前庄",
+      "training_days": 43
+    },
+    {
+      "first": "新莊",
+      "second": "頭前庄",
+      "training_days": 39
+    },
+    {
+      "first": "台北車站",
+      "second": "BL板橋",
+      "training_days": 37
+    },
+    {
+      "first": "迴龍",
+      "second": "台北車站",
+      "training_days": 37
+    }
+  ],
+  "亞東醫院": [
+    {
+      "first": "土城",
+      "second": "BL板橋",
+      "training_days": 43
+    },
+    {
+      "first": "海山",
+      "second": "BL板橋",
+      "training_days": 43
+    },
+    {
+      "first": "海山",
+      "second": "土城",
+      "training_days": 43
+    },
+    {
+      "first": "土城",
+      "second": "忠孝復興",
+      "training_days": 40
+    },
+    {
+      "first": "台北車站",
+      "second": "BL板橋",
+      "training_days": 37
+    },
+    {
+      "first": "BL板橋",
+      "second": "忠孝復興",
+      "training_days": 35
+    }
+  ],
+  "信義安和": [
+    {
+      "first": "圓山",
+      "second": "中正紀念堂",
+      "training_days": 34
+    },
+    {
+      "first": "中正紀念堂",
+      "second": "台北101/世貿",
+      "training_days": 33
+    },
+    {
+      "first": "淡水",
+      "second": "中正紀念堂",
+      "training_days": 31
+    },
+    {
+      "first": "圓山",
+      "second": "台北101/世貿",
+      "training_days": 31
+    },
+    {
+      "first": "台北車站",
+      "second": "忠孝復興",
+      "training_days": 30
+    },
+    {
+      "first": "台北車站",
+      "second": "中山",
+      "training_days": 29
+    }
+  ],
+  "先嗇宮": [
+    {
+      "first": "迴龍",
+      "second": "大橋頭站",
+      "training_days": 59
+    },
+    {
+      "first": "大橋頭站",
+      "second": "菜寮",
+      "training_days": 50
+    },
+    {
+      "first": "迴龍",
+      "second": "新莊",
+      "training_days": 50
+    },
+    {
+      "first": "迴龍",
+      "second": "菜寮",
+      "training_days": 50
+    },
+    {
+      "first": "新莊",
+      "second": "大橋頭站",
+      "training_days": 48
+    },
+    {
+      "first": "迴龍",
+      "second": "台北橋",
+      "training_days": 44
+    }
+  ],
+  "內湖": [
+    {
+      "first": "大湖公園",
+      "second": "東湖",
+      "training_days": 57
+    },
+    {
+      "first": "文德",
+      "second": "大湖公園",
+      "training_days": 55
+    },
+    {
+      "first": "南港",
+      "second": "南港展覽館",
+      "training_days": 50
+    },
+    {
+      "first": "東湖",
+      "second": "文德",
+      "training_days": 50
+    },
+    {
+      "first": "大湖公園",
+      "second": "南港",
+      "training_days": 49
+    },
+    {
+      "first": "東湖",
+      "second": "南港",
+      "training_days": 49
+    }
+  ],
+  "公館": [
+    {
+      "first": "萬隆",
+      "second": "六張犁",
+      "training_days": 31
+    },
+    {
+      "first": "台北車站",
+      "second": "中山",
+      "training_days": 29
+    },
+    {
+      "first": "台北車站",
+      "second": "西門",
+      "training_days": 28
+    },
+    {
+      "first": "景美",
+      "second": "大安森林公園",
+      "training_days": 27
+    },
+    {
+      "first": "台北車站",
+      "second": "六張犁",
+      "training_days": 26
+    },
+    {
+      "first": "萬隆",
+      "second": "台北車站",
+      "training_days": 26
+    }
+  ],
+  "六張犁": [
+    {
+      "first": "港墘",
+      "second": "台北101/世貿",
+      "training_days": 41
+    },
+    {
+      "first": "麟光",
+      "second": "台北101/世貿",
+      "training_days": 41
+    },
+    {
+      "first": "港墘",
+      "second": "西湖",
+      "training_days": 35
+    },
+    {
+      "first": "台北101/世貿",
+      "second": "萬芳醫院",
+      "training_days": 33
+    },
+    {
+      "first": "港墘",
+      "second": "麟光",
+      "training_days": 33
+    },
+    {
+      "first": "台北車站",
+      "second": "麟光",
+      "training_days": 32
+    }
+  ],
+  "劍南路": [
+    {
+      "first": "文德",
+      "second": "南港展覽館",
+      "training_days": 47
+    },
+    {
+      "first": "港墘",
+      "second": "文德",
+      "training_days": 42
+    },
+    {
+      "first": "松山機場",
+      "second": "文德",
+      "training_days": 38
+    },
+    {
+      "first": "內湖",
+      "second": "文德",
+      "training_days": 37
+    },
+    {
+      "first": "港墘",
+      "second": "南港展覽館",
+      "training_days": 36
+    },
+    {
+      "first": "港墘",
+      "second": "西湖",
+      "training_days": 35
+    }
+  ],
+  "劍潭": [
+    {
+      "first": "大橋頭站",
+      "second": "中山",
+      "training_days": 52
+    },
+    {
+      "first": "大橋頭站",
+      "second": "西門",
+      "training_days": 43
+    },
+    {
+      "first": "大橋頭站",
+      "second": "雙連",
+      "training_days": 43
+    },
+    {
+      "first": "大橋頭站",
+      "second": "台北車站",
+      "training_days": 34
+    },
+    {
+      "first": "台北101/世貿",
+      "second": "大橋頭站",
+      "training_days": 33
+    },
+    {
+      "first": "淡水",
+      "second": "大橋頭站",
+      "training_days": 33
+    }
+  ],
+  "動物園": [
+    {
+      "first": "辛亥",
+      "second": "麟光",
+      "training_days": 54
+    },
+    {
+      "first": "辛亥",
+      "second": "木柵",
+      "training_days": 52
+    },
+    {
+      "first": "萬芳社區",
+      "second": "辛亥",
+      "training_days": 50
+    },
+    {
+      "first": "辛亥",
+      "second": "西門",
+      "training_days": 43
+    },
+    {
+      "first": "萬芳社區",
+      "second": "木柵",
+      "training_days": 39
+    },
+    {
+      "first": "萬芳社區",
+      "second": "麟光",
+      "training_days": 39
+    }
+  ],
+  "北投": [
+    {
+      "first": "復興崗",
+      "second": "奇岩",
+      "training_days": 45
+    },
+    {
+      "first": "復興崗",
+      "second": "新北投",
+      "training_days": 45
+    },
+    {
+      "first": "新北投",
+      "second": "忠義",
+      "training_days": 42
+    },
+    {
+      "first": "圓山",
+      "second": "復興崗",
+      "training_days": 41
+    },
+    {
+      "first": "新北投",
+      "second": "奇岩",
+      "training_days": 41
+    },
+    {
+      "first": "復興崗",
+      "second": "唭哩岸",
+      "training_days": 39
+    }
+  ],
+  "北門": [
+    {
+      "first": "大橋頭站",
+      "second": "中山",
+      "training_days": 52
+    },
+    {
+      "first": "大橋頭站",
+      "second": "西門",
+      "training_days": 43
+    },
+    {
+      "first": "大橋頭站",
+      "second": "雙連",
+      "training_days": 43
+    },
+    {
+      "first": "大橋頭站",
+      "second": "台北小巨蛋",
+      "training_days": 34
+    },
+    {
+      "first": "大橋頭站",
+      "second": "台北車站",
+      "training_days": 34
+    },
+    {
+      "first": "台北車站",
+      "second": "中山",
+      "training_days": 29
+    }
+  ],
+  "十四張": [
+    {
+      "first": "秀朗橋",
+      "second": "Y板橋",
+      "training_days": 35
+    },
+    {
+      "first": "秀朗橋",
+      "second": "小碧潭",
+      "training_days": 34
+    },
+    {
+      "first": "秀朗橋",
+      "second": "景平",
+      "training_days": 30
+    },
+    {
+      "first": "台北車站",
+      "second": "Y板橋",
+      "training_days": 29
+    },
+    {
+      "first": "小碧潭",
+      "second": "Y板橋",
+      "training_days": 29
+    },
+    {
+      "first": "秀朗橋",
+      "second": "中和",
+      "training_days": 27
+    }
+  ],
+  "南京三民": [
+    {
+      "first": "台北車站",
+      "second": "中山",
+      "training_days": 29
+    },
+    {
+      "first": "台北車站",
+      "second": "西門",
+      "training_days": 28
+    },
+    {
+      "first": "台北車站",
+      "second": "市政府",
+      "training_days": 27
+    },
+    {
+      "first": "台北車站",
+      "second": "松山",
+      "training_days": 25
+    },
+    {
+      "first": "松山機場",
+      "second": "台北車站",
+      "training_days": 25
+    },
+    {
+      "first": "松山機場",
+      "second": "中山",
+      "training_days": 22
+    }
+  ],
+  "南京復興": [
+    {
+      "first": "台北車站",
+      "second": "忠孝復興",
+      "training_days": 30
+    },
+    {
+      "first": "台北車站",
+      "second": "中山",
+      "training_days": 29
+    },
+    {
+      "first": "台北車站",
+      "second": "西門",
+      "training_days": 28
+    },
+    {
+      "first": "松山機場",
+      "second": "萬芳醫院",
+      "training_days": 28
+    },
+    {
+      "first": "台北車站",
+      "second": "忠孝新生",
+      "training_days": 27
+    },
+    {
+      "first": "中山國中",
+      "second": "萬芳醫院",
+      "training_days": 25
+    }
+  ],
+  "南勢角": [
+    {
+      "first": "秀朗橋",
+      "second": "十四張",
+      "training_days": 31
+    },
+    {
+      "first": "秀朗橋",
+      "second": "景平",
+      "training_days": 30
+    },
+    {
+      "first": "台北車站",
+      "second": "西門",
+      "training_days": 28
+    },
+    {
+      "first": "秀朗橋",
+      "second": "中和",
+      "training_days": 27
+    },
+    {
+      "first": "台北車站",
+      "second": "市政府",
+      "training_days": 27
+    },
+    {
+      "first": "台北車站",
+      "second": "永安市場",
+      "training_days": 24
+    }
+  ],
+  "南港": [
+    {
+      "first": "南港展覽館",
+      "second": "南港軟體園區",
+      "training_days": 43
+    },
+    {
+      "first": "南港展覽館",
+      "second": "東湖",
+      "training_days": 39
+    },
+    {
+      "first": "東湖",
+      "second": "葫洲",
+      "training_days": 35
+    },
+    {
+      "first": "台北車站",
+      "second": "忠孝復興",
+      "training_days": 30
+    },
+    {
+      "first": "東湖",
+      "second": "台北車站",
+      "training_days": 30
+    },
+    {
+      "first": "東湖",
+      "second": "忠孝復興",
+      "training_days": 30
+    }
+  ],
+  "南港展覽館": [
+    {
+      "first": "大湖公園",
+      "second": "東湖",
+      "training_days": 57
+    },
+    {
+      "first": "大湖公園",
+      "second": "南港",
+      "training_days": 49
+    },
+    {
+      "first": "東湖",
+      "second": "南港",
+      "training_days": 49
+    },
+    {
+      "first": "大湖公園",
+      "second": "內湖",
+      "training_days": 42
+    },
+    {
+      "first": "東湖",
+      "second": "內湖",
+      "training_days": 42
+    },
+    {
+      "first": "台北車站",
+      "second": "南港",
+      "training_days": 42
+    }
+  ],
+  "南港軟體園區": [
+    {
+      "first": "大湖公園",
+      "second": "東湖",
+      "training_days": 57
+    },
+    {
+      "first": "文德",
+      "second": "大湖公園",
+      "training_days": 55
+    },
+    {
+      "first": "南港",
+      "second": "南港展覽館",
+      "training_days": 50
+    },
+    {
+      "first": "東湖",
+      "second": "文德",
+      "training_days": 50
+    },
+    {
+      "first": "大湖公園",
+      "second": "南港",
+      "training_days": 49
+    },
+    {
+      "first": "東湖",
+      "second": "南港",
+      "training_days": 49
+    }
+  ],
+  "古亭": [
+    {
+      "first": "台北車站",
+      "second": "中山",
+      "training_days": 29
+    },
+    {
+      "first": "中正紀念堂",
+      "second": "大安森林公園",
+      "training_days": 28
+    },
+    {
+      "first": "台北車站",
+      "second": "西門",
+      "training_days": 28
+    },
+    {
+      "first": "小南門",
+      "second": "大安森林公園",
+      "training_days": 28
+    },
+    {
+      "first": "南勢角",
+      "second": "中山",
+      "training_days": 26
+    },
+    {
+      "first": "台北車站",
+      "second": "中正紀念堂",
+      "training_days": 26
+    }
+  ],
+  "台北101/世貿": [
+    {
+      "first": "麟光",
+      "second": "中正紀念堂",
+      "training_days": 35
+    },
+    {
+      "first": "麟光",
+      "second": "六張犁",
+      "training_days": 34
+    },
+    {
+      "first": "淡水",
+      "second": "麟光",
+      "training_days": 33
+    },
+    {
+      "first": "台北車站",
+      "second": "麟光",
+      "training_days": 32
+    },
+    {
+      "first": "淡水",
+      "second": "中正紀念堂",
+      "training_days": 31
+    },
+    {
+      "first": "麟光",
+      "second": "國父紀念館",
+      "training_days": 30
+    }
+  ],
+  "台北小巨蛋": [
+    {
+      "first": "台北車站",
+      "second": "BL板橋",
+      "training_days": 37
+    },
+    {
+      "first": "BL板橋",
+      "second": "中山",
+      "training_days": 36
+    },
+    {
+      "first": "BL板橋",
+      "second": "忠孝復興",
+      "training_days": 35
+    },
+    {
+      "first": "BL板橋",
+      "second": "西門",
+      "training_days": 35
+    },
+    {
+      "first": "BL板橋",
+      "second": "市政府",
+      "training_days": 33
+    },
+    {
+      "first": "台北車站",
+      "second": "忠孝復興",
+      "training_days": 30
+    }
+  ],
+  "台北橋": [
+    {
+      "first": "大橋頭站",
+      "second": "北門",
+      "training_days": 53
+    },
+    {
+      "first": "大橋頭站",
+      "second": "菜寮",
+      "training_days": 50
+    },
+    {
+      "first": "三和國中",
+      "second": "菜寮",
+      "training_days": 44
+    },
+    {
+      "first": "三和國中",
+      "second": "大橋頭站",
+      "training_days": 43
+    },
+    {
+      "first": "大橋頭站",
+      "second": "西門",
+      "training_days": 43
+    },
+    {
+      "first": "大橋頭站",
+      "second": "雙連",
+      "training_days": 43
+    }
+  ],
+  "台北車站": [
+    {
+      "first": "中正紀念堂",
+      "second": "台北101/世貿",
+      "training_days": 33
+    },
+    {
+      "first": "北門",
+      "second": "中正紀念堂",
+      "training_days": 32
+    },
+    {
+      "first": "淡水",
+      "second": "劍潭",
+      "training_days": 32
+    },
+    {
+      "first": "台北101/世貿",
+      "second": "北門",
+      "training_days": 32
+    },
+    {
+      "first": "北門",
+      "second": "雙連",
+      "training_days": 32
+    },
+    {
+      "first": "善導寺",
+      "second": "台北101/世貿",
+      "training_days": 32
+    }
+  ],
+  "台大醫院": [
+    {
+      "first": "圓山",
+      "second": "中正紀念堂",
+      "training_days": 34
+    },
+    {
+      "first": "北門",
+      "second": "中正紀念堂",
+      "training_days": 32
+    },
+    {
+      "first": "台北車站",
+      "second": "中山",
+      "training_days": 29
+    },
+    {
+      "first": "台北車站",
+      "second": "北門",
+      "training_days": 29
+    },
+    {
+      "first": "台北車站",
+      "second": "西門",
+      "training_days": 28
+    },
+    {
+      "first": "北門",
+      "second": "東門",
+      "training_days": 27
+    }
+  ],
+  "台電大樓": [
+    {
+      "first": "台北車站",
+      "second": "中山",
+      "training_days": 29
+    },
+    {
+      "first": "中正紀念堂",
+      "second": "大安森林公園",
+      "training_days": 28
+    },
+    {
+      "first": "台北車站",
+      "second": "西門",
+      "training_days": 28
+    },
+    {
+      "first": "台北車站",
+      "second": "中正紀念堂",
+      "training_days": 26
+    },
+    {
+      "first": "大坪林",
+      "second": "中正紀念堂",
+      "training_days": 26
+    },
+    {
+      "first": "中正紀念堂",
+      "second": "大安",
+      "training_days": 26
+    }
+  ],
+  "唭哩岸": [
+    {
+      "first": "復興崗",
+      "second": "奇岩",
+      "training_days": 45
+    },
+    {
+      "first": "復興崗",
+      "second": "新北投",
+      "training_days": 45
+    },
+    {
+      "first": "新北投",
+      "second": "忠義",
+      "training_days": 42
+    },
+    {
+      "first": "圓山",
+      "second": "復興崗",
+      "training_days": 41
+    },
+    {
+      "first": "新北投",
+      "second": "奇岩",
+      "training_days": 41
+    },
+    {
+      "first": "新北投",
+      "second": "北投",
+      "training_days": 38
+    }
+  ],
+  "善導寺": [
+    {
+      "first": "台北車站",
+      "second": "BL板橋",
+      "training_days": 37
+    },
+    {
+      "first": "BL板橋",
+      "second": "中山",
+      "training_days": 36
+    },
+    {
+      "first": "BL板橋",
+      "second": "忠孝復興",
+      "training_days": 35
+    },
+    {
+      "first": "BL板橋",
+      "second": "西門",
+      "training_days": 35
+    },
+    {
+      "first": "BL板橋",
+      "second": "市政府",
+      "training_days": 33
+    },
+    {
+      "first": "BL板橋",
+      "second": "忠孝新生",
+      "training_days": 32
+    }
+  ],
+  "國父紀念館": [
+    {
+      "first": "南港",
+      "second": "南港展覽館",
+      "training_days": 50
+    },
+    {
+      "first": "BL板橋",
+      "second": "南港",
+      "training_days": 48
+    },
+    {
+      "first": "南港",
+      "second": "台北101/世貿",
+      "training_days": 44
+    },
+    {
+      "first": "台北車站",
+      "second": "南港",
+      "training_days": 42
+    },
+    {
+      "first": "南港展覽館",
+      "second": "台北101/世貿",
+      "training_days": 40
+    },
+    {
+      "first": "台北車站",
+      "second": "BL板橋",
+      "training_days": 37
+    }
+  ],
+  "圓山": [
+    {
+      "first": "大橋頭站",
+      "second": "中山",
+      "training_days": 52
+    },
+    {
+      "first": "大橋頭站",
+      "second": "雙連",
+      "training_days": 43
+    },
+    {
+      "first": "大橋頭站",
+      "second": "台北橋",
+      "training_days": 41
+    },
+    {
+      "first": "台北橋",
+      "second": "雙連",
+      "training_days": 35
+    },
+    {
+      "first": "大橋頭站",
+      "second": "台北車站",
+      "training_days": 34
+    },
+    {
+      "first": "淡水",
+      "second": "大橋頭站",
+      "training_days": 33
+    }
+  ],
+  "土城": [
+    {
+      "first": "永寧",
+      "second": "BL板橋",
+      "training_days": 45
+    },
+    {
+      "first": "海山",
+      "second": "BL板橋",
+      "training_days": 43
+    },
+    {
+      "first": "台北車站",
+      "second": "BL板橋",
+      "training_days": 37
+    },
+    {
+      "first": "永寧",
+      "second": "台北車站",
+      "training_days": 37
+    },
+    {
+      "first": "海山",
+      "second": "永寧",
+      "training_days": 37
+    },
+    {
+      "first": "BL板橋",
+      "second": "西門",
+      "training_days": 35
+    }
+  ],
+  "士林": [
+    {
+      "first": "淡水",
+      "second": "劍南路",
+      "training_days": 33
+    },
+    {
+      "first": "劍南路",
+      "second": "中山",
+      "training_days": 32
+    },
+    {
+      "first": "淡水",
+      "second": "劍潭",
+      "training_days": 32
+    },
+    {
+      "first": "劍南路",
+      "second": "台北車站",
+      "training_days": 30
+    },
+    {
+      "first": "台北車站",
+      "second": "中山",
+      "training_days": 29
+    },
+    {
+      "first": "北投",
+      "second": "劍南路",
+      "training_days": 29
+    }
+  ],
+  "大坪林": [
+    {
+      "first": "新店",
+      "second": "小碧潭",
+      "training_days": 46
+    },
+    {
+      "first": "萬芳醫院",
+      "second": "小碧潭",
+      "training_days": 35
+    },
+    {
+      "first": "秀朗橋",
+      "second": "小碧潭",
+      "training_days": 34
+    },
+    {
+      "first": "小碧潭",
+      "second": "台北車站",
+      "training_days": 32
+    },
+    {
+      "first": "萬隆",
+      "second": "小碧潭",
+      "training_days": 32
+    },
+    {
+      "first": "小碧潭",
+      "second": "西門",
+      "training_days": 32
+    }
+  ],
+  "大安": [
+    {
+      "first": "台北101/世貿",
+      "second": "大安森林公園",
+      "training_days": 39
+    },
+    {
+      "first": "台北101/世貿",
+      "second": "萬芳醫院",
+      "training_days": 33
+    },
+    {
+      "first": "台北車站",
+      "second": "忠孝復興",
+      "training_days": 30
+    },
+    {
+      "first": "台北車站",
+      "second": "中山",
+      "training_days": 29
+    },
+    {
+      "first": "台北車站",
+      "second": "忠孝新生",
+      "training_days": 27
+    },
+    {
+      "first": "台北車站",
+      "second": "六張犁",
+      "training_days": 26
+    }
+  ],
+  "大安森林公園": [
+    {
+      "first": "中正紀念堂",
+      "second": "台北101/世貿",
+      "training_days": 33
+    },
+    {
+      "first": "善導寺",
+      "second": "台北101/世貿",
+      "training_days": 32
+    },
+    {
+      "first": "台北車站",
+      "second": "忠孝復興",
+      "training_days": 30
+    },
+    {
+      "first": "台北車站",
+      "second": "中山",
+      "training_days": 29
+    },
+    {
+      "first": "台北車站",
+      "second": "西門",
+      "training_days": 28
+    },
+    {
+      "first": "善導寺",
+      "second": "大安",
+      "training_days": 28
+    }
+  ],
+  "大橋頭站": [
+    {
+      "first": "三民高中",
+      "second": "北門",
+      "training_days": 45
+    },
+    {
+      "first": "三重國小",
+      "second": "三民高中",
+      "training_days": 42
+    },
+    {
+      "first": "三民高中",
+      "second": "台北橋",
+      "training_days": 40
+    },
+    {
+      "first": "台北橋",
+      "second": "北門",
+      "training_days": 39
+    },
+    {
+      "first": "三重國小",
+      "second": "台北橋",
+      "training_days": 37
+    },
+    {
+      "first": "台北橋",
+      "second": "雙連",
+      "training_days": 35
+    }
+  ],
+  "大湖公園": [
+    {
+      "first": "南港",
+      "second": "南港展覽館",
+      "training_days": 50
+    },
+    {
+      "first": "東湖",
+      "second": "文德",
+      "training_days": 50
+    },
+    {
+      "first": "東湖",
+      "second": "南港",
+      "training_days": 49
+    },
+    {
+      "first": "文德",
+      "second": "南港展覽館",
+      "training_days": 47
+    },
+    {
+      "first": "文德",
+      "second": "南港",
+      "training_days": 45
+    },
+    {
+      "first": "劍南路",
+      "second": "南港",
+      "training_days": 44
+    }
+  ],
+  "大直": [
+    {
+      "first": "劍南路",
+      "second": "忠孝復興",
+      "training_days": 34
+    },
+    {
+      "first": "松山機場",
+      "second": "劍南路",
+      "training_days": 34
+    },
+    {
+      "first": "劍南路",
+      "second": "台北車站",
+      "training_days": 30
+    },
+    {
+      "first": "台北車站",
+      "second": "忠孝復興",
+      "training_days": 30
+    },
+    {
+      "first": "劍南路",
+      "second": "市政府",
+      "training_days": 27
+    },
+    {
+      "first": "台北車站",
+      "second": "市政府",
+      "training_days": 27
+    }
+  ],
+  "奇岩": [
+    {
+      "first": "復興崗",
+      "second": "新北投",
+      "training_days": 45
+    },
+    {
+      "first": "新北投",
+      "second": "忠義",
+      "training_days": 42
+    },
+    {
+      "first": "圓山",
+      "second": "復興崗",
+      "training_days": 41
+    },
+    {
+      "first": "復興崗",
+      "second": "唭哩岸",
+      "training_days": 39
+    },
+    {
+      "first": "新北投",
+      "second": "北投",
+      "training_days": 38
+    },
+    {
+      "first": "新北投",
+      "second": "唭哩岸",
+      "training_days": 38
+    }
+  ],
+  "小南門": [
+    {
+      "first": "北門",
+      "second": "中正紀念堂",
+      "training_days": 32
+    },
+    {
+      "first": "台北車站",
+      "second": "中山",
+      "training_days": 29
+    },
+    {
+      "first": "台北車站",
+      "second": "北門",
+      "training_days": 29
+    },
+    {
+      "first": "台北車站",
+      "second": "西門",
+      "training_days": 28
+    },
+    {
+      "first": "台北車站",
+      "second": "中正紀念堂",
+      "training_days": 26
+    },
+    {
+      "first": "善導寺",
+      "second": "中正紀念堂",
+      "training_days": 26
+    }
+  ],
+  "小碧潭": [
+    {
+      "first": "秀朗橋",
+      "second": "十四張",
+      "training_days": 31
+    },
+    {
+      "first": "新店",
+      "second": "西門",
+      "training_days": 31
+    },
+    {
+      "first": "秀朗橋",
+      "second": "景平",
+      "training_days": 30
+    },
+    {
+      "first": "新店",
+      "second": "景美",
+      "training_days": 29
+    },
+    {
+      "first": "新店",
+      "second": "台北車站",
+      "training_days": 28
+    },
+    {
+      "first": "台北車站",
+      "second": "西門",
+      "training_days": 28
+    }
+  ],
+  "市政府": [
+    {
+      "first": "南港",
+      "second": "南港展覽館",
+      "training_days": 50
+    },
+    {
+      "first": "南港",
+      "second": "台北101/世貿",
+      "training_days": 44
+    },
+    {
+      "first": "台北車站",
+      "second": "南港",
+      "training_days": 42
+    },
+    {
+      "first": "南港展覽館",
+      "second": "台北101/世貿",
+      "training_days": 40
+    },
+    {
+      "first": "南港",
+      "second": "永春",
+      "training_days": 32
+    },
+    {
+      "first": "台北車站",
+      "second": "忠孝復興",
+      "training_days": 30
+    }
+  ],
+  "幸福": [
+    {
+      "first": "Y板橋",
+      "second": "西門",
+      "training_days": 25
+    },
+    {
+      "first": "新埔民生",
+      "second": "Y板橋",
+      "training_days": 24
+    },
+    {
+      "first": "新莊",
+      "second": "Y板橋",
+      "training_days": 24
+    },
+    {
+      "first": "Y板橋",
+      "second": "三重",
+      "training_days": 23
+    },
+    {
+      "first": "新北產業園區",
+      "second": "Y板橋",
+      "training_days": 23
+    },
+    {
+      "first": "Y板橋",
+      "second": "頭前庄",
+      "training_days": 23
+    }
+  ],
+  "府中": [
+    {
+      "first": "海山",
+      "second": "BL板橋",
+      "training_days": 43
+    },
+    {
+      "first": "台北車站",
+      "second": "BL板橋",
+      "training_days": 37
+    },
+    {
+      "first": "BL板橋",
+      "second": "忠孝復興",
+      "training_days": 35
+    },
+    {
+      "first": "BL板橋",
+      "second": "西門",
+      "training_days": 35
+    },
+    {
+      "first": "海山",
+      "second": "忠孝復興",
+      "training_days": 35
+    },
+    {
+      "first": "海山",
+      "second": "台北車站",
+      "training_days": 34
+    }
+  ],
+  "後山埤": [
+    {
+      "first": "南港",
+      "second": "南港展覽館",
+      "training_days": 50
+    },
+    {
+      "first": "南港",
+      "second": "台北101/世貿",
+      "training_days": 44
+    },
+    {
+      "first": "台北車站",
+      "second": "南港",
+      "training_days": 42
+    },
+    {
+      "first": "南港展覽館",
+      "second": "台北101/世貿",
+      "training_days": 40
+    },
+    {
+      "first": "南港",
+      "second": "永春",
+      "training_days": 32
+    },
+    {
+      "first": "台北車站",
+      "second": "忠孝復興",
+      "training_days": 30
+    }
+  ],
+  "徐匯中學": [
+    {
+      "first": "蘆洲",
+      "second": "三民高中",
+      "training_days": 53
+    },
+    {
+      "first": "大橋頭站",
+      "second": "中山",
+      "training_days": 52
+    },
+    {
+      "first": "三民高中",
+      "second": "大橋頭站",
+      "training_days": 51
+    },
+    {
+      "first": "蘆洲",
+      "second": "大橋頭站",
+      "training_days": 51
+    },
+    {
+      "first": "三民高中",
+      "second": "菜寮",
+      "training_days": 50
+    },
+    {
+      "first": "大橋頭站",
+      "second": "菜寮",
+      "training_days": 50
+    }
+  ],
+  "復興崗": [
+    {
+      "first": "新北投",
+      "second": "忠義",
+      "training_days": 42
+    },
+    {
+      "first": "新北投",
+      "second": "奇岩",
+      "training_days": 41
+    },
+    {
+      "first": "新北投",
+      "second": "北投",
+      "training_days": 38
+    },
+    {
+      "first": "新北投",
+      "second": "唭哩岸",
+      "training_days": 38
+    },
+    {
+      "first": "淡水",
+      "second": "紅樹林",
+      "training_days": 35
+    },
+    {
+      "first": "北投",
+      "second": "唭哩岸",
+      "training_days": 34
+    }
+  ],
+  "忠孝復興": [
+    {
+      "first": "台北車站",
+      "second": "BL板橋",
+      "training_days": 37
+    },
+    {
+      "first": "南港展覽館",
+      "second": "大安森林公園",
+      "training_days": 37
+    },
+    {
+      "first": "BL板橋",
+      "second": "西門",
+      "training_days": 35
+    },
+    {
+      "first": "BL板橋",
+      "second": "市政府",
+      "training_days": 33
+    },
+    {
+      "first": "BL板橋",
+      "second": "忠孝新生",
+      "training_days": 32
+    },
+    {
+      "first": "南港展覽館",
+      "second": "台北小巨蛋",
+      "training_days": 32
+    }
+  ],
+  "忠孝敦化": [
+    {
+      "first": "南港",
+      "second": "南港展覽館",
+      "training_days": 50
+    },
+    {
+      "first": "BL板橋",
+      "second": "南港",
+      "training_days": 48
+    },
+    {
+      "first": "南港",
+      "second": "台北101/世貿",
+      "training_days": 44
+    },
+    {
+      "first": "台北車站",
+      "second": "南港",
+      "training_days": 42
+    },
+    {
+      "first": "南港展覽館",
+      "second": "台北101/世貿",
+      "training_days": 40
+    },
+    {
+      "first": "台北車站",
+      "second": "BL板橋",
+      "training_days": 37
+    }
+  ],
+  "忠孝新生": [
+    {
+      "first": "台北車站",
+      "second": "BL板橋",
+      "training_days": 37
+    },
+    {
+      "first": "BL板橋",
+      "second": "忠孝復興",
+      "training_days": 35
+    },
+    {
+      "first": "BL板橋",
+      "second": "西門",
+      "training_days": 35
+    },
+    {
+      "first": "BL板橋",
+      "second": "市政府",
+      "training_days": 33
+    },
+    {
+      "first": "台北車站",
+      "second": "忠孝復興",
+      "training_days": 30
+    },
+    {
+      "first": "台北車站",
+      "second": "西門",
+      "training_days": 28
+    }
+  ],
+  "忠義": [
+    {
+      "first": "復興崗",
+      "second": "奇岩",
+      "training_days": 45
+    },
+    {
+      "first": "復興崗",
+      "second": "新北投",
+      "training_days": 45
+    },
+    {
+      "first": "圓山",
+      "second": "復興崗",
+      "training_days": 41
+    },
+    {
+      "first": "新北投",
+      "second": "奇岩",
+      "training_days": 41
+    },
+    {
+      "first": "復興崗",
+      "second": "唭哩岸",
+      "training_days": 39
+    },
+    {
+      "first": "紅樹林",
+      "second": "復興崗",
+      "training_days": 39
+    }
+  ],
+  "文德": [
+    {
+      "first": "大湖公園",
+      "second": "東湖",
+      "training_days": 57
+    },
+    {
+      "first": "南港",
+      "second": "南港展覽館",
+      "training_days": 50
+    },
+    {
+      "first": "大湖公園",
+      "second": "南港",
+      "training_days": 49
+    },
+    {
+      "first": "東湖",
+      "second": "南港",
+      "training_days": 49
+    },
+    {
+      "first": "南港展覽館",
+      "second": "大湖公園",
+      "training_days": 48
+    },
+    {
+      "first": "劍南路",
+      "second": "南港",
+      "training_days": 44
+    }
+  ],
+  "新北投": [
+    {
+      "first": "復興崗",
+      "second": "奇岩",
+      "training_days": 45
+    },
+    {
+      "first": "圓山",
+      "second": "復興崗",
+      "training_days": 41
+    },
+    {
+      "first": "復興崗",
+      "second": "唭哩岸",
+      "training_days": 39
+    },
+    {
+      "first": "復興崗",
+      "second": "忠義",
+      "training_days": 37
+    },
+    {
+      "first": "北投",
+      "second": "唭哩岸",
+      "training_days": 34
+    },
+    {
+      "first": "淡水",
+      "second": "唭哩岸",
+      "training_days": 33
+    }
+  ],
+  "新北產業園區": [
+    {
+      "first": "幸福",
+      "second": "Y板橋",
+      "training_days": 36
+    },
+    {
+      "first": "三民高中",
+      "second": "徐匯中學",
+      "training_days": 31
+    },
+    {
+      "first": "幸福",
+      "second": "徐匯中學",
+      "training_days": 31
+    },
+    {
+      "first": "Y板橋",
+      "second": "徐匯中學",
+      "training_days": 30
+    },
+    {
+      "first": "三民高中",
+      "second": "Y板橋",
+      "training_days": 29
+    },
+    {
+      "first": "三和國中",
+      "second": "徐匯中學",
+      "training_days": 29
+    }
+  ],
+  "新埔": [
+    {
+      "first": "新莊",
+      "second": "頭前庄",
+      "training_days": 39
+    },
+    {
+      "first": "台北車站",
+      "second": "BL板橋",
+      "training_days": 37
+    },
+    {
+      "first": "BL板橋",
+      "second": "忠孝復興",
+      "training_days": 35
+    },
+    {
+      "first": "新莊",
+      "second": "BL板橋",
+      "training_days": 35
+    },
+    {
+      "first": "BL板橋",
+      "second": "西門",
+      "training_days": 35
+    },
+    {
+      "first": "BL板橋",
+      "second": "市政府",
+      "training_days": 33
+    }
+  ],
+  "新埔民生": [
+    {
+      "first": "幸福",
+      "second": "Y板橋",
+      "training_days": 36
+    },
+    {
+      "first": "迴龍",
+      "second": "Y板橋",
+      "training_days": 28
+    },
+    {
+      "first": "新莊",
+      "second": "幸福",
+      "training_days": 28
+    },
+    {
+      "first": "幸福",
+      "second": "中和",
+      "training_days": 27
+    },
+    {
+      "first": "Y板橋",
+      "second": "板新",
+      "training_days": 26
+    },
+    {
+      "first": "幸福",
+      "second": "迴龍",
+      "training_days": 26
+    }
+  ],
+  "新店": [
+    {
+      "first": "秀朗橋",
+      "second": "小碧潭",
+      "training_days": 34
+    },
+    {
+      "first": "小碧潭",
+      "second": "台北車站",
+      "training_days": 32
+    },
+    {
+      "first": "小碧潭",
+      "second": "西門",
+      "training_days": 32
+    },
+    {
+      "first": "小碧潭",
+      "second": "中山",
+      "training_days": 31
+    },
+    {
+      "first": "秀朗橋",
+      "second": "十四張",
+      "training_days": 31
+    },
+    {
+      "first": "秀朗橋",
+      "second": "景平",
+      "training_days": 30
+    }
+  ],
+  "新店區公所": [
+    {
+      "first": "新店",
+      "second": "小碧潭",
+      "training_days": 46
+    },
+    {
+      "first": "秀朗橋",
+      "second": "小碧潭",
+      "training_days": 34
+    },
+    {
+      "first": "小碧潭",
+      "second": "台北車站",
+      "training_days": 32
+    },
+    {
+      "first": "小碧潭",
+      "second": "西門",
+      "training_days": 32
+    },
+    {
+      "first": "小碧潭",
+      "second": "中山",
+      "training_days": 31
+    },
+    {
+      "first": "新店",
+      "second": "中山",
+      "training_days": 31
+    }
+  ],
+  "新莊": [
+    {
+      "first": "迴龍",
+      "second": "大橋頭站",
+      "training_days": 59
+    },
+    {
+      "first": "迴龍",
+      "second": "BL板橋",
+      "training_days": 47
+    },
+    {
+      "first": "大橋頭站",
+      "second": "BL板橋",
+      "training_days": 43
+    },
+    {
+      "first": "迴龍",
+      "second": "頭前庄",
+      "training_days": 43
+    },
+    {
+      "first": "大橋頭站",
+      "second": "市政府",
+      "training_days": 40
+    },
+    {
+      "first": "台北車站",
+      "second": "BL板橋",
+      "training_days": 37
+    }
+  ],
+  "昆陽": [
+    {
+      "first": "南港",
+      "second": "南港展覽館",
+      "training_days": 50
+    },
+    {
+      "first": "東湖",
+      "second": "南港",
+      "training_days": 49
+    },
+    {
+      "first": "南港展覽館",
+      "second": "南港軟體園區",
+      "training_days": 43
+    },
+    {
+      "first": "台北車站",
+      "second": "南港",
+      "training_days": 42
+    },
+    {
+      "first": "南港展覽館",
+      "second": "東湖",
+      "training_days": 39
+    },
+    {
+      "first": "葫洲",
+      "second": "南港",
+      "training_days": 38
+    }
+  ],
+  "明德": [
+    {
+      "first": "新北投",
+      "second": "奇岩",
+      "training_days": 41
+    },
+    {
+      "first": "新北投",
+      "second": "北投",
+      "training_days": 38
+    },
+    {
+      "first": "新北投",
+      "second": "唭哩岸",
+      "training_days": 38
+    },
+    {
+      "first": "北投",
+      "second": "唭哩岸",
+      "training_days": 34
+    },
+    {
+      "first": "圓山",
+      "second": "新北投",
+      "training_days": 34
+    },
+    {
+      "first": "新北投",
+      "second": "淡水",
+      "training_days": 34
+    }
+  ],
+  "景安": [
+    {
+      "first": "秀朗橋",
+      "second": "十四張",
+      "training_days": 31
+    },
+    {
+      "first": "秀朗橋",
+      "second": "景平",
+      "training_days": 30
+    },
+    {
+      "first": "台北車站",
+      "second": "西門",
+      "training_days": 28
+    },
+    {
+      "first": "秀朗橋",
+      "second": "中和",
+      "training_days": 27
+    },
+    {
+      "first": "台北車站",
+      "second": "市政府",
+      "training_days": 27
+    },
+    {
+      "first": "南勢角",
+      "second": "西門",
+      "training_days": 26
+    }
+  ],
+  "景平": [
+    {
+      "first": "秀朗橋",
+      "second": "Y板橋",
+      "training_days": 35
+    },
+    {
+      "first": "中原",
+      "second": "秀朗橋",
+      "training_days": 31
+    },
+    {
+      "first": "秀朗橋",
+      "second": "十四張",
+      "training_days": 31
+    },
+    {
+      "first": "秀朗橋",
+      "second": "板新",
+      "training_days": 30
+    },
+    {
+      "first": "台北車站",
+      "second": "Y板橋",
+      "training_days": 29
+    },
+    {
+      "first": "秀朗橋",
+      "second": "中和",
+      "training_days": 27
+    }
+  ],
+  "景美": [
+    {
+      "first": "辛亥",
+      "second": "中山",
+      "training_days": 44
+    },
+    {
+      "first": "辛亥",
+      "second": "西門",
+      "training_days": 43
+    },
+    {
+      "first": "萬隆",
+      "second": "辛亥",
+      "training_days": 40
+    },
+    {
+      "first": "辛亥",
+      "second": "新店",
+      "training_days": 39
+    },
+    {
+      "first": "秀朗橋",
+      "second": "辛亥",
+      "training_days": 39
+    },
+    {
+      "first": "辛亥",
+      "second": "萬芳醫院",
+      "training_days": 36
+    }
+  ],
+  "木柵": [
+    {
+      "first": "辛亥",
+      "second": "動物園",
+      "training_days": 71
+    },
+    {
+      "first": "萬芳社區",
+      "second": "動物園",
+      "training_days": 58
+    },
+    {
+      "first": "動物園",
+      "second": "麟光",
+      "training_days": 56
+    },
+    {
+      "first": "辛亥",
+      "second": "麟光",
+      "training_days": 54
+    },
+    {
+      "first": "萬芳社區",
+      "second": "辛亥",
+      "training_days": 50
+    },
+    {
+      "first": "萬隆",
+      "second": "辛亥",
+      "training_days": 40
+    }
+  ],
+  "東湖": [
+    {
+      "first": "文德",
+      "second": "大湖公園",
+      "training_days": 55
+    },
+    {
+      "first": "南港",
+      "second": "南港展覽館",
+      "training_days": 50
+    },
+    {
+      "first": "大湖公園",
+      "second": "南港",
+      "training_days": 49
+    },
+    {
+      "first": "南港展覽館",
+      "second": "大湖公園",
+      "training_days": 48
+    },
+    {
+      "first": "文德",
+      "second": "南港展覽館",
+      "training_days": 47
+    },
+    {
+      "first": "文德",
+      "second": "南港",
+      "training_days": 45
+    }
+  ],
+  "東門": [
+    {
+      "first": "台北101/世貿",
+      "second": "大安森林公園",
+      "training_days": 39
+    },
+    {
+      "first": "中正紀念堂",
+      "second": "台北101/世貿",
+      "training_days": 33
+    },
+    {
+      "first": "善導寺",
+      "second": "台北101/世貿",
+      "training_days": 32
+    },
+    {
+      "first": "台北車站",
+      "second": "中山",
+      "training_days": 29
+    },
+    {
+      "first": "中正紀念堂",
+      "second": "大安森林公園",
+      "training_days": 28
+    },
+    {
+      "first": "台北車站",
+      "second": "西門",
+      "training_days": 28
+    }
+  ],
+  "松山": [
+    {
+      "first": "台北車站",
+      "second": "中山",
+      "training_days": 29
+    },
+    {
+      "first": "台北101/世貿",
+      "second": "台北小巨蛋",
+      "training_days": 28
+    },
+    {
+      "first": "台北車站",
+      "second": "西門",
+      "training_days": 28
+    },
+    {
+      "first": "台北車站",
+      "second": "市政府",
+      "training_days": 27
+    },
+    {
+      "first": "台北101/世貿",
+      "second": "象山",
+      "training_days": 25
+    },
+    {
+      "first": "台北101/世貿",
+      "second": "國父紀念館",
+      "training_days": 23
+    }
+  ],
+  "松山機場": [
+    {
+      "first": "港墘",
+      "second": "西湖",
+      "training_days": 35
+    },
+    {
+      "first": "劍南路",
+      "second": "忠孝復興",
+      "training_days": 34
+    },
+    {
+      "first": "大直",
+      "second": "西湖",
+      "training_days": 33
+    },
+    {
+      "first": "大直",
+      "second": "港墘",
+      "training_days": 31
+    },
+    {
+      "first": "劍南路",
+      "second": "台北車站",
+      "training_days": 30
+    },
+    {
+      "first": "台北車站",
+      "second": "忠孝復興",
+      "training_days": 30
+    }
+  ],
+  "松江南京": [
+    {
+      "first": "台北車站",
+      "second": "中山",
+      "training_days": 29
+    },
+    {
+      "first": "台北車站",
+      "second": "西門",
+      "training_days": 28
+    },
+    {
+      "first": "台北車站",
+      "second": "忠孝新生",
+      "training_days": 27
+    },
+    {
+      "first": "南勢角",
+      "second": "中山",
+      "training_days": 26
+    },
+    {
+      "first": "南勢角",
+      "second": "西門",
+      "training_days": 26
+    },
+    {
+      "first": "台北車站",
+      "second": "松山",
+      "training_days": 25
+    }
+  ],
+  "板新": [
+    {
+      "first": "幸福",
+      "second": "Y板橋",
+      "training_days": 36
+    },
+    {
+      "first": "幸福",
+      "second": "中原",
+      "training_days": 28
+    },
+    {
+      "first": "景平",
+      "second": "幸福",
+      "training_days": 28
+    },
+    {
+      "first": "幸福",
+      "second": "中和",
+      "training_days": 27
+    },
+    {
+      "first": "中原",
+      "second": "橋和",
+      "training_days": 26
+    },
+    {
+      "first": "新埔民生",
+      "second": "Y板橋",
+      "training_days": 24
+    }
+  ],
+  "橋和": [
+    {
+      "first": "景平",
+      "second": "板新",
+      "training_days": 28
+    },
+    {
+      "first": "Y板橋",
+      "second": "板新",
+      "training_days": 26
+    },
+    {
+      "first": "中原",
+      "second": "板新",
+      "training_days": 26
+    },
+    {
+      "first": "南勢角",
+      "second": "Y板橋",
+      "training_days": 24
+    },
+    {
+      "first": "新埔民生",
+      "second": "Y板橋",
+      "training_days": 24
+    },
+    {
+      "first": "中原",
+      "second": "新北產業園區",
+      "training_days": 24
+    }
+  ],
+  "民權西路": [
+    {
+      "first": "大橋頭站",
+      "second": "北門",
+      "training_days": 53
+    },
+    {
+      "first": "大橋頭站",
+      "second": "中山",
+      "training_days": 52
+    },
+    {
+      "first": "大橋頭站",
+      "second": "雙連",
+      "training_days": 43
+    },
+    {
+      "first": "大橋頭站",
+      "second": "台北車站",
+      "training_days": 34
+    },
+    {
+      "first": "淡水",
+      "second": "大橋頭站",
+      "training_days": 33
+    },
+    {
+      "first": "淡水",
+      "second": "劍潭",
+      "training_days": 32
+    }
+  ],
+  "永安市場": [
+    {
+      "first": "秀朗橋",
+      "second": "十四張",
+      "training_days": 31
+    },
+    {
+      "first": "秀朗橋",
+      "second": "景平",
+      "training_days": 30
+    },
+    {
+      "first": "台北車站",
+      "second": "西門",
+      "training_days": 28
+    },
+    {
+      "first": "秀朗橋",
+      "second": "中和",
+      "training_days": 27
+    },
+    {
+      "first": "台北車站",
+      "second": "市政府",
+      "training_days": 27
+    },
+    {
+      "first": "台北車站",
+      "second": "忠孝新生",
+      "training_days": 27
+    }
+  ],
+  "永寧": [
+    {
+      "first": "土城",
+      "second": "BL板橋",
+      "training_days": 43
+    },
+    {
+      "first": "海山",
+      "second": "BL板橋",
+      "training_days": 43
+    },
+    {
+      "first": "海山",
+      "second": "土城",
+      "training_days": 43
+    },
+    {
+      "first": "台北車站",
+      "second": "BL板橋",
+      "training_days": 37
+    },
+    {
+      "first": "BL板橋",
+      "second": "西門",
+      "training_days": 35
+    },
+    {
+      "first": "海山",
+      "second": "台北車站",
+      "training_days": 34
+    }
+  ],
+  "永春": [
+    {
+      "first": "南港",
+      "second": "南港展覽館",
+      "training_days": 50
+    },
+    {
+      "first": "南港",
+      "second": "台北101/世貿",
+      "training_days": 44
+    },
+    {
+      "first": "台北車站",
+      "second": "南港",
+      "training_days": 42
+    },
+    {
+      "first": "南港展覽館",
+      "second": "台北101/世貿",
+      "training_days": 40
+    },
+    {
+      "first": "台北車站",
+      "second": "忠孝復興",
+      "training_days": 30
+    },
+    {
+      "first": "南港展覽館",
+      "second": "國父紀念館",
+      "training_days": 28
+    }
+  ],
+  "江子翠": [
+    {
+      "first": "新莊",
+      "second": "頭前庄",
+      "training_days": 39
+    },
+    {
+      "first": "台北車站",
+      "second": "BL板橋",
+      "training_days": 37
+    },
+    {
+      "first": "BL板橋",
+      "second": "忠孝復興",
+      "training_days": 35
+    },
+    {
+      "first": "新莊",
+      "second": "BL板橋",
+      "training_days": 35
+    },
+    {
+      "first": "BL板橋",
+      "second": "西門",
+      "training_days": 35
+    },
+    {
+      "first": "新莊",
+      "second": "先嗇宮",
+      "training_days": 35
+    }
+  ],
+  "海山": [
+    {
+      "first": "永寧",
+      "second": "BL板橋",
+      "training_days": 45
+    },
+    {
+      "first": "土城",
+      "second": "BL板橋",
+      "training_days": 43
+    },
+    {
+      "first": "永寧",
+      "second": "土城",
+      "training_days": 42
+    },
+    {
+      "first": "土城",
+      "second": "忠孝復興",
+      "training_days": 40
+    },
+    {
+      "first": "台北車站",
+      "second": "BL板橋",
+      "training_days": 37
+    },
+    {
+      "first": "永寧",
+      "second": "台北車站",
+      "training_days": 37
+    }
+  ],
+  "淡水": [
+    {
+      "first": "復興崗",
+      "second": "奇岩",
+      "training_days": 45
+    },
+    {
+      "first": "復興崗",
+      "second": "新北投",
+      "training_days": 45
+    },
+    {
+      "first": "新北投",
+      "second": "忠義",
+      "training_days": 42
+    },
+    {
+      "first": "圓山",
+      "second": "復興崗",
+      "training_days": 41
+    },
+    {
+      "first": "新北投",
+      "second": "奇岩",
+      "training_days": 41
+    },
+    {
+      "first": "紅樹林",
+      "second": "復興崗",
+      "training_days": 39
+    }
+  ],
+  "港墘": [
+    {
+      "first": "文德",
+      "second": "大湖公園",
+      "training_days": 55
+    },
+    {
+      "first": "南港展覽館",
+      "second": "大湖公園",
+      "training_days": 48
+    },
+    {
+      "first": "文德",
+      "second": "南港展覽館",
+      "training_days": 47
+    },
+    {
+      "first": "大湖公園",
+      "second": "劍南路",
+      "training_days": 44
+    },
+    {
+      "first": "大湖公園",
+      "second": "內湖",
+      "training_days": 42
+    },
+    {
+      "first": "文德",
+      "second": "劍南路",
+      "training_days": 40
+    }
+  ],
+  "石牌": [
+    {
+      "first": "新北投",
+      "second": "奇岩",
+      "training_days": 41
+    },
+    {
+      "first": "新北投",
+      "second": "北投",
+      "training_days": 38
+    },
+    {
+      "first": "新北投",
+      "second": "唭哩岸",
+      "training_days": 38
+    },
+    {
+      "first": "北投",
+      "second": "唭哩岸",
+      "training_days": 34
+    },
+    {
+      "first": "圓山",
+      "second": "新北投",
+      "training_days": 34
+    },
+    {
+      "first": "新北投",
+      "second": "淡水",
+      "training_days": 34
+    }
+  ],
+  "秀朗橋": [
+    {
+      "first": "台北車站",
+      "second": "Y板橋",
+      "training_days": 29
+    },
+    {
+      "first": "小碧潭",
+      "second": "Y板橋",
+      "training_days": 29
+    },
+    {
+      "first": "小碧潭",
+      "second": "十四張",
+      "training_days": 27
+    },
+    {
+      "first": "Y板橋",
+      "second": "中山",
+      "training_days": 25
+    },
+    {
+      "first": "Y板橋",
+      "second": "西門",
+      "training_days": 25
+    },
+    {
+      "first": "小碧潭",
+      "second": "中和",
+      "training_days": 25
+    }
+  ],
+  "科技大樓": [
+    {
+      "first": "港墘",
+      "second": "西湖",
+      "training_days": 35
+    },
+    {
+      "first": "麟光",
+      "second": "六張犁",
+      "training_days": 34
+    },
+    {
+      "first": "港墘",
+      "second": "麟光",
+      "training_days": 33
+    },
+    {
+      "first": "台北車站",
+      "second": "麟光",
+      "training_days": 32
+    },
+    {
+      "first": "大安",
+      "second": "港墘",
+      "training_days": 32
+    },
+    {
+      "first": "港墘",
+      "second": "大安森林公園",
+      "training_days": 32
+    }
+  ],
+  "竹圍": [
+    {
+      "first": "復興崗",
+      "second": "奇岩",
+      "training_days": 45
+    },
+    {
+      "first": "復興崗",
+      "second": "新北投",
+      "training_days": 45
+    },
+    {
+      "first": "新北投",
+      "second": "忠義",
+      "training_days": 42
+    },
+    {
+      "first": "新北投",
+      "second": "奇岩",
+      "training_days": 41
+    },
+    {
+      "first": "紅樹林",
+      "second": "復興崗",
+      "training_days": 39
+    },
+    {
+      "first": "新北投",
+      "second": "北投",
+      "training_days": 38
+    }
+  ],
+  "紅樹林": [
+    {
+      "first": "復興崗",
+      "second": "奇岩",
+      "training_days": 45
+    },
+    {
+      "first": "復興崗",
+      "second": "新北投",
+      "training_days": 45
+    },
+    {
+      "first": "新北投",
+      "second": "忠義",
+      "training_days": 42
+    },
+    {
+      "first": "圓山",
+      "second": "復興崗",
+      "training_days": 41
+    },
+    {
+      "first": "新北投",
+      "second": "奇岩",
+      "training_days": 41
+    },
+    {
+      "first": "新北投",
+      "second": "北投",
+      "training_days": 38
+    }
+  ],
+  "芝山": [
+    {
+      "first": "北投",
+      "second": "唭哩岸",
+      "training_days": 34
+    },
+    {
+      "first": "淡水",
+      "second": "唭哩岸",
+      "training_days": 33
+    },
+    {
+      "first": "圓山",
+      "second": "奇岩",
+      "training_days": 33
+    },
+    {
+      "first": "淡水",
+      "second": "劍潭",
+      "training_days": 32
+    },
+    {
+      "first": "奇岩",
+      "second": "唭哩岸",
+      "training_days": 31
+    },
+    {
+      "first": "圓山",
+      "second": "唭哩岸",
+      "training_days": 30
+    }
+  ],
+  "菜寮": [
+    {
+      "first": "迴龍",
+      "second": "大橋頭站",
+      "training_days": 59
+    },
+    {
+      "first": "迴龍",
+      "second": "徐匯中學",
+      "training_days": 55
+    },
+    {
+      "first": "大橋頭站",
+      "second": "北門",
+      "training_days": 53
+    },
+    {
+      "first": "大橋頭站",
+      "second": "徐匯中學",
+      "training_days": 52
+    },
+    {
+      "first": "迴龍",
+      "second": "新莊",
+      "training_days": 50
+    },
+    {
+      "first": "三和國中",
+      "second": "徐匯中學",
+      "training_days": 49
+    }
+  ],
+  "萬芳社區": [
+    {
+      "first": "辛亥",
+      "second": "動物園",
+      "training_days": 71
+    },
+    {
+      "first": "木柵",
+      "second": "動物園",
+      "training_days": 62
+    },
+    {
+      "first": "動物園",
+      "second": "麟光",
+      "training_days": 56
+    },
+    {
+      "first": "辛亥",
+      "second": "麟光",
+      "training_days": 54
+    },
+    {
+      "first": "辛亥",
+      "second": "木柵",
+      "training_days": 52
+    },
+    {
+      "first": "萬隆",
+      "second": "辛亥",
+      "training_days": 40
+    }
+  ],
+  "萬芳醫院": [
+    {
+      "first": "辛亥",
+      "second": "動物園",
+      "training_days": 71
+    },
+    {
+      "first": "木柵",
+      "second": "動物園",
+      "training_days": 62
+    },
+    {
+      "first": "萬芳社區",
+      "second": "動物園",
+      "training_days": 58
+    },
+    {
+      "first": "動物園",
+      "second": "麟光",
+      "training_days": 56
+    },
+    {
+      "first": "辛亥",
+      "second": "麟光",
+      "training_days": 54
+    },
+    {
+      "first": "辛亥",
+      "second": "木柵",
+      "training_days": 52
+    }
+  ],
+  "萬隆": [
+    {
+      "first": "辛亥",
+      "second": "中正紀念堂",
+      "training_days": 48
+    },
+    {
+      "first": "辛亥",
+      "second": "中山",
+      "training_days": 44
+    },
+    {
+      "first": "辛亥",
+      "second": "西門",
+      "training_days": 43
+    },
+    {
+      "first": "秀朗橋",
+      "second": "辛亥",
+      "training_days": 39
+    },
+    {
+      "first": "辛亥",
+      "second": "萬芳醫院",
+      "training_days": 36
+    },
+    {
+      "first": "辛亥",
+      "second": "台北車站",
+      "training_days": 34
+    }
+  ],
+  "葫洲": [
+    {
+      "first": "大湖公園",
+      "second": "東湖",
+      "training_days": 57
+    },
+    {
+      "first": "文德",
+      "second": "大湖公園",
+      "training_days": 55
+    },
+    {
+      "first": "南港",
+      "second": "南港展覽館",
+      "training_days": 50
+    },
+    {
+      "first": "東湖",
+      "second": "文德",
+      "training_days": 50
+    },
+    {
+      "first": "大湖公園",
+      "second": "南港",
+      "training_days": 49
+    },
+    {
+      "first": "東湖",
+      "second": "南港",
+      "training_days": 49
+    }
+  ],
+  "蘆洲": [
+    {
+      "first": "三民高中",
+      "second": "徐匯中學",
+      "training_days": 51
+    },
+    {
+      "first": "三民高中",
+      "second": "菜寮",
+      "training_days": 50
+    },
+    {
+      "first": "三和國中",
+      "second": "徐匯中學",
+      "training_days": 49
+    },
+    {
+      "first": "菜寮",
+      "second": "徐匯中學",
+      "training_days": 46
+    },
+    {
+      "first": "三重國小",
+      "second": "徐匯中學",
+      "training_days": 45
+    },
+    {
+      "first": "三和國中",
+      "second": "三民高中",
+      "training_days": 44
+    }
+  ],
+  "行天宮": [
+    {
+      "first": "台北車站",
+      "second": "中山",
+      "training_days": 29
+    },
+    {
+      "first": "台北車站",
+      "second": "西門",
+      "training_days": 28
+    },
+    {
+      "first": "台北車站",
+      "second": "市政府",
+      "training_days": 27
+    },
+    {
+      "first": "圓山",
+      "second": "永安市場",
+      "training_days": 27
+    },
+    {
+      "first": "南勢角",
+      "second": "中山",
+      "training_days": 26
+    },
+    {
+      "first": "南勢角",
+      "second": "西門",
+      "training_days": 26
+    }
+  ],
+  "西湖": [
+    {
+      "first": "文德",
+      "second": "南港展覽館",
+      "training_days": 47
+    },
+    {
+      "first": "港墘",
+      "second": "文德",
+      "training_days": 42
+    },
+    {
+      "first": "文德",
+      "second": "劍南路",
+      "training_days": 40
+    },
+    {
+      "first": "松山機場",
+      "second": "文德",
+      "training_days": 38
+    },
+    {
+      "first": "內湖",
+      "second": "文德",
+      "training_days": 37
+    },
+    {
+      "first": "港墘",
+      "second": "南港展覽館",
+      "training_days": 36
+    }
+  ],
+  "西門": [
+    {
+      "first": "台北車站",
+      "second": "BL板橋",
+      "training_days": 37
+    },
+    {
+      "first": "BL板橋",
+      "second": "中山",
+      "training_days": 36
+    },
+    {
+      "first": "BL板橋",
+      "second": "忠孝復興",
+      "training_days": 35
+    },
+    {
+      "first": "BL板橋",
+      "second": "市政府",
+      "training_days": 33
+    },
+    {
+      "first": "北門",
+      "second": "中正紀念堂",
+      "training_days": 32
+    },
+    {
+      "first": "BL板橋",
+      "second": "中正紀念堂",
+      "training_days": 31
+    }
+  ],
+  "象山": [
+    {
+      "first": "麟光",
+      "second": "台北101/世貿",
+      "training_days": 41
+    },
+    {
+      "first": "麟光",
+      "second": "中正紀念堂",
+      "training_days": 35
+    },
+    {
+      "first": "麟光",
+      "second": "六張犁",
+      "training_days": 34
+    },
+    {
+      "first": "中正紀念堂",
+      "second": "台北101/世貿",
+      "training_days": 33
+    },
+    {
+      "first": "淡水",
+      "second": "麟光",
+      "training_days": 33
+    },
+    {
+      "first": "台北車站",
+      "second": "麟光",
+      "training_days": 32
+    }
+  ],
+  "輔大": [
+    {
+      "first": "迴龍",
+      "second": "大橋頭站",
+      "training_days": 59
+    },
+    {
+      "first": "丹鳳",
+      "second": "大橋頭站",
+      "training_days": 56
+    },
+    {
+      "first": "迴龍",
+      "second": "丹鳳",
+      "training_days": 55
+    },
+    {
+      "first": "丹鳳",
+      "second": "新莊",
+      "training_days": 53
+    },
+    {
+      "first": "丹鳳",
+      "second": "菜寮",
+      "training_days": 51
+    },
+    {
+      "first": "大橋頭站",
+      "second": "菜寮",
+      "training_days": 50
+    }
+  ],
+  "辛亥": [
+    {
+      "first": "木柵",
+      "second": "動物園",
+      "training_days": 62
+    },
+    {
+      "first": "萬芳社區",
+      "second": "動物園",
+      "training_days": 58
+    },
+    {
+      "first": "動物園",
+      "second": "麟光",
+      "training_days": 56
+    },
+    {
+      "first": "萬芳社區",
+      "second": "木柵",
+      "training_days": 39
+    },
+    {
+      "first": "萬芳社區",
+      "second": "麟光",
+      "training_days": 39
+    },
+    {
+      "first": "木柵",
+      "second": "麟光",
+      "training_days": 38
+    }
+  ],
+  "迴龍": [
+    {
+      "first": "丹鳳",
+      "second": "新莊",
+      "training_days": 53
+    },
+    {
+      "first": "丹鳳",
+      "second": "BL板橋",
+      "training_days": 48
+    },
+    {
+      "first": "丹鳳",
+      "second": "頭前庄",
+      "training_days": 45
+    },
+    {
+      "first": "新莊",
+      "second": "頭前庄",
+      "training_days": 39
+    },
+    {
+      "first": "台北車站",
+      "second": "BL板橋",
+      "training_days": 37
+    },
+    {
+      "first": "輔大",
+      "second": "新莊",
+      "training_days": 37
+    }
+  ],
+  "關渡": [
+    {
+      "first": "蘆洲",
+      "second": "復興崗",
+      "training_days": 48
+    },
+    {
+      "first": "新北投",
+      "second": "蘆洲",
+      "training_days": 47
+    },
+    {
+      "first": "復興崗",
+      "second": "奇岩",
+      "training_days": 45
+    },
+    {
+      "first": "復興崗",
+      "second": "新北投",
+      "training_days": 45
+    },
+    {
+      "first": "北投",
+      "second": "蘆洲",
+      "training_days": 44
+    },
+    {
+      "first": "新北投",
+      "second": "忠義",
+      "training_days": 42
+    }
+  ],
+  "雙連": [
+    {
+      "first": "大橋頭站",
+      "second": "北門",
+      "training_days": 53
+    },
+    {
+      "first": "大橋頭站",
+      "second": "中山",
+      "training_days": 52
+    },
+    {
+      "first": "大橋頭站",
+      "second": "西門",
+      "training_days": 43
+    },
+    {
+      "first": "大橋頭站",
+      "second": "台北車站",
+      "training_days": 34
+    },
+    {
+      "first": "台北101/世貿",
+      "second": "大橋頭站",
+      "training_days": 33
+    },
+    {
+      "first": "淡水",
+      "second": "大橋頭站",
+      "training_days": 33
+    }
+  ],
+  "頂埔": [
+    {
+      "first": "迴龍",
+      "second": "BL板橋",
+      "training_days": 47
+    },
+    {
+      "first": "迴龍",
+      "second": "永寧",
+      "training_days": 47
+    },
+    {
+      "first": "永寧",
+      "second": "BL板橋",
+      "training_days": 45
+    },
+    {
+      "first": "迴龍",
+      "second": "土城",
+      "training_days": 45
+    },
+    {
+      "first": "迴龍",
+      "second": "海山",
+      "training_days": 45
+    },
+    {
+      "first": "土城",
+      "second": "BL板橋",
+      "training_days": 43
+    }
+  ],
+  "頂溪": [
+    {
+      "first": "中正紀念堂",
+      "second": "台北101/世貿",
+      "training_days": 33
+    },
+    {
+      "first": "台北車站",
+      "second": "西門",
+      "training_days": 28
+    },
+    {
+      "first": "台北101/世貿",
+      "second": "景平",
+      "training_days": 27
+    },
+    {
+      "first": "台北車站",
+      "second": "市政府",
+      "training_days": 27
+    },
+    {
+      "first": "台北車站",
+      "second": "忠孝新生",
+      "training_days": 27
+    },
+    {
+      "first": "台北車站",
+      "second": "中正紀念堂",
+      "training_days": 26
+    }
+  ],
+  "頭前庄": [
+    {
+      "first": "迴龍",
+      "second": "大橋頭站",
+      "training_days": 59
+    },
+    {
+      "first": "丹鳳",
+      "second": "大橋頭站",
+      "training_days": 56
+    },
+    {
+      "first": "迴龍",
+      "second": "丹鳳",
+      "training_days": 55
+    },
+    {
+      "first": "丹鳳",
+      "second": "新莊",
+      "training_days": 53
+    },
+    {
+      "first": "迴龍",
+      "second": "新莊",
+      "training_days": 50
+    },
+    {
+      "first": "新莊",
+      "second": "大橋頭站",
+      "training_days": 48
+    }
+  ],
+  "麟光": [
+    {
+      "first": "台北101/世貿",
+      "second": "辛亥",
+      "training_days": 55
+    },
+    {
+      "first": "辛亥",
+      "second": "西門",
+      "training_days": 43
+    },
+    {
+      "first": "辛亥",
+      "second": "六張犁",
+      "training_days": 38
+    },
+    {
+      "first": "辛亥",
+      "second": "萬芳醫院",
+      "training_days": 36
+    },
+    {
+      "first": "辛亥",
+      "second": "台北車站",
+      "training_days": 34
+    },
+    {
+      "first": "台北101/世貿",
+      "second": "萬芳醫院",
+      "training_days": 33
+    }
+  ],
+  "龍山寺": [
+    {
+      "first": "台北車站",
+      "second": "BL板橋",
+      "training_days": 37
+    },
+    {
+      "first": "BL板橋",
+      "second": "忠孝復興",
+      "training_days": 35
+    },
+    {
+      "first": "BL板橋",
+      "second": "西門",
+      "training_days": 35
+    },
+    {
+      "first": "BL板橋",
+      "second": "市政府",
+      "training_days": 33
+    },
+    {
+      "first": "北門",
+      "second": "中正紀念堂",
+      "training_days": 32
+    },
+    {
+      "first": "BL板橋",
+      "second": "中正紀念堂",
+      "training_days": 31
+    }
+  ]
+}

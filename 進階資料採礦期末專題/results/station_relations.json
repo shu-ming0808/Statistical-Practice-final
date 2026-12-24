@@ -1,0 +1,8710 @@
+{
+  "training_cutoff_exclusive": "2024-01-01",
+  "od_source": "train_od.parquet",
+  "coordinate_source": "entrances.csv",
+  "coordinate_sha256": "134d8488c240fb23e04535db6a94da73006f890c83617eeedaa9b26c9f120015",
+  "coordinate_dataset_url": "https://data.taipei/dataset/detail?id=cfa4778c-62c1-497b-b704-756231de348b",
+  "k": 8,
+  "training_station_labels": 119,
+  "coordinate_physical_stations": 119,
+  "unmatched_station_labels": [],
+  "od_neighbors": {
+    "BL板橋": [
+      {
+        "station": "新埔",
+        "weight": 1796244
+      },
+      {
+        "station": "西門",
+        "weight": 1411879
+      },
+      {
+        "station": "海山",
+        "weight": 1350248
+      },
+      {
+        "station": "江子翠",
+        "weight": 1349162
+      },
+      {
+        "station": "台北車站",
+        "weight": 1314374
+      },
+      {
+        "station": "市政府",
+        "weight": 1144068
+      },
+      {
+        "station": "亞東醫院",
+        "weight": 1109317
+      },
+      {
+        "station": "府中",
+        "weight": 1107506
+      }
+    ],
+    "Y板橋": [
+      {
+        "station": "景安",
+        "weight": 126116
+      },
+      {
+        "station": "中和",
+        "weight": 122334
+      },
+      {
+        "station": "新北產業園區",
+        "weight": 106532
+      },
+      {
+        "station": "大坪林",
+        "weight": 106203
+      },
+      {
+        "station": "景平",
+        "weight": 89424
+      },
+      {
+        "station": "幸福",
+        "weight": 89065
+      },
+      {
+        "station": "中原",
+        "weight": 70225
+      },
+      {
+        "station": "輔大",
+        "weight": 68316
+      }
+    ],
+    "七張": [
+      {
+        "station": "台北車站",
+        "weight": 801830
+      },
+      {
+        "station": "西門",
+        "weight": 491388
+      },
+      {
+        "station": "公館",
+        "weight": 481706
+      },
+      {
+        "station": "中山",
+        "weight": 327815
+      },
+      {
+        "station": "古亭",
+        "weight": 301854
+      },
+      {
+        "station": "景美",
+        "weight": 276717
+      },
+      {
+        "station": "新店",
+        "weight": 261197
+      },
+      {
+        "station": "台大醫院",
+        "weight": 246169
+      }
+    ],
+    "三和國中": [
+      {
+        "station": "台北車站",
+        "weight": 506221
+      },
+      {
+        "station": "松江南京",
+        "weight": 302436
+      },
+      {
+        "station": "市政府",
+        "weight": 265388
+      },
+      {
+        "station": "行天宮",
+        "weight": 233433
+      },
+      {
+        "station": "中山",
+        "weight": 217692
+      },
+      {
+        "station": "中山國小",
+        "weight": 198618
+      },
+      {
+        "station": "南京復興",
+        "weight": 192385
+      },
+      {
+        "station": "大橋頭站",
+        "weight": 186732
+      }
+    ],
+    "三民高中": [
+      {
+        "station": "台北車站",
+        "weight": 636463
+      },
+      {
+        "station": "松江南京",
+        "weight": 310075
+      },
+      {
+        "station": "行天宮",
+        "weight": 268788
+      },
+      {
+        "station": "市政府",
+        "weight": 236793
+      },
+      {
+        "station": "中山",
+        "weight": 213224
+      },
+      {
+        "station": "中山國小",
+        "weight": 202232
+      },
+      {
+        "station": "大橋頭站",
+        "weight": 194370
+      },
+      {
+        "station": "民權西路",
+        "weight": 193959
+      }
+    ],
+    "三重": [
+      {
+        "station": "行天宮",
+        "weight": 171837
+      },
+      {
+        "station": "松江南京",
+        "weight": 158107
+      },
+      {
+        "station": "台北橋",
+        "weight": 151007
+      },
+      {
+        "station": "中山國小",
+        "weight": 137800
+      },
+      {
+        "station": "大橋頭站",
+        "weight": 137308
+      },
+      {
+        "station": "新莊",
+        "weight": 121733
+      },
+      {
+        "station": "民權西路",
+        "weight": 120017
+      },
+      {
+        "station": "迴龍",
+        "weight": 108863
+      }
+    ],
+    "三重國小": [
+      {
+        "station": "台北車站",
+        "weight": 476971
+      },
+      {
+        "station": "松江南京",
+        "weight": 269775
+      },
+      {
+        "station": "市政府",
+        "weight": 249032
+      },
+      {
+        "station": "中山",
+        "weight": 202201
+      },
+      {
+        "station": "行天宮",
+        "weight": 201641
+      },
+      {
+        "station": "大橋頭站",
+        "weight": 193170
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 184566
+      },
+      {
+        "station": "南京復興",
+        "weight": 170877
+      }
+    ],
+    "中原": [
+      {
+        "station": "Y板橋",
+        "weight": 70225
+      },
+      {
+        "station": "大坪林",
+        "weight": 24775
+      },
+      {
+        "station": "景安",
+        "weight": 19692
+      },
+      {
+        "station": "新北產業園區",
+        "weight": 18654
+      },
+      {
+        "station": "中和",
+        "weight": 16141
+      },
+      {
+        "station": "景平",
+        "weight": 15796
+      },
+      {
+        "station": "頂溪",
+        "weight": 15164
+      },
+      {
+        "station": "南勢角",
+        "weight": 12709
+      }
+    ],
+    "中和": [
+      {
+        "station": "Y板橋",
+        "weight": 122334
+      },
+      {
+        "station": "大坪林",
+        "weight": 52954
+      },
+      {
+        "station": "新北產業園區",
+        "weight": 39534
+      },
+      {
+        "station": "新埔民生",
+        "weight": 26511
+      },
+      {
+        "station": "景平",
+        "weight": 22429
+      },
+      {
+        "station": "幸福",
+        "weight": 20345
+      },
+      {
+        "station": "景安",
+        "weight": 19216
+      },
+      {
+        "station": "景美",
+        "weight": 19000
+      }
+    ],
+    "中山": [
+      {
+        "station": "台北車站",
+        "weight": 1961656
+      },
+      {
+        "station": "西門",
+        "weight": 1200203
+      },
+      {
+        "station": "劍潭",
+        "weight": 670200
+      },
+      {
+        "station": "淡水",
+        "weight": 666138
+      },
+      {
+        "station": "圓山",
+        "weight": 624138
+      },
+      {
+        "station": "台北101/世貿",
+        "weight": 597046
+      },
+      {
+        "station": "士林",
+        "weight": 576712
+      },
+      {
+        "station": "松山",
+        "weight": 574050
+      }
+    ],
+    "中山國中": [
+      {
+        "station": "台北車站",
+        "weight": 490020
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 428067
+      },
+      {
+        "station": "市政府",
+        "weight": 337077
+      },
+      {
+        "station": "萬芳醫院",
+        "weight": 315403
+      },
+      {
+        "station": "西湖",
+        "weight": 292812
+      },
+      {
+        "station": "科技大樓",
+        "weight": 292305
+      },
+      {
+        "station": "港墘",
+        "weight": 283469
+      },
+      {
+        "station": "南京復興",
+        "weight": 275356
+      }
+    ],
+    "中山國小": [
+      {
+        "station": "台北車站",
+        "weight": 597449
+      },
+      {
+        "station": "市政府",
+        "weight": 299497
+      },
+      {
+        "station": "頂溪",
+        "weight": 294624
+      },
+      {
+        "station": "松江南京",
+        "weight": 273140
+      },
+      {
+        "station": "蘆洲",
+        "weight": 251064
+      },
+      {
+        "station": "西門",
+        "weight": 245321
+      },
+      {
+        "station": "忠孝新生",
+        "weight": 238148
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 209077
+      }
+    ],
+    "中正紀念堂": [
+      {
+        "station": "台北車站",
+        "weight": 2043671
+      },
+      {
+        "station": "西門",
+        "weight": 745071
+      },
+      {
+        "station": "台北101/世貿",
+        "weight": 563396
+      },
+      {
+        "station": "中山",
+        "weight": 377441
+      },
+      {
+        "station": "公館",
+        "weight": 347364
+      },
+      {
+        "station": "圓山",
+        "weight": 304635
+      },
+      {
+        "station": "台大醫院",
+        "weight": 303479
+      },
+      {
+        "station": "頂溪",
+        "weight": 292281
+      }
+    ],
+    "丹鳳": [
+      {
+        "station": "台北車站",
+        "weight": 260815
+      },
+      {
+        "station": "松江南京",
+        "weight": 234240
+      },
+      {
+        "station": "行天宮",
+        "weight": 211891
+      },
+      {
+        "station": "市政府",
+        "weight": 172877
+      },
+      {
+        "station": "中山國小",
+        "weight": 150472
+      },
+      {
+        "station": "民權西路",
+        "weight": 146752
+      },
+      {
+        "station": "忠孝新生",
+        "weight": 140193
+      },
+      {
+        "station": "新莊",
+        "weight": 138150
+      }
+    ],
+    "亞東醫院": [
+      {
+        "station": "BL板橋",
+        "weight": 1109317
+      },
+      {
+        "station": "新埔",
+        "weight": 848530
+      },
+      {
+        "station": "台北車站",
+        "weight": 733800
+      },
+      {
+        "station": "西門",
+        "weight": 650850
+      },
+      {
+        "station": "市政府",
+        "weight": 625811
+      },
+      {
+        "station": "府中",
+        "weight": 484464
+      },
+      {
+        "station": "江子翠",
+        "weight": 451548
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 408822
+      }
+    ],
+    "信義安和": [
+      {
+        "station": "台北車站",
+        "weight": 1371723
+      },
+      {
+        "station": "台北101/世貿",
+        "weight": 451053
+      },
+      {
+        "station": "頂溪",
+        "weight": 296656
+      },
+      {
+        "station": "中山",
+        "weight": 285276
+      },
+      {
+        "station": "西門",
+        "weight": 269438
+      },
+      {
+        "station": "淡水",
+        "weight": 241055
+      },
+      {
+        "station": "圓山",
+        "weight": 234885
+      },
+      {
+        "station": "中正紀念堂",
+        "weight": 226203
+      }
+    ],
+    "先嗇宮": [
+      {
+        "station": "迴龍",
+        "weight": 105394
+      },
+      {
+        "station": "台北車站",
+        "weight": 98517
+      },
+      {
+        "station": "三重",
+        "weight": 85444
+      },
+      {
+        "station": "行天宮",
+        "weight": 85035
+      },
+      {
+        "station": "大橋頭站",
+        "weight": 84511
+      },
+      {
+        "station": "菜寮",
+        "weight": 80132
+      },
+      {
+        "station": "松江南京",
+        "weight": 79332
+      },
+      {
+        "station": "台北橋",
+        "weight": 78432
+      }
+    ],
+    "內湖": [
+      {
+        "station": "南港展覽館",
+        "weight": 308589
+      },
+      {
+        "station": "劍南路",
+        "weight": 300609
+      },
+      {
+        "station": "港墘",
+        "weight": 292295
+      },
+      {
+        "station": "南港",
+        "weight": 274354
+      },
+      {
+        "station": "南京復興",
+        "weight": 238735
+      },
+      {
+        "station": "市政府",
+        "weight": 237330
+      },
+      {
+        "station": "台北車站",
+        "weight": 229248
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 222300
+      }
+    ],
+    "公館": [
+      {
+        "station": "台北車站",
+        "weight": 1991269
+      },
+      {
+        "station": "西門",
+        "weight": 957313
+      },
+      {
+        "station": "大坪林",
+        "weight": 553097
+      },
+      {
+        "station": "中山",
+        "weight": 485256
+      },
+      {
+        "station": "七張",
+        "weight": 481706
+      },
+      {
+        "station": "古亭",
+        "weight": 444686
+      },
+      {
+        "station": "景美",
+        "weight": 442996
+      },
+      {
+        "station": "頂溪",
+        "weight": 430280
+      }
+    ],
+    "六張犁": [
+      {
+        "station": "台北車站",
+        "weight": 482847
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 387796
+      },
+      {
+        "station": "萬芳醫院",
+        "weight": 357363
+      },
+      {
+        "station": "南京復興",
+        "weight": 340766
+      },
+      {
+        "station": "中山國中",
+        "weight": 249787
+      },
+      {
+        "station": "西湖",
+        "weight": 228183
+      },
+      {
+        "station": "港墘",
+        "weight": 213756
+      },
+      {
+        "station": "大安",
+        "weight": 195727
+      }
+    ],
+    "劍南路": [
+      {
+        "station": "南京復興",
+        "weight": 362698
+      },
+      {
+        "station": "台北車站",
+        "weight": 328170
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 326274
+      },
+      {
+        "station": "內湖",
+        "weight": 300609
+      },
+      {
+        "station": "南港展覽館",
+        "weight": 286108
+      },
+      {
+        "station": "港墘",
+        "weight": 268315
+      },
+      {
+        "station": "中山國中",
+        "weight": 267814
+      },
+      {
+        "station": "葫洲",
+        "weight": 237761
+      }
+    ],
+    "劍潭": [
+      {
+        "station": "台北車站",
+        "weight": 2357789
+      },
+      {
+        "station": "淡水",
+        "weight": 763096
+      },
+      {
+        "station": "西門",
+        "weight": 749968
+      },
+      {
+        "station": "中山",
+        "weight": 670200
+      },
+      {
+        "station": "圓山",
+        "weight": 605035
+      },
+      {
+        "station": "石牌",
+        "weight": 451221
+      },
+      {
+        "station": "台北101/世貿",
+        "weight": 423491
+      },
+      {
+        "station": "雙連",
+        "weight": 399202
+      }
+    ],
+    "動物園": [
+      {
+        "station": "台北車站",
+        "weight": 527856
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 263204
+      },
+      {
+        "station": "南京復興",
+        "weight": 236648
+      },
+      {
+        "station": "西門",
+        "weight": 234019
+      },
+      {
+        "station": "大安",
+        "weight": 147786
+      },
+      {
+        "station": "中山國中",
+        "weight": 139828
+      },
+      {
+        "station": "科技大樓",
+        "weight": 129117
+      },
+      {
+        "station": "六張犁",
+        "weight": 125116
+      }
+    ],
+    "北投": [
+      {
+        "station": "台北車站",
+        "weight": 1021658
+      },
+      {
+        "station": "淡水",
+        "weight": 635710
+      },
+      {
+        "station": "石牌",
+        "weight": 589172
+      },
+      {
+        "station": "士林",
+        "weight": 450132
+      },
+      {
+        "station": "芝山",
+        "weight": 375158
+      },
+      {
+        "station": "圓山",
+        "weight": 365468
+      },
+      {
+        "station": "中山",
+        "weight": 356184
+      },
+      {
+        "station": "關渡",
+        "weight": 310851
+      }
+    ],
+    "北門": [
+      {
+        "station": "西門",
+        "weight": 524667
+      },
+      {
+        "station": "南京復興",
+        "weight": 326618
+      },
+      {
+        "station": "公館",
+        "weight": 290058
+      },
+      {
+        "station": "南京三民",
+        "weight": 281001
+      },
+      {
+        "station": "台北小巨蛋",
+        "weight": 270228
+      },
+      {
+        "station": "松山",
+        "weight": 266337
+      },
+      {
+        "station": "松江南京",
+        "weight": 256253
+      },
+      {
+        "station": "古亭",
+        "weight": 251437
+      }
+    ],
+    "十四張": [
+      {
+        "station": "Y板橋",
+        "weight": 22887
+      },
+      {
+        "station": "台北車站",
+        "weight": 11163
+      },
+      {
+        "station": "西門",
+        "weight": 10446
+      },
+      {
+        "station": "中和",
+        "weight": 10322
+      },
+      {
+        "station": "公館",
+        "weight": 8908
+      },
+      {
+        "station": "新北產業園區",
+        "weight": 8814
+      },
+      {
+        "station": "景安",
+        "weight": 8244
+      },
+      {
+        "station": "景美",
+        "weight": 7791
+      }
+    ],
+    "南京三民": [
+      {
+        "station": "松山",
+        "weight": 1172686
+      },
+      {
+        "station": "西門",
+        "weight": 692654
+      },
+      {
+        "station": "台北車站",
+        "weight": 658740
+      },
+      {
+        "station": "中山",
+        "weight": 537179
+      },
+      {
+        "station": "南京復興",
+        "weight": 375577
+      },
+      {
+        "station": "松江南京",
+        "weight": 367681
+      },
+      {
+        "station": "新埔",
+        "weight": 302410
+      },
+      {
+        "station": "頂溪",
+        "weight": 298980
+      }
+    ],
+    "南京復興": [
+      {
+        "station": "松山",
+        "weight": 1119815
+      },
+      {
+        "station": "台北車站",
+        "weight": 1067663
+      },
+      {
+        "station": "西門",
+        "weight": 816749
+      },
+      {
+        "station": "萬芳醫院",
+        "weight": 594317
+      },
+      {
+        "station": "中山",
+        "weight": 567633
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 491071
+      },
+      {
+        "station": "新埔",
+        "weight": 473711
+      },
+      {
+        "station": "頂溪",
+        "weight": 435637
+      }
+    ],
+    "南勢角": [
+      {
+        "station": "台北車站",
+        "weight": 1045523
+      },
+      {
+        "station": "松江南京",
+        "weight": 450892
+      },
+      {
+        "station": "西門",
+        "weight": 421448
+      },
+      {
+        "station": "古亭",
+        "weight": 420755
+      },
+      {
+        "station": "頂溪",
+        "weight": 404063
+      },
+      {
+        "station": "行天宮",
+        "weight": 396683
+      },
+      {
+        "station": "市政府",
+        "weight": 376721
+      },
+      {
+        "station": "永安市場",
+        "weight": 349911
+      }
+    ],
+    "南港": [
+      {
+        "station": "市政府",
+        "weight": 1541058
+      },
+      {
+        "station": "南港展覽館",
+        "weight": 909686
+      },
+      {
+        "station": "後山埤",
+        "weight": 647590
+      },
+      {
+        "station": "忠孝敦化",
+        "weight": 590631
+      },
+      {
+        "station": "永春",
+        "weight": 551987
+      },
+      {
+        "station": "昆陽",
+        "weight": 493796
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 477076
+      },
+      {
+        "station": "台北車站",
+        "weight": 400958
+      }
+    ],
+    "南港展覽館": [
+      {
+        "station": "市政府",
+        "weight": 1518491
+      },
+      {
+        "station": "台北車站",
+        "weight": 948321
+      },
+      {
+        "station": "南港",
+        "weight": 909686
+      },
+      {
+        "station": "忠孝敦化",
+        "weight": 737196
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 637957
+      },
+      {
+        "station": "西門",
+        "weight": 571535
+      },
+      {
+        "station": "港墘",
+        "weight": 530967
+      },
+      {
+        "station": "永春",
+        "weight": 517716
+      }
+    ],
+    "南港軟體園區": [
+      {
+        "station": "東湖",
+        "weight": 184015
+      },
+      {
+        "station": "內湖",
+        "weight": 178338
+      },
+      {
+        "station": "南港",
+        "weight": 171545
+      },
+      {
+        "station": "葫洲",
+        "weight": 167214
+      },
+      {
+        "station": "港墘",
+        "weight": 152810
+      },
+      {
+        "station": "市政府",
+        "weight": 150871
+      },
+      {
+        "station": "劍南路",
+        "weight": 122818
+      },
+      {
+        "station": "西湖",
+        "weight": 119532
+      }
+    ],
+    "古亭": [
+      {
+        "station": "台北車站",
+        "weight": 1476007
+      },
+      {
+        "station": "頂溪",
+        "weight": 858460
+      },
+      {
+        "station": "西門",
+        "weight": 641892
+      },
+      {
+        "station": "永安市場",
+        "weight": 621129
+      },
+      {
+        "station": "景安",
+        "weight": 606466
+      },
+      {
+        "station": "公館",
+        "weight": 444686
+      },
+      {
+        "station": "中山",
+        "weight": 430074
+      },
+      {
+        "station": "南勢角",
+        "weight": 420755
+      }
+    ],
+    "台北101/世貿": [
+      {
+        "station": "台北車站",
+        "weight": 3000860
+      },
+      {
+        "station": "西門",
+        "weight": 863559
+      },
+      {
+        "station": "中山",
+        "weight": 597046
+      },
+      {
+        "station": "東門",
+        "weight": 584833
+      },
+      {
+        "station": "中正紀念堂",
+        "weight": 563396
+      },
+      {
+        "station": "頂溪",
+        "weight": 547523
+      },
+      {
+        "station": "信義安和",
+        "weight": 451053
+      },
+      {
+        "station": "淡水",
+        "weight": 440767
+      }
+    ],
+    "台北小巨蛋": [
+      {
+        "station": "松山",
+        "weight": 1134736
+      },
+      {
+        "station": "台北車站",
+        "weight": 793132
+      },
+      {
+        "station": "西門",
+        "weight": 627620
+      },
+      {
+        "station": "中山",
+        "weight": 447821
+      },
+      {
+        "station": "新埔",
+        "weight": 347474
+      },
+      {
+        "station": "頂溪",
+        "weight": 329751
+      },
+      {
+        "station": "BL板橋",
+        "weight": 305384
+      },
+      {
+        "station": "南京三民",
+        "weight": 280204
+      }
+    ],
+    "台北橋": [
+      {
+        "station": "台北車站",
+        "weight": 389940
+      },
+      {
+        "station": "大橋頭站",
+        "weight": 202698
+      },
+      {
+        "station": "松江南京",
+        "weight": 196668
+      },
+      {
+        "station": "市政府",
+        "weight": 192622
+      },
+      {
+        "station": "行天宮",
+        "weight": 154913
+      },
+      {
+        "station": "三重",
+        "weight": 151007
+      },
+      {
+        "station": "忠孝新生",
+        "weight": 134729
+      },
+      {
+        "station": "西門",
+        "weight": 133865
+      }
+    ],
+    "台北車站": [
+      {
+        "station": "西門",
+        "weight": 4934272
+      },
+      {
+        "station": "市政府",
+        "weight": 3678324
+      },
+      {
+        "station": "台北101/世貿",
+        "weight": 3000860
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 2608327
+      },
+      {
+        "station": "淡水",
+        "weight": 2598895
+      },
+      {
+        "station": "劍潭",
+        "weight": 2357789
+      },
+      {
+        "station": "忠孝敦化",
+        "weight": 2155690
+      },
+      {
+        "station": "忠孝新生",
+        "weight": 2138082
+      }
+    ],
+    "台大醫院": [
+      {
+        "station": "台北車站",
+        "weight": 1130554
+      },
+      {
+        "station": "頂溪",
+        "weight": 483167
+      },
+      {
+        "station": "公館",
+        "weight": 409990
+      },
+      {
+        "station": "永安市場",
+        "weight": 405540
+      },
+      {
+        "station": "南勢角",
+        "weight": 335622
+      },
+      {
+        "station": "景安",
+        "weight": 318172
+      },
+      {
+        "station": "圓山",
+        "weight": 315713
+      },
+      {
+        "station": "古亭",
+        "weight": 312199
+      }
+    ],
+    "台電大樓": [
+      {
+        "station": "台北車站",
+        "weight": 1130822
+      },
+      {
+        "station": "西門",
+        "weight": 552111
+      },
+      {
+        "station": "中山",
+        "weight": 320164
+      },
+      {
+        "station": "頂溪",
+        "weight": 268222
+      },
+      {
+        "station": "大坪林",
+        "weight": 259192
+      },
+      {
+        "station": "公館",
+        "weight": 248337
+      },
+      {
+        "station": "古亭",
+        "weight": 235676
+      },
+      {
+        "station": "台大醫院",
+        "weight": 224126
+      }
+    ],
+    "唭哩岸": [
+      {
+        "station": "台北車站",
+        "weight": 396671
+      },
+      {
+        "station": "石牌",
+        "weight": 227363
+      },
+      {
+        "station": "士林",
+        "weight": 214556
+      },
+      {
+        "station": "芝山",
+        "weight": 196042
+      },
+      {
+        "station": "淡水",
+        "weight": 174792
+      },
+      {
+        "station": "圓山",
+        "weight": 160815
+      },
+      {
+        "station": "北投",
+        "weight": 155539
+      },
+      {
+        "station": "中山",
+        "weight": 147328
+      }
+    ],
+    "善導寺": [
+      {
+        "station": "台北車站",
+        "weight": 1361466
+      },
+      {
+        "station": "市政府",
+        "weight": 656174
+      },
+      {
+        "station": "西門",
+        "weight": 496867
+      },
+      {
+        "station": "新埔",
+        "weight": 440507
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 404413
+      },
+      {
+        "station": "BL板橋",
+        "weight": 364835
+      },
+      {
+        "station": "府中",
+        "weight": 319127
+      },
+      {
+        "station": "忠孝敦化",
+        "weight": 306997
+      }
+    ],
+    "國父紀念館": [
+      {
+        "station": "台北車站",
+        "weight": 1376444
+      },
+      {
+        "station": "市政府",
+        "weight": 982506
+      },
+      {
+        "station": "西門",
+        "weight": 538638
+      },
+      {
+        "station": "南港展覽館",
+        "weight": 462379
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 446957
+      },
+      {
+        "station": "新埔",
+        "weight": 413821
+      },
+      {
+        "station": "南港",
+        "weight": 387279
+      },
+      {
+        "station": "BL板橋",
+        "weight": 377791
+      }
+    ],
+    "圓山": [
+      {
+        "station": "台北車站",
+        "weight": 1631529
+      },
+      {
+        "station": "淡水",
+        "weight": 741364
+      },
+      {
+        "station": "石牌",
+        "weight": 650636
+      },
+      {
+        "station": "中山",
+        "weight": 624138
+      },
+      {
+        "station": "劍潭",
+        "weight": 605035
+      },
+      {
+        "station": "士林",
+        "weight": 550821
+      },
+      {
+        "station": "芝山",
+        "weight": 514461
+      },
+      {
+        "station": "雙連",
+        "weight": 432363
+      }
+    ],
+    "土城": [
+      {
+        "station": "BL板橋",
+        "weight": 461430
+      },
+      {
+        "station": "台北車站",
+        "weight": 276913
+      },
+      {
+        "station": "府中",
+        "weight": 259219
+      },
+      {
+        "station": "新埔",
+        "weight": 222178
+      },
+      {
+        "station": "西門",
+        "weight": 220354
+      },
+      {
+        "station": "市政府",
+        "weight": 183267
+      },
+      {
+        "station": "海山",
+        "weight": 159169
+      },
+      {
+        "station": "亞東醫院",
+        "weight": 157729
+      }
+    ],
+    "士林": [
+      {
+        "station": "台北車站",
+        "weight": 1853078
+      },
+      {
+        "station": "淡水",
+        "weight": 821486
+      },
+      {
+        "station": "中山",
+        "weight": 576712
+      },
+      {
+        "station": "圓山",
+        "weight": 550821
+      },
+      {
+        "station": "石牌",
+        "weight": 541775
+      },
+      {
+        "station": "芝山",
+        "weight": 497149
+      },
+      {
+        "station": "西門",
+        "weight": 450369
+      },
+      {
+        "station": "北投",
+        "weight": 450132
+      }
+    ],
+    "大坪林": [
+      {
+        "station": "台北車站",
+        "weight": 827146
+      },
+      {
+        "station": "公館",
+        "weight": 553097
+      },
+      {
+        "station": "西門",
+        "weight": 480044
+      },
+      {
+        "station": "景美",
+        "weight": 372170
+      },
+      {
+        "station": "新店",
+        "weight": 323764
+      },
+      {
+        "station": "古亭",
+        "weight": 320288
+      },
+      {
+        "station": "中山",
+        "weight": 308543
+      },
+      {
+        "station": "台大醫院",
+        "weight": 275605
+      }
+    ],
+    "大安": [
+      {
+        "station": "台北車站",
+        "weight": 1251036
+      },
+      {
+        "station": "台北101/世貿",
+        "weight": 414734
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 382188
+      },
+      {
+        "station": "南京復興",
+        "weight": 351858
+      },
+      {
+        "station": "萬芳醫院",
+        "weight": 332905
+      },
+      {
+        "station": "頂溪",
+        "weight": 290464
+      },
+      {
+        "station": "中山國中",
+        "weight": 264259
+      },
+      {
+        "station": "中山",
+        "weight": 262601
+      }
+    ],
+    "大安森林公園": [
+      {
+        "station": "台北車站",
+        "weight": 700995
+      },
+      {
+        "station": "台北101/世貿",
+        "weight": 285880
+      },
+      {
+        "station": "中山",
+        "weight": 151248
+      },
+      {
+        "station": "信義安和",
+        "weight": 145449
+      },
+      {
+        "station": "西門",
+        "weight": 138838
+      },
+      {
+        "station": "頂溪",
+        "weight": 136863
+      },
+      {
+        "station": "中正紀念堂",
+        "weight": 119947
+      },
+      {
+        "station": "台大醫院",
+        "weight": 114573
+      }
+    ],
+    "大橋頭站": [
+      {
+        "station": "台北車站",
+        "weight": 362390
+      },
+      {
+        "station": "行天宮",
+        "weight": 217801
+      },
+      {
+        "station": "松江南京",
+        "weight": 206787
+      },
+      {
+        "station": "台北橋",
+        "weight": 202698
+      },
+      {
+        "station": "三民高中",
+        "weight": 194370
+      },
+      {
+        "station": "市政府",
+        "weight": 194287
+      },
+      {
+        "station": "忠孝新生",
+        "weight": 193366
+      },
+      {
+        "station": "三重國小",
+        "weight": 193170
+      }
+    ],
+    "大湖公園": [
+      {
+        "station": "港墘",
+        "weight": 112009
+      },
+      {
+        "station": "南港展覽館",
+        "weight": 101061
+      },
+      {
+        "station": "劍南路",
+        "weight": 99405
+      },
+      {
+        "station": "市政府",
+        "weight": 99335
+      },
+      {
+        "station": "南港",
+        "weight": 97816
+      },
+      {
+        "station": "南京復興",
+        "weight": 96399
+      },
+      {
+        "station": "內湖",
+        "weight": 88874
+      },
+      {
+        "station": "西湖",
+        "weight": 84394
+      }
+    ],
+    "大直": [
+      {
+        "station": "南京復興",
+        "weight": 324450
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 280295
+      },
+      {
+        "station": "台北車站",
+        "weight": 254684
+      },
+      {
+        "station": "中山國中",
+        "weight": 208996
+      },
+      {
+        "station": "松山機場",
+        "weight": 167208
+      },
+      {
+        "station": "劍南路",
+        "weight": 167157
+      },
+      {
+        "station": "市政府",
+        "weight": 153483
+      },
+      {
+        "station": "科技大樓",
+        "weight": 146121
+      }
+    ],
+    "奇岩": [
+      {
+        "station": "台北車站",
+        "weight": 447734
+      },
+      {
+        "station": "石牌",
+        "weight": 300291
+      },
+      {
+        "station": "淡水",
+        "weight": 273210
+      },
+      {
+        "station": "士林",
+        "weight": 242662
+      },
+      {
+        "station": "圓山",
+        "weight": 209903
+      },
+      {
+        "station": "芝山",
+        "weight": 205608
+      },
+      {
+        "station": "中山",
+        "weight": 164437
+      },
+      {
+        "station": "劍潭",
+        "weight": 141781
+      }
+    ],
+    "小南門": [
+      {
+        "station": "台北車站",
+        "weight": 282663
+      },
+      {
+        "station": "公館",
+        "weight": 172813
+      },
+      {
+        "station": "古亭",
+        "weight": 172373
+      },
+      {
+        "station": "中山",
+        "weight": 128353
+      },
+      {
+        "station": "西門",
+        "weight": 127343
+      },
+      {
+        "station": "中正紀念堂",
+        "weight": 118604
+      },
+      {
+        "station": "南京復興",
+        "weight": 115611
+      },
+      {
+        "station": "南京三民",
+        "weight": 112862
+      }
+    ],
+    "小碧潭": [
+      {
+        "station": "七張",
+        "weight": 243198
+      },
+      {
+        "station": "台北車站",
+        "weight": 124320
+      },
+      {
+        "station": "公館",
+        "weight": 111114
+      },
+      {
+        "station": "景美",
+        "weight": 96995
+      },
+      {
+        "station": "大坪林",
+        "weight": 80812
+      },
+      {
+        "station": "西門",
+        "weight": 80241
+      },
+      {
+        "station": "古亭",
+        "weight": 60891
+      },
+      {
+        "station": "新店",
+        "weight": 59918
+      }
+    ],
+    "市政府": [
+      {
+        "station": "台北車站",
+        "weight": 3678324
+      },
+      {
+        "station": "忠孝敦化",
+        "weight": 1872958
+      },
+      {
+        "station": "西門",
+        "weight": 1726082
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 1629966
+      },
+      {
+        "station": "南港",
+        "weight": 1541058
+      },
+      {
+        "station": "南港展覽館",
+        "weight": 1518491
+      },
+      {
+        "station": "後山埤",
+        "weight": 1243498
+      },
+      {
+        "station": "新埔",
+        "weight": 1213578
+      }
+    ],
+    "幸福": [
+      {
+        "station": "Y板橋",
+        "weight": 89065
+      },
+      {
+        "station": "新北產業園區",
+        "weight": 26026
+      },
+      {
+        "station": "大坪林",
+        "weight": 25299
+      },
+      {
+        "station": "中和",
+        "weight": 20345
+      },
+      {
+        "station": "新埔民生",
+        "weight": 19861
+      },
+      {
+        "station": "景安",
+        "weight": 18382
+      },
+      {
+        "station": "松江南京",
+        "weight": 14923
+      },
+      {
+        "station": "西門",
+        "weight": 14083
+      }
+    ],
+    "府中": [
+      {
+        "station": "台北車站",
+        "weight": 1118369
+      },
+      {
+        "station": "BL板橋",
+        "weight": 1107506
+      },
+      {
+        "station": "西門",
+        "weight": 1041689
+      },
+      {
+        "station": "新埔",
+        "weight": 896845
+      },
+      {
+        "station": "市政府",
+        "weight": 804336
+      },
+      {
+        "station": "海山",
+        "weight": 614052
+      },
+      {
+        "station": "江子翠",
+        "weight": 563566
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 550188
+      }
+    ],
+    "後山埤": [
+      {
+        "station": "市政府",
+        "weight": 1243498
+      },
+      {
+        "station": "台北車站",
+        "weight": 703908
+      },
+      {
+        "station": "南港",
+        "weight": 647590
+      },
+      {
+        "station": "忠孝敦化",
+        "weight": 560214
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 449912
+      },
+      {
+        "station": "南港展覽館",
+        "weight": 445577
+      },
+      {
+        "station": "西門",
+        "weight": 354684
+      },
+      {
+        "station": "國父紀念館",
+        "weight": 353946
+      }
+    ],
+    "徐匯中學": [
+      {
+        "station": "台北車站",
+        "weight": 577086
+      },
+      {
+        "station": "松江南京",
+        "weight": 319844
+      },
+      {
+        "station": "行天宮",
+        "weight": 261646
+      },
+      {
+        "station": "市政府",
+        "weight": 251640
+      },
+      {
+        "station": "中山",
+        "weight": 220217
+      },
+      {
+        "station": "民權西路",
+        "weight": 219632
+      },
+      {
+        "station": "大橋頭站",
+        "weight": 192350
+      },
+      {
+        "station": "南京復興",
+        "weight": 192213
+      }
+    ],
+    "復興崗": [
+      {
+        "station": "台北車站",
+        "weight": 168802
+      },
+      {
+        "station": "淡水",
+        "weight": 151049
+      },
+      {
+        "station": "石牌",
+        "weight": 133562
+      },
+      {
+        "station": "北投",
+        "weight": 125919
+      },
+      {
+        "station": "士林",
+        "weight": 105915
+      },
+      {
+        "station": "芝山",
+        "weight": 74686
+      },
+      {
+        "station": "竹圍",
+        "weight": 69461
+      },
+      {
+        "station": "圓山",
+        "weight": 67228
+      }
+    ],
+    "忠孝復興": [
+      {
+        "station": "台北車站",
+        "weight": 2608327
+      },
+      {
+        "station": "市政府",
+        "weight": 1629966
+      },
+      {
+        "station": "西門",
+        "weight": 1114123
+      },
+      {
+        "station": "新埔",
+        "weight": 809547
+      },
+      {
+        "station": "BL板橋",
+        "weight": 748483
+      },
+      {
+        "station": "南港展覽館",
+        "weight": 637957
+      },
+      {
+        "station": "忠孝新生",
+        "weight": 629636
+      },
+      {
+        "station": "萬芳醫院",
+        "weight": 585111
+      }
+    ],
+    "忠孝敦化": [
+      {
+        "station": "台北車站",
+        "weight": 2155690
+      },
+      {
+        "station": "市政府",
+        "weight": 1872958
+      },
+      {
+        "station": "西門",
+        "weight": 972715
+      },
+      {
+        "station": "新埔",
+        "weight": 754387
+      },
+      {
+        "station": "南港展覽館",
+        "weight": 737196
+      },
+      {
+        "station": "BL板橋",
+        "weight": 632925
+      },
+      {
+        "station": "永春",
+        "weight": 605618
+      },
+      {
+        "station": "南港",
+        "weight": 590631
+      }
+    ],
+    "忠孝新生": [
+      {
+        "station": "台北車站",
+        "weight": 2138082
+      },
+      {
+        "station": "市政府",
+        "weight": 945609
+      },
+      {
+        "station": "西門",
+        "weight": 762810
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 629636
+      },
+      {
+        "station": "頂溪",
+        "weight": 564799
+      },
+      {
+        "station": "忠孝敦化",
+        "weight": 501524
+      },
+      {
+        "station": "BL板橋",
+        "weight": 500771
+      },
+      {
+        "station": "新埔",
+        "weight": 458438
+      }
+    ],
+    "忠義": [
+      {
+        "station": "台北車站",
+        "weight": 177710
+      },
+      {
+        "station": "淡水",
+        "weight": 144984
+      },
+      {
+        "station": "石牌",
+        "weight": 84699
+      },
+      {
+        "station": "竹圍",
+        "weight": 70577
+      },
+      {
+        "station": "北投",
+        "weight": 66398
+      },
+      {
+        "station": "圓山",
+        "weight": 64926
+      },
+      {
+        "station": "士林",
+        "weight": 59810
+      },
+      {
+        "station": "芝山",
+        "weight": 55903
+      }
+    ],
+    "文德": [
+      {
+        "station": "南港展覽館",
+        "weight": 189691
+      },
+      {
+        "station": "劍南路",
+        "weight": 158390
+      },
+      {
+        "station": "南京復興",
+        "weight": 141393
+      },
+      {
+        "station": "台北車站",
+        "weight": 134608
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 134448
+      },
+      {
+        "station": "南港",
+        "weight": 126800
+      },
+      {
+        "station": "內湖",
+        "weight": 104877
+      },
+      {
+        "station": "西湖",
+        "weight": 98575
+      }
+    ],
+    "新北投": [
+      {
+        "station": "台北車站",
+        "weight": 325898
+      },
+      {
+        "station": "淡水",
+        "weight": 258015
+      },
+      {
+        "station": "士林",
+        "weight": 148498
+      },
+      {
+        "station": "石牌",
+        "weight": 147203
+      },
+      {
+        "station": "劍潭",
+        "weight": 129214
+      },
+      {
+        "station": "圓山",
+        "weight": 115543
+      },
+      {
+        "station": "北投",
+        "weight": 113185
+      },
+      {
+        "station": "芝山",
+        "weight": 101993
+      }
+    ],
+    "新北產業園區": [
+      {
+        "station": "Y板橋",
+        "weight": 106532
+      },
+      {
+        "station": "新埔民生",
+        "weight": 60120
+      },
+      {
+        "station": "景安",
+        "weight": 40751
+      },
+      {
+        "station": "中和",
+        "weight": 39534
+      },
+      {
+        "station": "大坪林",
+        "weight": 39362
+      },
+      {
+        "station": "板新",
+        "weight": 28391
+      },
+      {
+        "station": "幸福",
+        "weight": 26026
+      },
+      {
+        "station": "景平",
+        "weight": 24753
+      }
+    ],
+    "新埔": [
+      {
+        "station": "BL板橋",
+        "weight": 1796244
+      },
+      {
+        "station": "台北車站",
+        "weight": 1435860
+      },
+      {
+        "station": "市政府",
+        "weight": 1213578
+      },
+      {
+        "station": "西門",
+        "weight": 1162141
+      },
+      {
+        "station": "江子翠",
+        "weight": 942043
+      },
+      {
+        "station": "府中",
+        "weight": 896845
+      },
+      {
+        "station": "亞東醫院",
+        "weight": 848530
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 809547
+      }
+    ],
+    "新埔民生": [
+      {
+        "station": "新北產業園區",
+        "weight": 60120
+      },
+      {
+        "station": "中和",
+        "weight": 26511
+      },
+      {
+        "station": "幸福",
+        "weight": 19861
+      },
+      {
+        "station": "大坪林",
+        "weight": 18846
+      },
+      {
+        "station": "迴龍",
+        "weight": 16910
+      },
+      {
+        "station": "景安",
+        "weight": 16752
+      },
+      {
+        "station": "Y板橋",
+        "weight": 16724
+      },
+      {
+        "station": "輔大",
+        "weight": 15438
+      }
+    ],
+    "新店": [
+      {
+        "station": "台北車站",
+        "weight": 558187
+      },
+      {
+        "station": "公館",
+        "weight": 400757
+      },
+      {
+        "station": "西門",
+        "weight": 370135
+      },
+      {
+        "station": "大坪林",
+        "weight": 323764
+      },
+      {
+        "station": "景美",
+        "weight": 278925
+      },
+      {
+        "station": "七張",
+        "weight": 261197
+      },
+      {
+        "station": "中山",
+        "weight": 212862
+      },
+      {
+        "station": "古亭",
+        "weight": 195538
+      }
+    ],
+    "新店區公所": [
+      {
+        "station": "台北車站",
+        "weight": 615369
+      },
+      {
+        "station": "西門",
+        "weight": 367129
+      },
+      {
+        "station": "公館",
+        "weight": 335278
+      },
+      {
+        "station": "中山",
+        "weight": 264241
+      },
+      {
+        "station": "古亭",
+        "weight": 225596
+      },
+      {
+        "station": "大坪林",
+        "weight": 220952
+      },
+      {
+        "station": "景美",
+        "weight": 208503
+      },
+      {
+        "station": "台大醫院",
+        "weight": 197337
+      }
+    ],
+    "新莊": [
+      {
+        "station": "松江南京",
+        "weight": 280827
+      },
+      {
+        "station": "行天宮",
+        "weight": 268109
+      },
+      {
+        "station": "台北車站",
+        "weight": 231719
+      },
+      {
+        "station": "迴龍",
+        "weight": 228000
+      },
+      {
+        "station": "民權西路",
+        "weight": 184438
+      },
+      {
+        "station": "市政府",
+        "weight": 171557
+      },
+      {
+        "station": "大橋頭站",
+        "weight": 168034
+      },
+      {
+        "station": "中山國小",
+        "weight": 167124
+      }
+    ],
+    "昆陽": [
+      {
+        "station": "市政府",
+        "weight": 899583
+      },
+      {
+        "station": "台北車站",
+        "weight": 633046
+      },
+      {
+        "station": "南港",
+        "weight": 493796
+      },
+      {
+        "station": "忠孝敦化",
+        "weight": 402153
+      },
+      {
+        "station": "西門",
+        "weight": 344483
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 305102
+      },
+      {
+        "station": "永春",
+        "weight": 266343
+      },
+      {
+        "station": "國父紀念館",
+        "weight": 264585
+      }
+    ],
+    "明德": [
+      {
+        "station": "台北車站",
+        "weight": 742692
+      },
+      {
+        "station": "圓山",
+        "weight": 312846
+      },
+      {
+        "station": "士林",
+        "weight": 296375
+      },
+      {
+        "station": "淡水",
+        "weight": 290776
+      },
+      {
+        "station": "中山",
+        "weight": 250292
+      },
+      {
+        "station": "劍潭",
+        "weight": 213338
+      },
+      {
+        "station": "芝山",
+        "weight": 207167
+      },
+      {
+        "station": "北投",
+        "weight": 199994
+      }
+    ],
+    "景安": [
+      {
+        "station": "台北車站",
+        "weight": 832968
+      },
+      {
+        "station": "古亭",
+        "weight": 606466
+      },
+      {
+        "station": "松江南京",
+        "weight": 469372
+      },
+      {
+        "station": "頂溪",
+        "weight": 451859
+      },
+      {
+        "station": "行天宮",
+        "weight": 422839
+      },
+      {
+        "station": "市政府",
+        "weight": 398428
+      },
+      {
+        "station": "西門",
+        "weight": 356440
+      },
+      {
+        "station": "東門",
+        "weight": 346662
+      }
+    ],
+    "景平": [
+      {
+        "station": "Y板橋",
+        "weight": 89424
+      },
+      {
+        "station": "大坪林",
+        "weight": 31522
+      },
+      {
+        "station": "新北產業園區",
+        "weight": 24753
+      },
+      {
+        "station": "中和",
+        "weight": 22429
+      },
+      {
+        "station": "台北車站",
+        "weight": 20422
+      },
+      {
+        "station": "中原",
+        "weight": 15796
+      },
+      {
+        "station": "景美",
+        "weight": 15615
+      },
+      {
+        "station": "板新",
+        "weight": 15530
+      }
+    ],
+    "景美": [
+      {
+        "station": "台北車站",
+        "weight": 903855
+      },
+      {
+        "station": "西門",
+        "weight": 477132
+      },
+      {
+        "station": "公館",
+        "weight": 442996
+      },
+      {
+        "station": "大坪林",
+        "weight": 372170
+      },
+      {
+        "station": "古亭",
+        "weight": 311617
+      },
+      {
+        "station": "中山",
+        "weight": 311138
+      },
+      {
+        "station": "新店",
+        "weight": 278925
+      },
+      {
+        "station": "七張",
+        "weight": 276717
+      }
+    ],
+    "木柵": [
+      {
+        "station": "萬芳醫院",
+        "weight": 252953
+      },
+      {
+        "station": "南京復興",
+        "weight": 181586
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 162961
+      },
+      {
+        "station": "台北車站",
+        "weight": 129882
+      },
+      {
+        "station": "六張犁",
+        "weight": 124940
+      },
+      {
+        "station": "中山國中",
+        "weight": 104898
+      },
+      {
+        "station": "大安",
+        "weight": 100441
+      },
+      {
+        "station": "科技大樓",
+        "weight": 97001
+      }
+    ],
+    "東湖": [
+      {
+        "station": "市政府",
+        "weight": 367238
+      },
+      {
+        "station": "南港展覽館",
+        "weight": 281321
+      },
+      {
+        "station": "南港",
+        "weight": 246097
+      },
+      {
+        "station": "台北車站",
+        "weight": 245560
+      },
+      {
+        "station": "港墘",
+        "weight": 239156
+      },
+      {
+        "station": "西湖",
+        "weight": 192015
+      },
+      {
+        "station": "南港軟體園區",
+        "weight": 184015
+      },
+      {
+        "station": "劍南路",
+        "weight": 167279
+      }
+    ],
+    "東門": [
+      {
+        "station": "台北車站",
+        "weight": 1485297
+      },
+      {
+        "station": "台北101/世貿",
+        "weight": 584833
+      },
+      {
+        "station": "頂溪",
+        "weight": 499955
+      },
+      {
+        "station": "西門",
+        "weight": 411056
+      },
+      {
+        "station": "中山",
+        "weight": 393932
+      },
+      {
+        "station": "古亭",
+        "weight": 371707
+      },
+      {
+        "station": "永安市場",
+        "weight": 361439
+      },
+      {
+        "station": "景安",
+        "weight": 346662
+      }
+    ],
+    "松山": [
+      {
+        "station": "南京三民",
+        "weight": 1172686
+      },
+      {
+        "station": "台北小巨蛋",
+        "weight": 1134736
+      },
+      {
+        "station": "南京復興",
+        "weight": 1119815
+      },
+      {
+        "station": "西門",
+        "weight": 863992
+      },
+      {
+        "station": "松江南京",
+        "weight": 861106
+      },
+      {
+        "station": "中山",
+        "weight": 574050
+      },
+      {
+        "station": "台北車站",
+        "weight": 321275
+      },
+      {
+        "station": "行天宮",
+        "weight": 313469
+      }
+    ],
+    "松山機場": [
+      {
+        "station": "台北車站",
+        "weight": 340423
+      },
+      {
+        "station": "西湖",
+        "weight": 185371
+      },
+      {
+        "station": "劍南路",
+        "weight": 185092
+      },
+      {
+        "station": "大直",
+        "weight": 167208
+      },
+      {
+        "station": "港墘",
+        "weight": 142446
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 106902
+      },
+      {
+        "station": "南京復興",
+        "weight": 100752
+      },
+      {
+        "station": "科技大樓",
+        "weight": 85564
+      }
+    ],
+    "松江南京": [
+      {
+        "station": "台北車站",
+        "weight": 1082691
+      },
+      {
+        "station": "松山",
+        "weight": 861106
+      },
+      {
+        "station": "西門",
+        "weight": 714880
+      },
+      {
+        "station": "頂溪",
+        "weight": 694065
+      },
+      {
+        "station": "永安市場",
+        "weight": 568242
+      },
+      {
+        "station": "中山",
+        "weight": 507352
+      },
+      {
+        "station": "景安",
+        "weight": 469372
+      },
+      {
+        "station": "南勢角",
+        "weight": 450892
+      }
+    ],
+    "板新": [
+      {
+        "station": "大坪林",
+        "weight": 39080
+      },
+      {
+        "station": "Y板橋",
+        "weight": 30119
+      },
+      {
+        "station": "新北產業園區",
+        "weight": 28391
+      },
+      {
+        "station": "景安",
+        "weight": 18573
+      },
+      {
+        "station": "中和",
+        "weight": 17323
+      },
+      {
+        "station": "景平",
+        "weight": 15530
+      },
+      {
+        "station": "幸福",
+        "weight": 13488
+      },
+      {
+        "station": "頂溪",
+        "weight": 13448
+      }
+    ],
+    "橋和": [
+      {
+        "station": "Y板橋",
+        "weight": 52882
+      },
+      {
+        "station": "大坪林",
+        "weight": 21023
+      },
+      {
+        "station": "新埔民生",
+        "weight": 13851
+      },
+      {
+        "station": "新北產業園區",
+        "weight": 13170
+      },
+      {
+        "station": "景平",
+        "weight": 10299
+      },
+      {
+        "station": "七張",
+        "weight": 10296
+      },
+      {
+        "station": "景安",
+        "weight": 9878
+      },
+      {
+        "station": "南勢角",
+        "weight": 9574
+      }
+    ],
+    "民權西路": [
+      {
+        "station": "台北車站",
+        "weight": 1317967
+      },
+      {
+        "station": "淡水",
+        "weight": 533986
+      },
+      {
+        "station": "中山",
+        "weight": 404919
+      },
+      {
+        "station": "石牌",
+        "weight": 394402
+      },
+      {
+        "station": "劍潭",
+        "weight": 355034
+      },
+      {
+        "station": "士林",
+        "weight": 317784
+      },
+      {
+        "station": "芝山",
+        "weight": 300726
+      },
+      {
+        "station": "圓山",
+        "weight": 295298
+      }
+    ],
+    "永安市場": [
+      {
+        "station": "台北車站",
+        "weight": 1282732
+      },
+      {
+        "station": "古亭",
+        "weight": 621129
+      },
+      {
+        "station": "松江南京",
+        "weight": 568242
+      },
+      {
+        "station": "市政府",
+        "weight": 488739
+      },
+      {
+        "station": "西門",
+        "weight": 463383
+      },
+      {
+        "station": "行天宮",
+        "weight": 457535
+      },
+      {
+        "station": "頂溪",
+        "weight": 412678
+      },
+      {
+        "station": "忠孝新生",
+        "weight": 406083
+      }
+    ],
+    "永寧": [
+      {
+        "station": "BL板橋",
+        "weight": 608177
+      },
+      {
+        "station": "台北車站",
+        "weight": 573129
+      },
+      {
+        "station": "西門",
+        "weight": 444292
+      },
+      {
+        "station": "新埔",
+        "weight": 440467
+      },
+      {
+        "station": "府中",
+        "weight": 334336
+      },
+      {
+        "station": "海山",
+        "weight": 331833
+      },
+      {
+        "station": "市政府",
+        "weight": 283626
+      },
+      {
+        "station": "亞東醫院",
+        "weight": 277892
+      }
+    ],
+    "永春": [
+      {
+        "station": "市政府",
+        "weight": 1158745
+      },
+      {
+        "station": "台北車站",
+        "weight": 892015
+      },
+      {
+        "station": "忠孝敦化",
+        "weight": 605618
+      },
+      {
+        "station": "南港",
+        "weight": 551987
+      },
+      {
+        "station": "南港展覽館",
+        "weight": 517716
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 513317
+      },
+      {
+        "station": "西門",
+        "weight": 466158
+      },
+      {
+        "station": "國父紀念館",
+        "weight": 368385
+      }
+    ],
+    "江子翠": [
+      {
+        "station": "BL板橋",
+        "weight": 1349162
+      },
+      {
+        "station": "台北車站",
+        "weight": 1046897
+      },
+      {
+        "station": "新埔",
+        "weight": 942043
+      },
+      {
+        "station": "市政府",
+        "weight": 810295
+      },
+      {
+        "station": "西門",
+        "weight": 794790
+      },
+      {
+        "station": "府中",
+        "weight": 563566
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 512656
+      },
+      {
+        "station": "忠孝敦化",
+        "weight": 481964
+      }
+    ],
+    "海山": [
+      {
+        "station": "BL板橋",
+        "weight": 1350248
+      },
+      {
+        "station": "台北車站",
+        "weight": 817734
+      },
+      {
+        "station": "西門",
+        "weight": 681391
+      },
+      {
+        "station": "府中",
+        "weight": 614052
+      },
+      {
+        "station": "新埔",
+        "weight": 590273
+      },
+      {
+        "station": "市政府",
+        "weight": 580109
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 373699
+      },
+      {
+        "station": "亞東醫院",
+        "weight": 355322
+      }
+    ],
+    "淡水": [
+      {
+        "station": "台北車站",
+        "weight": 2598895
+      },
+      {
+        "station": "石牌",
+        "weight": 871044
+      },
+      {
+        "station": "士林",
+        "weight": 821486
+      },
+      {
+        "station": "劍潭",
+        "weight": 763096
+      },
+      {
+        "station": "圓山",
+        "weight": 741364
+      },
+      {
+        "station": "關渡",
+        "weight": 735980
+      },
+      {
+        "station": "西門",
+        "weight": 685028
+      },
+      {
+        "station": "中山",
+        "weight": 666138
+      }
+    ],
+    "港墘": [
+      {
+        "station": "南港展覽館",
+        "weight": 530967
+      },
+      {
+        "station": "台北車站",
+        "weight": 379900
+      },
+      {
+        "station": "南京復興",
+        "weight": 373452
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 334108
+      },
+      {
+        "station": "葫洲",
+        "weight": 304223
+      },
+      {
+        "station": "內湖",
+        "weight": 292295
+      },
+      {
+        "station": "中山國中",
+        "weight": 283469
+      },
+      {
+        "station": "劍南路",
+        "weight": 268315
+      }
+    ],
+    "石牌": [
+      {
+        "station": "台北車站",
+        "weight": 1989713
+      },
+      {
+        "station": "淡水",
+        "weight": 871044
+      },
+      {
+        "station": "圓山",
+        "weight": 650636
+      },
+      {
+        "station": "北投",
+        "weight": 589172
+      },
+      {
+        "station": "士林",
+        "weight": 541775
+      },
+      {
+        "station": "中山",
+        "weight": 534456
+      },
+      {
+        "station": "芝山",
+        "weight": 480557
+      },
+      {
+        "station": "劍潭",
+        "weight": 451221
+      }
+    ],
+    "秀朗橋": [
+      {
+        "station": "Y板橋",
+        "weight": 58404
+      },
+      {
+        "station": "大坪林",
+        "weight": 21086
+      },
+      {
+        "station": "台北車站",
+        "weight": 18025
+      },
+      {
+        "station": "新北產業園區",
+        "weight": 17108
+      },
+      {
+        "station": "中和",
+        "weight": 14667
+      },
+      {
+        "station": "西門",
+        "weight": 14351
+      },
+      {
+        "station": "中山",
+        "weight": 11098
+      },
+      {
+        "station": "中原",
+        "weight": 10756
+      }
+    ],
+    "科技大樓": [
+      {
+        "station": "台北車站",
+        "weight": 610500
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 453072
+      },
+      {
+        "station": "南京復興",
+        "weight": 434503
+      },
+      {
+        "station": "萬芳醫院",
+        "weight": 317376
+      },
+      {
+        "station": "中山國中",
+        "weight": 292305
+      },
+      {
+        "station": "西湖",
+        "weight": 247209
+      },
+      {
+        "station": "港墘",
+        "weight": 231058
+      },
+      {
+        "station": "市政府",
+        "weight": 212020
+      }
+    ],
+    "竹圍": [
+      {
+        "station": "淡水",
+        "weight": 629401
+      },
+      {
+        "station": "台北車站",
+        "weight": 431882
+      },
+      {
+        "station": "關渡",
+        "weight": 366248
+      },
+      {
+        "station": "石牌",
+        "weight": 318177
+      },
+      {
+        "station": "北投",
+        "weight": 246039
+      },
+      {
+        "station": "士林",
+        "weight": 197037
+      },
+      {
+        "station": "紅樹林",
+        "weight": 193776
+      },
+      {
+        "station": "芝山",
+        "weight": 186245
+      }
+    ],
+    "紅樹林": [
+      {
+        "station": "台北車站",
+        "weight": 581236
+      },
+      {
+        "station": "淡水",
+        "weight": 443261
+      },
+      {
+        "station": "石牌",
+        "weight": 295168
+      },
+      {
+        "station": "士林",
+        "weight": 225655
+      },
+      {
+        "station": "中山",
+        "weight": 217220
+      },
+      {
+        "station": "芝山",
+        "weight": 213181
+      },
+      {
+        "station": "北投",
+        "weight": 203846
+      },
+      {
+        "station": "圓山",
+        "weight": 199752
+      }
+    ],
+    "芝山": [
+      {
+        "station": "台北車站",
+        "weight": 1468682
+      },
+      {
+        "station": "淡水",
+        "weight": 536755
+      },
+      {
+        "station": "圓山",
+        "weight": 514461
+      },
+      {
+        "station": "士林",
+        "weight": 497149
+      },
+      {
+        "station": "石牌",
+        "weight": 480557
+      },
+      {
+        "station": "中山",
+        "weight": 459432
+      },
+      {
+        "station": "劍潭",
+        "weight": 393003
+      },
+      {
+        "station": "北投",
+        "weight": 375158
+      }
+    ],
+    "菜寮": [
+      {
+        "station": "行天宮",
+        "weight": 214632
+      },
+      {
+        "station": "松江南京",
+        "weight": 197793
+      },
+      {
+        "station": "台北車站",
+        "weight": 180127
+      },
+      {
+        "station": "市政府",
+        "weight": 173921
+      },
+      {
+        "station": "大橋頭站",
+        "weight": 161867
+      },
+      {
+        "station": "新莊",
+        "weight": 153665
+      },
+      {
+        "station": "迴龍",
+        "weight": 142065
+      },
+      {
+        "station": "輔大",
+        "weight": 134196
+      }
+    ],
+    "萬芳社區": [
+      {
+        "station": "南京復興",
+        "weight": 105797
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 97767
+      },
+      {
+        "station": "台北車站",
+        "weight": 97497
+      },
+      {
+        "station": "萬芳醫院",
+        "weight": 85581
+      },
+      {
+        "station": "大安",
+        "weight": 56519
+      },
+      {
+        "station": "中山國中",
+        "weight": 53845
+      },
+      {
+        "station": "西湖",
+        "weight": 47839
+      },
+      {
+        "station": "六張犁",
+        "weight": 46641
+      }
+    ],
+    "萬芳醫院": [
+      {
+        "station": "南京復興",
+        "weight": 594317
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 585111
+      },
+      {
+        "station": "台北車站",
+        "weight": 396975
+      },
+      {
+        "station": "六張犁",
+        "weight": 357363
+      },
+      {
+        "station": "大安",
+        "weight": 332905
+      },
+      {
+        "station": "科技大樓",
+        "weight": 317376
+      },
+      {
+        "station": "中山國中",
+        "weight": 315403
+      },
+      {
+        "station": "木柵",
+        "weight": 252953
+      }
+    ],
+    "萬隆": [
+      {
+        "station": "台北車站",
+        "weight": 597156
+      },
+      {
+        "station": "公館",
+        "weight": 294630
+      },
+      {
+        "station": "西門",
+        "weight": 283439
+      },
+      {
+        "station": "景美",
+        "weight": 259253
+      },
+      {
+        "station": "中山",
+        "weight": 202589
+      },
+      {
+        "station": "古亭",
+        "weight": 185112
+      },
+      {
+        "station": "台大醫院",
+        "weight": 180258
+      },
+      {
+        "station": "中正紀念堂",
+        "weight": 159912
+      }
+    ],
+    "葫洲": [
+      {
+        "station": "港墘",
+        "weight": 304223
+      },
+      {
+        "station": "市政府",
+        "weight": 253023
+      },
+      {
+        "station": "南港展覽館",
+        "weight": 241171
+      },
+      {
+        "station": "劍南路",
+        "weight": 237761
+      },
+      {
+        "station": "南港",
+        "weight": 227569
+      },
+      {
+        "station": "西湖",
+        "weight": 220096
+      },
+      {
+        "station": "南京復興",
+        "weight": 205962
+      },
+      {
+        "station": "台北車站",
+        "weight": 185284
+      }
+    ],
+    "蘆洲": [
+      {
+        "station": "台北車站",
+        "weight": 588070
+      },
+      {
+        "station": "松江南京",
+        "weight": 371065
+      },
+      {
+        "station": "行天宮",
+        "weight": 320733
+      },
+      {
+        "station": "市政府",
+        "weight": 293098
+      },
+      {
+        "station": "中山",
+        "weight": 252963
+      },
+      {
+        "station": "中山國小",
+        "weight": 251064
+      },
+      {
+        "station": "民權西路",
+        "weight": 236281
+      },
+      {
+        "station": "南京復興",
+        "weight": 214836
+      }
+    ],
+    "行天宮": [
+      {
+        "station": "台北車站",
+        "weight": 975629
+      },
+      {
+        "station": "頂溪",
+        "weight": 617121
+      },
+      {
+        "station": "永安市場",
+        "weight": 457535
+      },
+      {
+        "station": "西門",
+        "weight": 442783
+      },
+      {
+        "station": "市政府",
+        "weight": 425797
+      },
+      {
+        "station": "景安",
+        "weight": 422839
+      },
+      {
+        "station": "南勢角",
+        "weight": 396683
+      },
+      {
+        "station": "古亭",
+        "weight": 389173
+      }
+    ],
+    "西湖": [
+      {
+        "station": "南港展覽館",
+        "weight": 483563
+      },
+      {
+        "station": "南京復興",
+        "weight": 430551
+      },
+      {
+        "station": "台北車站",
+        "weight": 385686
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 323104
+      },
+      {
+        "station": "中山國中",
+        "weight": 292812
+      },
+      {
+        "station": "科技大樓",
+        "weight": 247209
+      },
+      {
+        "station": "六張犁",
+        "weight": 228183
+      },
+      {
+        "station": "葫洲",
+        "weight": 220096
+      }
+    ],
+    "西門": [
+      {
+        "station": "台北車站",
+        "weight": 4934272
+      },
+      {
+        "station": "市政府",
+        "weight": 1726082
+      },
+      {
+        "station": "BL板橋",
+        "weight": 1411879
+      },
+      {
+        "station": "中山",
+        "weight": 1200203
+      },
+      {
+        "station": "新埔",
+        "weight": 1162141
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 1114123
+      },
+      {
+        "station": "府中",
+        "weight": 1041689
+      },
+      {
+        "station": "龍山寺",
+        "weight": 990981
+      }
+    ],
+    "象山": [
+      {
+        "station": "台北車站",
+        "weight": 807747
+      },
+      {
+        "station": "中山",
+        "weight": 228334
+      },
+      {
+        "station": "東門",
+        "weight": 220865
+      },
+      {
+        "station": "淡水",
+        "weight": 217094
+      },
+      {
+        "station": "頂溪",
+        "weight": 216894
+      },
+      {
+        "station": "信義安和",
+        "weight": 213564
+      },
+      {
+        "station": "中正紀念堂",
+        "weight": 209258
+      },
+      {
+        "station": "西門",
+        "weight": 187972
+      }
+    ],
+    "輔大": [
+      {
+        "station": "台北車站",
+        "weight": 295162
+      },
+      {
+        "station": "松江南京",
+        "weight": 183825
+      },
+      {
+        "station": "行天宮",
+        "weight": 171974
+      },
+      {
+        "station": "市政府",
+        "weight": 156205
+      },
+      {
+        "station": "中山國小",
+        "weight": 147196
+      },
+      {
+        "station": "大橋頭站",
+        "weight": 139146
+      },
+      {
+        "station": "民權西路",
+        "weight": 135743
+      },
+      {
+        "station": "菜寮",
+        "weight": 134196
+      }
+    ],
+    "辛亥": [
+      {
+        "station": "南京復興",
+        "weight": 149527
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 141917
+      },
+      {
+        "station": "台北車站",
+        "weight": 121799
+      },
+      {
+        "station": "大安",
+        "weight": 102297
+      },
+      {
+        "station": "科技大樓",
+        "weight": 95342
+      },
+      {
+        "station": "六張犁",
+        "weight": 89698
+      },
+      {
+        "station": "中山國中",
+        "weight": 80996
+      },
+      {
+        "station": "萬芳醫院",
+        "weight": 56306
+      }
+    ],
+    "迴龍": [
+      {
+        "station": "台北車站",
+        "weight": 259551
+      },
+      {
+        "station": "新莊",
+        "weight": 228000
+      },
+      {
+        "station": "行天宮",
+        "weight": 221394
+      },
+      {
+        "station": "松江南京",
+        "weight": 219996
+      },
+      {
+        "station": "中山國小",
+        "weight": 178008
+      },
+      {
+        "station": "市政府",
+        "weight": 164990
+      },
+      {
+        "station": "民權西路",
+        "weight": 147410
+      },
+      {
+        "station": "忠孝新生",
+        "weight": 146185
+      }
+    ],
+    "關渡": [
+      {
+        "station": "淡水",
+        "weight": 735980
+      },
+      {
+        "station": "台北車站",
+        "weight": 537619
+      },
+      {
+        "station": "石牌",
+        "weight": 390667
+      },
+      {
+        "station": "竹圍",
+        "weight": 366248
+      },
+      {
+        "station": "北投",
+        "weight": 310851
+      },
+      {
+        "station": "士林",
+        "weight": 279196
+      },
+      {
+        "station": "芝山",
+        "weight": 231886
+      },
+      {
+        "station": "圓山",
+        "weight": 220606
+      }
+    ],
+    "雙連": [
+      {
+        "station": "台北車站",
+        "weight": 1609340
+      },
+      {
+        "station": "淡水",
+        "weight": 454906
+      },
+      {
+        "station": "圓山",
+        "weight": 432363
+      },
+      {
+        "station": "劍潭",
+        "weight": 399202
+      },
+      {
+        "station": "石牌",
+        "weight": 353609
+      },
+      {
+        "station": "士林",
+        "weight": 336000
+      },
+      {
+        "station": "西門",
+        "weight": 315502
+      },
+      {
+        "station": "台北101/世貿",
+        "weight": 286784
+      }
+    ],
+    "頂埔": [
+      {
+        "station": "BL板橋",
+        "weight": 533685
+      },
+      {
+        "station": "府中",
+        "weight": 318304
+      },
+      {
+        "station": "台北車站",
+        "weight": 286687
+      },
+      {
+        "station": "新埔",
+        "weight": 274017
+      },
+      {
+        "station": "海山",
+        "weight": 246112
+      },
+      {
+        "station": "西門",
+        "weight": 244858
+      },
+      {
+        "station": "亞東醫院",
+        "weight": 204312
+      },
+      {
+        "station": "市政府",
+        "weight": 181232
+      }
+    ],
+    "頂溪": [
+      {
+        "station": "台北車站",
+        "weight": 1765753
+      },
+      {
+        "station": "古亭",
+        "weight": 858460
+      },
+      {
+        "station": "松江南京",
+        "weight": 694065
+      },
+      {
+        "station": "市政府",
+        "weight": 655828
+      },
+      {
+        "station": "行天宮",
+        "weight": 617121
+      },
+      {
+        "station": "西門",
+        "weight": 572542
+      },
+      {
+        "station": "忠孝新生",
+        "weight": 564799
+      },
+      {
+        "station": "台北101/世貿",
+        "weight": 547523
+      }
+    ],
+    "頭前庄": [
+      {
+        "station": "行天宮",
+        "weight": 112054
+      },
+      {
+        "station": "松江南京",
+        "weight": 110571
+      },
+      {
+        "station": "迴龍",
+        "weight": 106081
+      },
+      {
+        "station": "丹鳳",
+        "weight": 77256
+      },
+      {
+        "station": "輔大",
+        "weight": 77209
+      },
+      {
+        "station": "大橋頭站",
+        "weight": 76048
+      },
+      {
+        "station": "中山國小",
+        "weight": 74289
+      },
+      {
+        "station": "民權西路",
+        "weight": 71318
+      }
+    ],
+    "麟光": [
+      {
+        "station": "萬芳醫院",
+        "weight": 203631
+      },
+      {
+        "station": "台北車站",
+        "weight": 198243
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 175417
+      },
+      {
+        "station": "南京復興",
+        "weight": 157009
+      },
+      {
+        "station": "大安",
+        "weight": 100965
+      },
+      {
+        "station": "中山國中",
+        "weight": 74028
+      },
+      {
+        "station": "科技大樓",
+        "weight": 73083
+      },
+      {
+        "station": "西門",
+        "weight": 60388
+      }
+    ],
+    "龍山寺": [
+      {
+        "station": "台北車站",
+        "weight": 1331385
+      },
+      {
+        "station": "西門",
+        "weight": 990981
+      },
+      {
+        "station": "市政府",
+        "weight": 871521
+      },
+      {
+        "station": "新埔",
+        "weight": 731604
+      },
+      {
+        "station": "忠孝復興",
+        "weight": 562314
+      },
+      {
+        "station": "BL板橋",
+        "weight": 540642
+      },
+      {
+        "station": "忠孝敦化",
+        "weight": 445060
+      },
+      {
+        "station": "江子翠",
+        "weight": 402445
+      }
+    ]
+  },
+  "geo_neighbors": {
+    "BL板橋": [
+      {
+        "station": "府中",
+        "distance_km": 0.73295
+      },
+      {
+        "station": "板新",
+        "distance_km": 0.90141
+      },
+      {
+        "station": "新埔",
+        "distance_km": 1.1072
+      },
+      {
+        "station": "新埔民生",
+        "distance_km": 1.3614
+      },
+      {
+        "station": "江子翠",
+        "distance_km": 2.00233
+      },
+      {
+        "station": "亞東醫院",
+        "distance_km": 2.04296
+      },
+      {
+        "station": "中原",
+        "distance_km": 2.20516
+      },
+      {
+        "station": "新莊",
+        "distance_km": 2.66118
+      }
+    ],
+    "Y板橋": [
+      {
+        "station": "府中",
+        "distance_km": 0.73295
+      },
+      {
+        "station": "板新",
+        "distance_km": 0.90141
+      },
+      {
+        "station": "新埔",
+        "distance_km": 1.1072
+      },
+      {
+        "station": "新埔民生",
+        "distance_km": 1.3614
+      },
+      {
+        "station": "江子翠",
+        "distance_km": 2.00233
+      },
+      {
+        "station": "亞東醫院",
+        "distance_km": 2.04296
+      },
+      {
+        "station": "中原",
+        "distance_km": 2.20516
+      },
+      {
+        "station": "新莊",
+        "distance_km": 2.66118
+      }
+    ],
+    "七張": [
+      {
+        "station": "大坪林",
+        "distance_km": 0.77213
+      },
+      {
+        "station": "新店區公所",
+        "distance_km": 0.93173
+      },
+      {
+        "station": "小碧潭",
+        "distance_km": 1.35938
+      },
+      {
+        "station": "十四張",
+        "distance_km": 1.79613
+      },
+      {
+        "station": "景美",
+        "distance_km": 1.86508
+      },
+      {
+        "station": "新店",
+        "distance_km": 2.08463
+      },
+      {
+        "station": "秀朗橋",
+        "distance_km": 2.40907
+      },
+      {
+        "station": "萬隆",
+        "distance_km": 2.91346
+      }
+    ],
+    "三和國中": [
+      {
+        "station": "徐匯中學",
+        "distance_km": 0.7385
+      },
+      {
+        "station": "三重國小",
+        "distance_km": 1.23856
+      },
+      {
+        "station": "三民高中",
+        "distance_km": 1.66484
+      },
+      {
+        "station": "菜寮",
+        "distance_km": 1.94545
+      },
+      {
+        "station": "台北橋",
+        "distance_km": 2.07467
+      },
+      {
+        "station": "三重",
+        "distance_km": 2.35487
+      },
+      {
+        "station": "蘆洲",
+        "distance_km": 2.74802
+      },
+      {
+        "station": "大橋頭站",
+        "distance_km": 3.03586
+      }
+    ],
+    "三民高中": [
+      {
+        "station": "徐匯中學",
+        "distance_km": 0.92997
+      },
+      {
+        "station": "蘆洲",
+        "distance_km": 1.08338
+      },
+      {
+        "station": "三和國中",
+        "distance_km": 1.66484
+      },
+      {
+        "station": "三重國小",
+        "distance_km": 2.90247
+      },
+      {
+        "station": "新北產業園區",
+        "distance_km": 2.99856
+      },
+      {
+        "station": "菜寮",
+        "distance_km": 3.40386
+      },
+      {
+        "station": "三重",
+        "distance_km": 3.51488
+      },
+      {
+        "station": "台北橋",
+        "distance_km": 3.72123
+      }
+    ],
+    "三重": [
+      {
+        "station": "菜寮",
+        "distance_km": 0.84696
+      },
+      {
+        "station": "先嗇宮",
+        "distance_km": 1.66235
+      },
+      {
+        "station": "台北橋",
+        "distance_km": 1.80592
+      },
+      {
+        "station": "三重國小",
+        "distance_km": 2.08225
+      },
+      {
+        "station": "三和國中",
+        "distance_km": 2.35487
+      },
+      {
+        "station": "幸福",
+        "distance_km": 2.50635
+      },
+      {
+        "station": "新北產業園區",
+        "distance_km": 2.54982
+      },
+      {
+        "station": "北門",
+        "distance_km": 2.70874
+      }
+    ],
+    "三重國小": [
+      {
+        "station": "台北橋",
+        "distance_km": 0.92693
+      },
+      {
+        "station": "三和國中",
+        "distance_km": 1.23856
+      },
+      {
+        "station": "菜寮",
+        "distance_km": 1.31805
+      },
+      {
+        "station": "大橋頭站",
+        "distance_km": 1.80238
+      },
+      {
+        "station": "徐匯中學",
+        "distance_km": 1.97694
+      },
+      {
+        "station": "三重",
+        "distance_km": 2.08225
+      },
+      {
+        "station": "圓山",
+        "distance_km": 2.35469
+      },
+      {
+        "station": "民權西路",
+        "distance_km": 2.49389
+      }
+    ],
+    "中原": [
+      {
+        "station": "橋和",
+        "distance_km": 0.73559
+      },
+      {
+        "station": "板新",
+        "distance_km": 1.38076
+      },
+      {
+        "station": "中和",
+        "distance_km": 1.42101
+      },
+      {
+        "station": "BL板橋",
+        "distance_km": 2.20516
+      },
+      {
+        "station": "Y板橋",
+        "distance_km": 2.20516
+      },
+      {
+        "station": "新埔",
+        "distance_km": 2.29919
+      },
+      {
+        "station": "府中",
+        "distance_km": 2.5174
+      },
+      {
+        "station": "景安",
+        "distance_km": 2.62508
+      }
+    ],
+    "中和": [
+      {
+        "station": "橋和",
+        "distance_km": 0.68919
+      },
+      {
+        "station": "景安",
+        "distance_km": 1.24524
+      },
+      {
+        "station": "中原",
+        "distance_km": 1.42101
+      },
+      {
+        "station": "永安市場",
+        "distance_km": 1.45847
+      },
+      {
+        "station": "南勢角",
+        "distance_km": 1.8364
+      },
+      {
+        "station": "頂溪",
+        "distance_km": 2.28788
+      },
+      {
+        "station": "景平",
+        "distance_km": 2.29642
+      },
+      {
+        "station": "板新",
+        "distance_km": 2.80176
+      }
+    ],
+    "中山": [
+      {
+        "station": "雙連",
+        "distance_km": 0.55448
+      },
+      {
+        "station": "台北車站",
+        "distance_km": 0.70337
+      },
+      {
+        "station": "善導寺",
+        "distance_km": 0.97842
+      },
+      {
+        "station": "北門",
+        "distance_km": 1.06498
+      },
+      {
+        "station": "民權西路",
+        "distance_km": 1.09621
+      },
+      {
+        "station": "台大醫院",
+        "distance_km": 1.25596
+      },
+      {
+        "station": "中山國小",
+        "distance_km": 1.27953
+      },
+      {
+        "station": "松江南京",
+        "distance_km": 1.3093
+      }
+    ],
+    "中山國中": [
+      {
+        "station": "松山機場",
+        "distance_km": 0.82322
+      },
+      {
+        "station": "南京復興",
+        "distance_km": 0.98097
+      },
+      {
+        "station": "行天宮",
+        "distance_km": 1.09996
+      },
+      {
+        "station": "台北小巨蛋",
+        "distance_km": 1.29766
+      },
+      {
+        "station": "松江南京",
+        "distance_km": 1.47576
+      },
+      {
+        "station": "中山國小",
+        "distance_km": 1.76751
+      },
+      {
+        "station": "大直",
+        "distance_km": 2.12986
+      },
+      {
+        "station": "忠孝復興",
+        "distance_km": 2.13209
+      }
+    ],
+    "中山國小": [
+      {
+        "station": "民權西路",
+        "distance_km": 0.68093
+      },
+      {
+        "station": "行天宮",
+        "distance_km": 0.76718
+      },
+      {
+        "station": "雙連",
+        "distance_km": 0.81656
+      },
+      {
+        "station": "圓山",
+        "distance_km": 1.16017
+      },
+      {
+        "station": "中山",
+        "distance_km": 1.27953
+      },
+      {
+        "station": "松江南京",
+        "distance_km": 1.37087
+      },
+      {
+        "station": "大橋頭站",
+        "distance_km": 1.39828
+      },
+      {
+        "station": "中山國中",
+        "distance_km": 1.76751
+      }
+    ],
+    "中正紀念堂": [
+      {
+        "station": "小南門",
+        "distance_km": 0.7301
+      },
+      {
+        "station": "台大醫院",
+        "distance_km": 0.90472
+      },
+      {
+        "station": "古亭",
+        "distance_km": 0.95478
+      },
+      {
+        "station": "東門",
+        "distance_km": 1.13963
+      },
+      {
+        "station": "西門",
+        "distance_km": 1.30202
+      },
+      {
+        "station": "善導寺",
+        "distance_km": 1.35529
+      },
+      {
+        "station": "台北車站",
+        "distance_km": 1.43341
+      },
+      {
+        "station": "龍山寺",
+        "distance_km": 1.73749
+      }
+    ],
+    "丹鳳": [
+      {
+        "station": "迴龍",
+        "distance_km": 1.35151
+      },
+      {
+        "station": "輔大",
+        "distance_km": 1.42178
+      },
+      {
+        "station": "新莊",
+        "distance_km": 3.13029
+      },
+      {
+        "station": "頭前庄",
+        "distance_km": 4.10919
+      },
+      {
+        "station": "府中",
+        "distance_km": 4.31703
+      },
+      {
+        "station": "BL板橋",
+        "distance_km": 4.41844
+      },
+      {
+        "station": "Y板橋",
+        "distance_km": 4.41844
+      },
+      {
+        "station": "幸福",
+        "distance_km": 4.46538
+      }
+    ],
+    "亞東醫院": [
+      {
+        "station": "府中",
+        "distance_km": 1.31107
+      },
+      {
+        "station": "海山",
+        "distance_km": 1.49455
+      },
+      {
+        "station": "BL板橋",
+        "distance_km": 2.04296
+      },
+      {
+        "station": "Y板橋",
+        "distance_km": 2.04296
+      },
+      {
+        "station": "板新",
+        "distance_km": 2.64374
+      },
+      {
+        "station": "土城",
+        "distance_km": 2.95226
+      },
+      {
+        "station": "新埔",
+        "distance_km": 3.1475
+      },
+      {
+        "station": "中原",
+        "distance_km": 3.35789
+      }
+    ],
+    "信義安和": [
+      {
+        "station": "忠孝敦化",
+        "distance_km": 0.96822
+      },
+      {
+        "station": "台北101/世貿",
+        "distance_km": 1.00549
+      },
+      {
+        "station": "大安",
+        "distance_km": 1.01412
+      },
+      {
+        "station": "國父紀念館",
+        "distance_km": 1.02807
+      },
+      {
+        "station": "六張犁",
+        "distance_km": 1.02906
+      },
+      {
+        "station": "科技大樓",
+        "distance_km": 1.23966
+      },
+      {
+        "station": "忠孝復興",
+        "distance_km": 1.30334
+      },
+      {
+        "station": "市政府",
+        "distance_km": 1.60683
+      }
+    ],
+    "先嗇宮": [
+      {
+        "station": "幸福",
+        "distance_km": 1.20208
+      },
+      {
+        "station": "頭前庄",
+        "distance_km": 1.24092
+      },
+      {
+        "station": "三重",
+        "distance_km": 1.66235
+      },
+      {
+        "station": "江子翠",
+        "distance_km": 1.7873
+      },
+      {
+        "station": "新北產業園區",
+        "distance_km": 2.06417
+      },
+      {
+        "station": "新莊",
+        "distance_km": 2.21686
+      },
+      {
+        "station": "新埔民生",
+        "distance_km": 2.28947
+      },
+      {
+        "station": "菜寮",
+        "distance_km": 2.50624
+      }
+    ],
+    "內湖": [
+      {
+        "station": "大湖公園",
+        "distance_km": 0.79108
+      },
+      {
+        "station": "文德",
+        "distance_km": 1.10116
+      },
+      {
+        "station": "葫洲",
+        "distance_km": 1.81878
+      },
+      {
+        "station": "港墘",
+        "distance_km": 1.97316
+      },
+      {
+        "station": "東湖",
+        "distance_km": 2.50953
+      },
+      {
+        "station": "西湖",
+        "distance_km": 2.7791
+      },
+      {
+        "station": "南港軟體園區",
+        "distance_km": 3.3986
+      },
+      {
+        "station": "昆陽",
+        "distance_km": 3.69558
+      }
+    ],
+    "公館": [
+      {
+        "station": "台電大樓",
+        "distance_km": 0.87357
+      },
+      {
+        "station": "萬隆",
+        "distance_km": 1.52733
+      },
+      {
+        "station": "科技大樓",
+        "distance_km": 1.54468
+      },
+      {
+        "station": "古亭",
+        "distance_km": 1.74766
+      },
+      {
+        "station": "頂溪",
+        "distance_km": 1.89632
+      },
+      {
+        "station": "大安森林公園",
+        "distance_km": 2.06322
+      },
+      {
+        "station": "六張犁",
+        "distance_km": 2.11514
+      },
+      {
+        "station": "東門",
+        "distance_km": 2.17634
+      }
+    ],
+    "六張犁": [
+      {
+        "station": "麟光",
+        "distance_km": 0.83472
+      },
+      {
+        "station": "科技大樓",
+        "distance_km": 0.96441
+      },
+      {
+        "station": "信義安和",
+        "distance_km": 1.02906
+      },
+      {
+        "station": "台北101/世貿",
+        "distance_km": 1.44296
+      },
+      {
+        "station": "大安",
+        "distance_km": 1.45396
+      },
+      {
+        "station": "忠孝敦化",
+        "distance_km": 1.97499
+      },
+      {
+        "station": "象山",
+        "distance_km": 1.99935
+      },
+      {
+        "station": "國父紀念館",
+        "distance_km": 2.00552
+      }
+    ],
+    "劍南路": [
+      {
+        "station": "大直",
+        "distance_km": 1.03134
+      },
+      {
+        "station": "西湖",
+        "distance_km": 1.17993
+      },
+      {
+        "station": "港墘",
+        "distance_km": 2.0529
+      },
+      {
+        "station": "松山機場",
+        "distance_km": 2.40725
+      },
+      {
+        "station": "中山國中",
+        "distance_km": 2.90914
+      },
+      {
+        "station": "文德",
+        "distance_km": 3.05984
+      },
+      {
+        "station": "劍潭",
+        "distance_km": 3.08024
+      },
+      {
+        "station": "士林",
+        "distance_km": 3.10811
+      }
+    ],
+    "劍潭": [
+      {
+        "station": "士林",
+        "distance_km": 1.04024
+      },
+      {
+        "station": "圓山",
+        "distance_km": 1.51825
+      },
+      {
+        "station": "芝山",
+        "distance_km": 2.09949
+      },
+      {
+        "station": "大直",
+        "distance_km": 2.26493
+      },
+      {
+        "station": "中山國小",
+        "distance_km": 2.40076
+      },
+      {
+        "station": "民權西路",
+        "distance_km": 2.46365
+      },
+      {
+        "station": "大橋頭站",
+        "distance_km": 2.62585
+      },
+      {
+        "station": "行天宮",
+        "distance_km": 2.8917
+      }
+    ],
+    "動物園": [
+      {
+        "station": "木柵",
+        "distance_km": 0.6263
+      },
+      {
+        "station": "萬芳社區",
+        "distance_km": 1.1321
+      },
+      {
+        "station": "萬芳醫院",
+        "distance_km": 2.21084
+      },
+      {
+        "station": "辛亥",
+        "distance_km": 2.40729
+      },
+      {
+        "station": "麟光",
+        "distance_km": 3.10552
+      },
+      {
+        "station": "六張犁",
+        "distance_km": 3.9398
+      },
+      {
+        "station": "景美",
+        "distance_km": 3.94891
+      },
+      {
+        "station": "象山",
+        "distance_km": 3.97436
+      }
+    ],
+    "北投": [
+      {
+        "station": "新北投",
+        "distance_km": 0.72652
+      },
+      {
+        "station": "奇岩",
+        "distance_km": 0.73745
+      },
+      {
+        "station": "唭哩岸",
+        "distance_km": 1.44078
+      },
+      {
+        "station": "復興崗",
+        "distance_km": 1.49528
+      },
+      {
+        "station": "忠義",
+        "distance_km": 2.54283
+      },
+      {
+        "station": "石牌",
+        "distance_km": 2.59239
+      },
+      {
+        "station": "明德",
+        "distance_km": 3.17111
+      },
+      {
+        "station": "關渡",
+        "distance_km": 3.25747
+      }
+    ],
+    "北門": [
+      {
+        "station": "台北車站",
+        "distance_km": 0.80927
+      },
+      {
+        "station": "西門",
+        "distance_km": 0.82928
+      },
+      {
+        "station": "台大醫院",
+        "distance_km": 1.03494
+      },
+      {
+        "station": "中山",
+        "distance_km": 1.06498
+      },
+      {
+        "station": "雙連",
+        "distance_km": 1.38592
+      },
+      {
+        "station": "善導寺",
+        "distance_km": 1.48464
+      },
+      {
+        "station": "小南門",
+        "distance_km": 1.5332
+      },
+      {
+        "station": "大橋頭站",
+        "distance_km": 1.56507
+      }
+    ],
+    "十四張": [
+      {
+        "station": "秀朗橋",
+        "distance_km": 0.72176
+      },
+      {
+        "station": "小碧潭",
+        "distance_km": 1.34966
+      },
+      {
+        "station": "景平",
+        "distance_km": 1.42122
+      },
+      {
+        "station": "大坪林",
+        "distance_km": 1.42614
+      },
+      {
+        "station": "景美",
+        "distance_km": 1.61317
+      },
+      {
+        "station": "七張",
+        "distance_km": 1.79613
+      },
+      {
+        "station": "南勢角",
+        "distance_km": 2.00108
+      },
+      {
+        "station": "萬隆",
+        "distance_km": 2.25506
+      }
+    ],
+    "南京三民": [
+      {
+        "station": "市政府",
+        "distance_km": 1.16938
+      },
+      {
+        "station": "台北小巨蛋",
+        "distance_km": 1.20332
+      },
+      {
+        "station": "國父紀念館",
+        "distance_km": 1.29031
+      },
+      {
+        "station": "松山",
+        "distance_km": 1.35924
+      },
+      {
+        "station": "永春",
+        "distance_km": 1.69604
+      },
+      {
+        "station": "忠孝敦化",
+        "distance_km": 1.7603
+      },
+      {
+        "station": "松山機場",
+        "distance_km": 1.81928
+      },
+      {
+        "station": "後山埤",
+        "distance_km": 1.99256
+      }
+    ],
+    "南京復興": [
+      {
+        "station": "台北小巨蛋",
+        "distance_km": 0.85349
+      },
+      {
+        "station": "中山國中",
+        "distance_km": 0.98097
+      },
+      {
+        "station": "松江南京",
+        "distance_km": 1.04053
+      },
+      {
+        "station": "忠孝復興",
+        "distance_km": 1.15399
+      },
+      {
+        "station": "行天宮",
+        "distance_km": 1.31465
+      },
+      {
+        "station": "忠孝敦化",
+        "distance_km": 1.35873
+      },
+      {
+        "station": "松山機場",
+        "distance_km": 1.51222
+      },
+      {
+        "station": "忠孝新生",
+        "distance_km": 1.56686
+      }
+    ],
+    "南勢角": [
+      {
+        "station": "景安",
+        "distance_km": 0.59317
+      },
+      {
+        "station": "景平",
+        "distance_km": 0.77614
+      },
+      {
+        "station": "永安市場",
+        "distance_km": 1.38622
+      },
+      {
+        "station": "秀朗橋",
+        "distance_km": 1.6472
+      },
+      {
+        "station": "中和",
+        "distance_km": 1.8364
+      },
+      {
+        "station": "十四張",
+        "distance_km": 2.00108
+      },
+      {
+        "station": "橋和",
+        "distance_km": 2.4866
+      },
+      {
+        "station": "頂溪",
+        "distance_km": 2.69634
+      }
+    ],
+    "南港": [
+      {
+        "station": "南港展覽館",
+        "distance_km": 1.13419
+      },
+      {
+        "station": "南港軟體園區",
+        "distance_km": 1.307
+      },
+      {
+        "station": "昆陽",
+        "distance_km": 1.38489
+      },
+      {
+        "station": "東湖",
+        "distance_km": 1.74733
+      },
+      {
+        "station": "葫洲",
+        "distance_km": 2.28669
+      },
+      {
+        "station": "後山埤",
+        "distance_km": 2.60938
+      },
+      {
+        "station": "松山",
+        "distance_km": 2.98707
+      },
+      {
+        "station": "永春",
+        "distance_km": 3.353
+      }
+    ],
+    "南港展覽館": [
+      {
+        "station": "南港軟體園區",
+        "distance_km": 0.594
+      },
+      {
+        "station": "南港",
+        "distance_km": 1.13419
+      },
+      {
+        "station": "東湖",
+        "distance_km": 1.47997
+      },
+      {
+        "station": "葫洲",
+        "distance_km": 2.18345
+      },
+      {
+        "station": "昆陽",
+        "distance_km": 2.50774
+      },
+      {
+        "station": "大湖公園",
+        "distance_km": 3.54413
+      },
+      {
+        "station": "後山埤",
+        "distance_km": 3.74357
+      },
+      {
+        "station": "內湖",
+        "distance_km": 3.94479
+      }
+    ],
+    "南港軟體園區": [
+      {
+        "station": "南港展覽館",
+        "distance_km": 0.594
+      },
+      {
+        "station": "東湖",
+        "distance_km": 0.90148
+      },
+      {
+        "station": "南港",
+        "distance_km": 1.307
+      },
+      {
+        "station": "葫洲",
+        "distance_km": 1.60875
+      },
+      {
+        "station": "昆陽",
+        "distance_km": 2.54591
+      },
+      {
+        "station": "大湖公園",
+        "distance_km": 2.96303
+      },
+      {
+        "station": "內湖",
+        "distance_km": 3.3986
+      },
+      {
+        "station": "文德",
+        "distance_km": 3.72258
+      }
+    ],
+    "古亭": [
+      {
+        "station": "台電大樓",
+        "distance_km": 0.87625
+      },
+      {
+        "station": "中正紀念堂",
+        "distance_km": 0.95478
+      },
+      {
+        "station": "東門",
+        "distance_km": 1.01226
+      },
+      {
+        "station": "大安森林公園",
+        "distance_km": 1.46922
+      },
+      {
+        "station": "小南門",
+        "distance_km": 1.57959
+      },
+      {
+        "station": "頂溪",
+        "distance_km": 1.63244
+      },
+      {
+        "station": "公館",
+        "distance_km": 1.74766
+      },
+      {
+        "station": "台大醫院",
+        "distance_km": 1.81341
+      }
+    ],
+    "台北101/世貿": [
+      {
+        "station": "象山",
+        "distance_km": 0.70809
+      },
+      {
+        "station": "市政府",
+        "distance_km": 0.96681
+      },
+      {
+        "station": "信義安和",
+        "distance_km": 1.00549
+      },
+      {
+        "station": "國父紀念館",
+        "distance_km": 1.07687
+      },
+      {
+        "station": "六張犁",
+        "distance_km": 1.44296
+      },
+      {
+        "station": "永春",
+        "distance_km": 1.57695
+      },
+      {
+        "station": "忠孝敦化",
+        "distance_km": 1.58479
+      },
+      {
+        "station": "麟光",
+        "distance_km": 1.66069
+      }
+    ],
+    "台北小巨蛋": [
+      {
+        "station": "南京復興",
+        "distance_km": 0.85349
+      },
+      {
+        "station": "忠孝敦化",
+        "distance_km": 1.14415
+      },
+      {
+        "station": "南京三民",
+        "distance_km": 1.20332
+      },
+      {
+        "station": "國父紀念館",
+        "distance_km": 1.27917
+      },
+      {
+        "station": "中山國中",
+        "distance_km": 1.29766
+      },
+      {
+        "station": "松山機場",
+        "distance_km": 1.31093
+      },
+      {
+        "station": "忠孝復興",
+        "distance_km": 1.36515
+      },
+      {
+        "station": "市政府",
+        "distance_km": 1.85286
+      }
+    ],
+    "台北橋": [
+      {
+        "station": "三重國小",
+        "distance_km": 0.92693
+      },
+      {
+        "station": "菜寮",
+        "distance_km": 0.96898
+      },
+      {
+        "station": "大橋頭站",
+        "distance_km": 1.25046
+      },
+      {
+        "station": "北門",
+        "distance_km": 1.8058
+      },
+      {
+        "station": "三重",
+        "distance_km": 1.80592
+      },
+      {
+        "station": "民權西路",
+        "distance_km": 1.96551
+      },
+      {
+        "station": "三和國中",
+        "distance_km": 2.07467
+      },
+      {
+        "station": "雙連",
+        "distance_km": 2.13011
+      }
+    ],
+    "台北車站": [
+      {
+        "station": "台大醫院",
+        "distance_km": 0.55439
+      },
+      {
+        "station": "善導寺",
+        "distance_km": 0.67538
+      },
+      {
+        "station": "中山",
+        "distance_km": 0.70337
+      },
+      {
+        "station": "北門",
+        "distance_km": 0.80927
+      },
+      {
+        "station": "西門",
+        "distance_km": 1.06872
+      },
+      {
+        "station": "雙連",
+        "distance_km": 1.24484
+      },
+      {
+        "station": "小南門",
+        "distance_km": 1.43141
+      },
+      {
+        "station": "中正紀念堂",
+        "distance_km": 1.43341
+      }
+    ],
+    "台大醫院": [
+      {
+        "station": "台北車站",
+        "distance_km": 0.55439
+      },
+      {
+        "station": "西門",
+        "distance_km": 0.79952
+      },
+      {
+        "station": "善導寺",
+        "distance_km": 0.82324
+      },
+      {
+        "station": "中正紀念堂",
+        "distance_km": 0.90472
+      },
+      {
+        "station": "小南門",
+        "distance_km": 0.9103
+      },
+      {
+        "station": "北門",
+        "distance_km": 1.03494
+      },
+      {
+        "station": "中山",
+        "distance_km": 1.25596
+      },
+      {
+        "station": "東門",
+        "distance_km": 1.54412
+      }
+    ],
+    "台電大樓": [
+      {
+        "station": "公館",
+        "distance_km": 0.87357
+      },
+      {
+        "station": "古亭",
+        "distance_km": 0.87625
+      },
+      {
+        "station": "東門",
+        "distance_km": 1.48602
+      },
+      {
+        "station": "頂溪",
+        "distance_km": 1.49589
+      },
+      {
+        "station": "大安森林公園",
+        "distance_km": 1.60412
+      },
+      {
+        "station": "科技大樓",
+        "distance_km": 1.66169
+      },
+      {
+        "station": "中正紀念堂",
+        "distance_km": 1.82877
+      },
+      {
+        "station": "大安",
+        "distance_km": 2.06483
+      }
+    ],
+    "唭哩岸": [
+      {
+        "station": "奇岩",
+        "distance_km": 0.74218
+      },
+      {
+        "station": "石牌",
+        "distance_km": 1.18939
+      },
+      {
+        "station": "北投",
+        "distance_km": 1.44078
+      },
+      {
+        "station": "明德",
+        "distance_km": 1.74988
+      },
+      {
+        "station": "新北投",
+        "distance_km": 1.82506
+      },
+      {
+        "station": "芝山",
+        "distance_km": 2.5605
+      },
+      {
+        "station": "復興崗",
+        "distance_km": 2.82539
+      },
+      {
+        "station": "忠義",
+        "distance_km": 3.51157
+      }
+    ],
+    "善導寺": [
+      {
+        "station": "台北車站",
+        "distance_km": 0.67538
+      },
+      {
+        "station": "台大醫院",
+        "distance_km": 0.82324
+      },
+      {
+        "station": "忠孝新生",
+        "distance_km": 0.93875
+      },
+      {
+        "station": "中山",
+        "distance_km": 0.97842
+      },
+      {
+        "station": "松江南京",
+        "distance_km": 1.23246
+      },
+      {
+        "station": "東門",
+        "distance_km": 1.28331
+      },
+      {
+        "station": "中正紀念堂",
+        "distance_km": 1.35529
+      },
+      {
+        "station": "北門",
+        "distance_km": 1.48464
+      }
+    ],
+    "國父紀念館": [
+      {
+        "station": "忠孝敦化",
+        "distance_km": 0.73169
+      },
+      {
+        "station": "市政府",
+        "distance_km": 0.87023
+      },
+      {
+        "station": "信義安和",
+        "distance_km": 1.02807
+      },
+      {
+        "station": "台北101/世貿",
+        "distance_km": 1.07687
+      },
+      {
+        "station": "台北小巨蛋",
+        "distance_km": 1.27917
+      },
+      {
+        "station": "南京三民",
+        "distance_km": 1.29031
+      },
+      {
+        "station": "忠孝復興",
+        "distance_km": 1.358
+      },
+      {
+        "station": "象山",
+        "distance_km": 1.56906
+      }
+    ],
+    "圓山": [
+      {
+        "station": "民權西路",
+        "distance_km": 0.97223
+      },
+      {
+        "station": "大橋頭站",
+        "distance_km": 1.15251
+      },
+      {
+        "station": "中山國小",
+        "distance_km": 1.16017
+      },
+      {
+        "station": "雙連",
+        "distance_km": 1.51525
+      },
+      {
+        "station": "劍潭",
+        "distance_km": 1.51825
+      },
+      {
+        "station": "行天宮",
+        "distance_km": 1.87808
+      },
+      {
+        "station": "中山",
+        "distance_km": 2.0673
+      },
+      {
+        "station": "台北橋",
+        "distance_km": 2.19721
+      }
+    ],
+    "土城": [
+      {
+        "station": "永寧",
+        "distance_km": 1.07436
+      },
+      {
+        "station": "海山",
+        "distance_km": 1.45929
+      },
+      {
+        "station": "亞東醫院",
+        "distance_km": 2.95226
+      },
+      {
+        "station": "頂埔",
+        "distance_km": 2.97806
+      },
+      {
+        "station": "府中",
+        "distance_km": 4.23635
+      },
+      {
+        "station": "BL板橋",
+        "distance_km": 4.9519
+      },
+      {
+        "station": "Y板橋",
+        "distance_km": 4.9519
+      },
+      {
+        "station": "板新",
+        "distance_km": 5.38007
+      }
+    ],
+    "士林": [
+      {
+        "station": "劍潭",
+        "distance_km": 1.04024
+      },
+      {
+        "station": "芝山",
+        "distance_km": 1.11654
+      },
+      {
+        "station": "明德",
+        "distance_km": 1.95683
+      },
+      {
+        "station": "石牌",
+        "distance_km": 2.53681
+      },
+      {
+        "station": "圓山",
+        "distance_km": 2.54489
+      },
+      {
+        "station": "大直",
+        "distance_km": 2.58257
+      },
+      {
+        "station": "劍南路",
+        "distance_km": 3.10811
+      },
+      {
+        "station": "中山國小",
+        "distance_km": 3.42832
+      }
+    ],
+    "大坪林": [
+      {
+        "station": "七張",
+        "distance_km": 0.77213
+      },
+      {
+        "station": "景美",
+        "distance_km": 1.0941
+      },
+      {
+        "station": "十四張",
+        "distance_km": 1.42614
+      },
+      {
+        "station": "小碧潭",
+        "distance_km": 1.65515
+      },
+      {
+        "station": "新店區公所",
+        "distance_km": 1.68467
+      },
+      {
+        "station": "秀朗橋",
+        "distance_km": 1.87685
+      },
+      {
+        "station": "萬隆",
+        "distance_km": 2.14144
+      },
+      {
+        "station": "萬芳醫院",
+        "distance_km": 2.44657
+      }
+    ],
+    "大安": [
+      {
+        "station": "大安森林公園",
+        "distance_km": 0.77783
+      },
+      {
+        "station": "科技大樓",
+        "distance_km": 0.82564
+      },
+      {
+        "station": "忠孝復興",
+        "distance_km": 0.92411
+      },
+      {
+        "station": "信義安和",
+        "distance_km": 1.01412
+      },
+      {
+        "station": "忠孝敦化",
+        "distance_km": 1.1675
+      },
+      {
+        "station": "忠孝新生",
+        "distance_km": 1.38368
+      },
+      {
+        "station": "東門",
+        "distance_km": 1.42103
+      },
+      {
+        "station": "六張犁",
+        "distance_km": 1.45396
+      }
+    ],
+    "大安森林公園": [
+      {
+        "station": "東門",
+        "distance_km": 0.6439
+      },
+      {
+        "station": "大安",
+        "distance_km": 0.77783
+      },
+      {
+        "station": "忠孝新生",
+        "distance_km": 0.95773
+      },
+      {
+        "station": "科技大樓",
+        "distance_km": 1.17848
+      },
+      {
+        "station": "忠孝復興",
+        "distance_km": 1.27843
+      },
+      {
+        "station": "古亭",
+        "distance_km": 1.46922
+      },
+      {
+        "station": "台電大樓",
+        "distance_km": 1.60412
+      },
+      {
+        "station": "善導寺",
+        "distance_km": 1.67311
+      }
+    ],
+    "大橋頭站": [
+      {
+        "station": "民權西路",
+        "distance_km": 0.72104
+      },
+      {
+        "station": "雙連",
+        "distance_km": 1.01835
+      },
+      {
+        "station": "圓山",
+        "distance_km": 1.15251
+      },
+      {
+        "station": "台北橋",
+        "distance_km": 1.25046
+      },
+      {
+        "station": "中山國小",
+        "distance_km": 1.39828
+      },
+      {
+        "station": "中山",
+        "distance_km": 1.40709
+      },
+      {
+        "station": "北門",
+        "distance_km": 1.56507
+      },
+      {
+        "station": "三重國小",
+        "distance_km": 1.80238
+      }
+    ],
+    "大湖公園": [
+      {
+        "station": "內湖",
+        "distance_km": 0.79108
+      },
+      {
+        "station": "葫洲",
+        "distance_km": 1.36292
+      },
+      {
+        "station": "文德",
+        "distance_km": 1.8263
+      },
+      {
+        "station": "東湖",
+        "distance_km": 2.06437
+      },
+      {
+        "station": "港墘",
+        "distance_km": 2.754
+      },
+      {
+        "station": "南港軟體園區",
+        "distance_km": 2.96303
+      },
+      {
+        "station": "南港展覽館",
+        "distance_km": 3.54413
+      },
+      {
+        "station": "南港",
+        "distance_km": 3.56805
+      }
+    ],
+    "大直": [
+      {
+        "station": "劍南路",
+        "distance_km": 1.03134
+      },
+      {
+        "station": "松山機場",
+        "distance_km": 1.87863
+      },
+      {
+        "station": "西湖",
+        "distance_km": 2.02897
+      },
+      {
+        "station": "中山國中",
+        "distance_km": 2.12986
+      },
+      {
+        "station": "劍潭",
+        "distance_km": 2.26493
+      },
+      {
+        "station": "士林",
+        "distance_km": 2.58257
+      },
+      {
+        "station": "行天宮",
+        "distance_km": 2.66725
+      },
+      {
+        "station": "中山國小",
+        "distance_km": 2.80058
+      }
+    ],
+    "奇岩": [
+      {
+        "station": "北投",
+        "distance_km": 0.73745
+      },
+      {
+        "station": "唭哩岸",
+        "distance_km": 0.74218
+      },
+      {
+        "station": "新北投",
+        "distance_km": 1.28978
+      },
+      {
+        "station": "石牌",
+        "distance_km": 1.92871
+      },
+      {
+        "station": "復興崗",
+        "distance_km": 2.08455
+      },
+      {
+        "station": "明德",
+        "distance_km": 2.49206
+      },
+      {
+        "station": "忠義",
+        "distance_km": 2.85743
+      },
+      {
+        "station": "芝山",
+        "distance_km": 3.29879
+      }
+    ],
+    "小南門": [
+      {
+        "station": "中正紀念堂",
+        "distance_km": 0.7301
+      },
+      {
+        "station": "西門",
+        "distance_km": 0.75628
+      },
+      {
+        "station": "台大醫院",
+        "distance_km": 0.9103
+      },
+      {
+        "station": "龍山寺",
+        "distance_km": 1.02815
+      },
+      {
+        "station": "台北車站",
+        "distance_km": 1.43141
+      },
+      {
+        "station": "北門",
+        "distance_km": 1.5332
+      },
+      {
+        "station": "古亭",
+        "distance_km": 1.57959
+      },
+      {
+        "station": "善導寺",
+        "distance_km": 1.67715
+      }
+    ],
+    "小碧潭": [
+      {
+        "station": "新店區公所",
+        "distance_km": 1.27681
+      },
+      {
+        "station": "十四張",
+        "distance_km": 1.34966
+      },
+      {
+        "station": "七張",
+        "distance_km": 1.35938
+      },
+      {
+        "station": "大坪林",
+        "distance_km": 1.65515
+      },
+      {
+        "station": "新店",
+        "distance_km": 1.80338
+      },
+      {
+        "station": "秀朗橋",
+        "distance_km": 2.06247
+      },
+      {
+        "station": "景美",
+        "distance_km": 2.4998
+      },
+      {
+        "station": "景平",
+        "distance_km": 2.56249
+      }
+    ],
+    "市政府": [
+      {
+        "station": "國父紀念館",
+        "distance_km": 0.87023
+      },
+      {
+        "station": "台北101/世貿",
+        "distance_km": 0.96681
+      },
+      {
+        "station": "永春",
+        "distance_km": 0.98372
+      },
+      {
+        "station": "象山",
+        "distance_km": 1.0023
+      },
+      {
+        "station": "南京三民",
+        "distance_km": 1.16938
+      },
+      {
+        "station": "松山",
+        "distance_km": 1.49983
+      },
+      {
+        "station": "忠孝敦化",
+        "distance_km": 1.60191
+      },
+      {
+        "station": "信義安和",
+        "distance_km": 1.60683
+      }
+    ],
+    "幸福": [
+      {
+        "station": "頭前庄",
+        "distance_km": 1.13962
+      },
+      {
+        "station": "先嗇宮",
+        "distance_km": 1.20208
+      },
+      {
+        "station": "新北產業園區",
+        "distance_km": 1.29292
+      },
+      {
+        "station": "新莊",
+        "distance_km": 1.71873
+      },
+      {
+        "station": "三重",
+        "distance_km": 2.50635
+      },
+      {
+        "station": "江子翠",
+        "distance_km": 2.51803
+      },
+      {
+        "station": "新埔民生",
+        "distance_km": 2.73178
+      },
+      {
+        "station": "新埔",
+        "distance_km": 3.08107
+      }
+    ],
+    "府中": [
+      {
+        "station": "BL板橋",
+        "distance_km": 0.73295
+      },
+      {
+        "station": "Y板橋",
+        "distance_km": 0.73295
+      },
+      {
+        "station": "亞東醫院",
+        "distance_km": 1.31107
+      },
+      {
+        "station": "板新",
+        "distance_km": 1.45447
+      },
+      {
+        "station": "新埔",
+        "distance_km": 1.83647
+      },
+      {
+        "station": "新埔民生",
+        "distance_km": 2.06862
+      },
+      {
+        "station": "中原",
+        "distance_km": 2.5174
+      },
+      {
+        "station": "江子翠",
+        "distance_km": 2.73194
+      }
+    ],
+    "後山埤": [
+      {
+        "station": "永春",
+        "distance_km": 0.7691
+      },
+      {
+        "station": "松山",
+        "distance_km": 0.77744
+      },
+      {
+        "station": "昆陽",
+        "distance_km": 1.27766
+      },
+      {
+        "station": "市政府",
+        "distance_km": 1.66447
+      },
+      {
+        "station": "象山",
+        "distance_km": 1.81741
+      },
+      {
+        "station": "南京三民",
+        "distance_km": 1.99256
+      },
+      {
+        "station": "台北101/世貿",
+        "distance_km": 2.34595
+      },
+      {
+        "station": "國父紀念館",
+        "distance_km": 2.51376
+      }
+    ],
+    "徐匯中學": [
+      {
+        "station": "三和國中",
+        "distance_km": 0.7385
+      },
+      {
+        "station": "三民高中",
+        "distance_km": 0.92997
+      },
+      {
+        "station": "三重國小",
+        "distance_km": 1.97694
+      },
+      {
+        "station": "蘆洲",
+        "distance_km": 2.01307
+      },
+      {
+        "station": "菜寮",
+        "distance_km": 2.53401
+      },
+      {
+        "station": "三重",
+        "distance_km": 2.76698
+      },
+      {
+        "station": "台北橋",
+        "distance_km": 2.79291
+      },
+      {
+        "station": "新北產業園區",
+        "distance_km": 2.93154
+      }
+    ],
+    "復興崗": [
+      {
+        "station": "忠義",
+        "distance_km": 1.39418
+      },
+      {
+        "station": "北投",
+        "distance_km": 1.49528
+      },
+      {
+        "station": "新北投",
+        "distance_km": 1.78531
+      },
+      {
+        "station": "奇岩",
+        "distance_km": 2.08455
+      },
+      {
+        "station": "關渡",
+        "distance_km": 2.27192
+      },
+      {
+        "station": "竹圍",
+        "distance_km": 2.58977
+      },
+      {
+        "station": "唭哩岸",
+        "distance_km": 2.82539
+      },
+      {
+        "station": "紅樹林",
+        "distance_km": 3.26296
+      }
+    ],
+    "忠孝復興": [
+      {
+        "station": "忠孝敦化",
+        "distance_km": 0.62632
+      },
+      {
+        "station": "大安",
+        "distance_km": 0.92411
+      },
+      {
+        "station": "忠孝新生",
+        "distance_km": 1.14276
+      },
+      {
+        "station": "南京復興",
+        "distance_km": 1.15399
+      },
+      {
+        "station": "大安森林公園",
+        "distance_km": 1.27843
+      },
+      {
+        "station": "信義安和",
+        "distance_km": 1.30334
+      },
+      {
+        "station": "國父紀念館",
+        "distance_km": 1.358
+      },
+      {
+        "station": "台北小巨蛋",
+        "distance_km": 1.36515
+      }
+    ],
+    "忠孝敦化": [
+      {
+        "station": "忠孝復興",
+        "distance_km": 0.62632
+      },
+      {
+        "station": "國父紀念館",
+        "distance_km": 0.73169
+      },
+      {
+        "station": "信義安和",
+        "distance_km": 0.96822
+      },
+      {
+        "station": "台北小巨蛋",
+        "distance_km": 1.14415
+      },
+      {
+        "station": "大安",
+        "distance_km": 1.1675
+      },
+      {
+        "station": "南京復興",
+        "distance_km": 1.35873
+      },
+      {
+        "station": "台北101/世貿",
+        "distance_km": 1.58479
+      },
+      {
+        "station": "市政府",
+        "distance_km": 1.60191
+      }
+    ],
+    "忠孝新生": [
+      {
+        "station": "善導寺",
+        "distance_km": 0.93875
+      },
+      {
+        "station": "大安森林公園",
+        "distance_km": 0.95773
+      },
+      {
+        "station": "東門",
+        "distance_km": 0.96585
+      },
+      {
+        "station": "松江南京",
+        "distance_km": 1.11983
+      },
+      {
+        "station": "忠孝復興",
+        "distance_km": 1.14276
+      },
+      {
+        "station": "大安",
+        "distance_km": 1.38368
+      },
+      {
+        "station": "南京復興",
+        "distance_km": 1.56686
+      },
+      {
+        "station": "台北車站",
+        "distance_km": 1.61386
+      }
+    ],
+    "忠義": [
+      {
+        "station": "關渡",
+        "distance_km": 0.89151
+      },
+      {
+        "station": "復興崗",
+        "distance_km": 1.39418
+      },
+      {
+        "station": "竹圍",
+        "distance_km": 1.54084
+      },
+      {
+        "station": "北投",
+        "distance_km": 2.54283
+      },
+      {
+        "station": "奇岩",
+        "distance_km": 2.85743
+      },
+      {
+        "station": "紅樹林",
+        "distance_km": 2.99686
+      },
+      {
+        "station": "新北投",
+        "distance_km": 3.04886
+      },
+      {
+        "station": "唭哩岸",
+        "distance_km": 3.51157
+      }
+    ],
+    "文德": [
+      {
+        "station": "港墘",
+        "distance_km": 1.00922
+      },
+      {
+        "station": "內湖",
+        "distance_km": 1.10116
+      },
+      {
+        "station": "大湖公園",
+        "distance_km": 1.8263
+      },
+      {
+        "station": "西湖",
+        "distance_km": 1.88025
+      },
+      {
+        "station": "葫洲",
+        "distance_km": 2.36327
+      },
+      {
+        "station": "東湖",
+        "distance_km": 2.93196
+      },
+      {
+        "station": "劍南路",
+        "distance_km": 3.05984
+      },
+      {
+        "station": "昆陽",
+        "distance_km": 3.22346
+      }
+    ],
+    "新北投": [
+      {
+        "station": "北投",
+        "distance_km": 0.72652
+      },
+      {
+        "station": "奇岩",
+        "distance_km": 1.28978
+      },
+      {
+        "station": "復興崗",
+        "distance_km": 1.78531
+      },
+      {
+        "station": "唭哩岸",
+        "distance_km": 1.82506
+      },
+      {
+        "station": "石牌",
+        "distance_km": 2.82831
+      },
+      {
+        "station": "忠義",
+        "distance_km": 3.04886
+      },
+      {
+        "station": "明德",
+        "distance_km": 3.4126
+      },
+      {
+        "station": "關渡",
+        "distance_km": 3.83664
+      }
+    ],
+    "新北產業園區": [
+      {
+        "station": "幸福",
+        "distance_km": 1.29292
+      },
+      {
+        "station": "先嗇宮",
+        "distance_km": 2.06417
+      },
+      {
+        "station": "頭前庄",
+        "distance_km": 2.4307
+      },
+      {
+        "station": "三重",
+        "distance_km": 2.54982
+      },
+      {
+        "station": "新莊",
+        "distance_km": 2.91919
+      },
+      {
+        "station": "徐匯中學",
+        "distance_km": 2.93154
+      },
+      {
+        "station": "三民高中",
+        "distance_km": 2.99856
+      },
+      {
+        "station": "三和國中",
+        "distance_km": 3.17469
+      }
+    ],
+    "新埔": [
+      {
+        "station": "新埔民生",
+        "distance_km": 0.35315
+      },
+      {
+        "station": "江子翠",
+        "distance_km": 0.89551
+      },
+      {
+        "station": "板新",
+        "distance_km": 1.0492
+      },
+      {
+        "station": "BL板橋",
+        "distance_km": 1.1072
+      },
+      {
+        "station": "Y板橋",
+        "distance_km": 1.1072
+      },
+      {
+        "station": "府中",
+        "distance_km": 1.83647
+      },
+      {
+        "station": "頭前庄",
+        "distance_km": 1.96307
+      },
+      {
+        "station": "新莊",
+        "distance_km": 2.14286
+      }
+    ],
+    "新埔民生": [
+      {
+        "station": "新埔",
+        "distance_km": 0.35315
+      },
+      {
+        "station": "江子翠",
+        "distance_km": 0.73422
+      },
+      {
+        "station": "BL板橋",
+        "distance_km": 1.3614
+      },
+      {
+        "station": "Y板橋",
+        "distance_km": 1.3614
+      },
+      {
+        "station": "板新",
+        "distance_km": 1.40233
+      },
+      {
+        "station": "頭前庄",
+        "distance_km": 1.61045
+      },
+      {
+        "station": "新莊",
+        "distance_km": 1.82757
+      },
+      {
+        "station": "府中",
+        "distance_km": 2.06862
+      }
+    ],
+    "新店": [
+      {
+        "station": "新店區公所",
+        "distance_km": 1.16175
+      },
+      {
+        "station": "小碧潭",
+        "distance_km": 1.80338
+      },
+      {
+        "station": "七張",
+        "distance_km": 2.08463
+      },
+      {
+        "station": "大坪林",
+        "distance_km": 2.81093
+      },
+      {
+        "station": "十四張",
+        "distance_km": 3.12377
+      },
+      {
+        "station": "秀朗橋",
+        "distance_km": 3.84512
+      },
+      {
+        "station": "景美",
+        "distance_km": 3.88514
+      },
+      {
+        "station": "景平",
+        "distance_km": 4.35754
+      }
+    ],
+    "新店區公所": [
+      {
+        "station": "七張",
+        "distance_km": 0.93173
+      },
+      {
+        "station": "新店",
+        "distance_km": 1.16175
+      },
+      {
+        "station": "小碧潭",
+        "distance_km": 1.27681
+      },
+      {
+        "station": "大坪林",
+        "distance_km": 1.68467
+      },
+      {
+        "station": "十四張",
+        "distance_km": 2.32257
+      },
+      {
+        "station": "景美",
+        "distance_km": 2.77585
+      },
+      {
+        "station": "秀朗橋",
+        "distance_km": 3.02341
+      },
+      {
+        "station": "景平",
+        "distance_km": 3.70166
+      }
+    ],
+    "新莊": [
+      {
+        "station": "頭前庄",
+        "distance_km": 0.98792
+      },
+      {
+        "station": "輔大",
+        "distance_km": 1.71142
+      },
+      {
+        "station": "幸福",
+        "distance_km": 1.71873
+      },
+      {
+        "station": "新埔民生",
+        "distance_km": 1.82757
+      },
+      {
+        "station": "江子翠",
+        "distance_km": 2.12498
+      },
+      {
+        "station": "新埔",
+        "distance_km": 2.14286
+      },
+      {
+        "station": "先嗇宮",
+        "distance_km": 2.21686
+      },
+      {
+        "station": "BL板橋",
+        "distance_km": 2.66118
+      }
+    ],
+    "昆陽": [
+      {
+        "station": "後山埤",
+        "distance_km": 1.27766
+      },
+      {
+        "station": "南港",
+        "distance_km": 1.38489
+      },
+      {
+        "station": "松山",
+        "distance_km": 1.60564
+      },
+      {
+        "station": "永春",
+        "distance_km": 2.04503
+      },
+      {
+        "station": "南港展覽館",
+        "distance_km": 2.50774
+      },
+      {
+        "station": "南港軟體園區",
+        "distance_km": 2.54591
+      },
+      {
+        "station": "東湖",
+        "distance_km": 2.60314
+      },
+      {
+        "station": "葫洲",
+        "distance_km": 2.84801
+      }
+    ],
+    "明德": [
+      {
+        "station": "石牌",
+        "distance_km": 0.58589
+      },
+      {
+        "station": "芝山",
+        "distance_km": 0.84335
+      },
+      {
+        "station": "唭哩岸",
+        "distance_km": 1.74988
+      },
+      {
+        "station": "士林",
+        "distance_km": 1.95683
+      },
+      {
+        "station": "奇岩",
+        "distance_km": 2.49206
+      },
+      {
+        "station": "劍潭",
+        "distance_km": 2.90906
+      },
+      {
+        "station": "北投",
+        "distance_km": 3.17111
+      },
+      {
+        "station": "新北投",
+        "distance_km": 3.4126
+      }
+    ],
+    "景安": [
+      {
+        "station": "南勢角",
+        "distance_km": 0.59317
+      },
+      {
+        "station": "永安市場",
+        "distance_km": 1.15763
+      },
+      {
+        "station": "景平",
+        "distance_km": 1.19513
+      },
+      {
+        "station": "中和",
+        "distance_km": 1.24524
+      },
+      {
+        "station": "橋和",
+        "distance_km": 1.89403
+      },
+      {
+        "station": "秀朗橋",
+        "distance_km": 2.10676
+      },
+      {
+        "station": "頂溪",
+        "distance_km": 2.46185
+      },
+      {
+        "station": "十四張",
+        "distance_km": 2.54965
+      }
+    ],
+    "景平": [
+      {
+        "station": "南勢角",
+        "distance_km": 0.77614
+      },
+      {
+        "station": "秀朗橋",
+        "distance_km": 0.91164
+      },
+      {
+        "station": "景安",
+        "distance_km": 1.19513
+      },
+      {
+        "station": "永安市場",
+        "distance_km": 1.27827
+      },
+      {
+        "station": "十四張",
+        "distance_km": 1.42122
+      },
+      {
+        "station": "中和",
+        "distance_km": 2.29642
+      },
+      {
+        "station": "頂溪",
+        "distance_km": 2.40685
+      },
+      {
+        "station": "景美",
+        "distance_km": 2.48749
+      }
+    ],
+    "景美": [
+      {
+        "station": "萬隆",
+        "distance_km": 1.05026
+      },
+      {
+        "station": "大坪林",
+        "distance_km": 1.0941
+      },
+      {
+        "station": "秀朗橋",
+        "distance_km": 1.60501
+      },
+      {
+        "station": "十四張",
+        "distance_km": 1.61317
+      },
+      {
+        "station": "萬芳醫院",
+        "distance_km": 1.853
+      },
+      {
+        "station": "七張",
+        "distance_km": 1.86508
+      },
+      {
+        "station": "辛亥",
+        "distance_km": 2.13451
+      },
+      {
+        "station": "景平",
+        "distance_km": 2.48749
+      }
+    ],
+    "木柵": [
+      {
+        "station": "萬芳社區",
+        "distance_km": 0.50675
+      },
+      {
+        "station": "動物園",
+        "distance_km": 0.6263
+      },
+      {
+        "station": "萬芳醫院",
+        "distance_km": 1.58591
+      },
+      {
+        "station": "辛亥",
+        "distance_km": 1.82388
+      },
+      {
+        "station": "麟光",
+        "distance_km": 2.71349
+      },
+      {
+        "station": "景美",
+        "distance_km": 3.33233
+      },
+      {
+        "station": "萬隆",
+        "distance_km": 3.48803
+      },
+      {
+        "station": "六張犁",
+        "distance_km": 3.53484
+      }
+    ],
+    "東湖": [
+      {
+        "station": "葫洲",
+        "distance_km": 0.70729
+      },
+      {
+        "station": "南港軟體園區",
+        "distance_km": 0.90148
+      },
+      {
+        "station": "南港展覽館",
+        "distance_km": 1.47997
+      },
+      {
+        "station": "南港",
+        "distance_km": 1.74733
+      },
+      {
+        "station": "大湖公園",
+        "distance_km": 2.06437
+      },
+      {
+        "station": "內湖",
+        "distance_km": 2.50953
+      },
+      {
+        "station": "昆陽",
+        "distance_km": 2.60314
+      },
+      {
+        "station": "文德",
+        "distance_km": 2.93196
+      }
+    ],
+    "東門": [
+      {
+        "station": "大安森林公園",
+        "distance_km": 0.6439
+      },
+      {
+        "station": "忠孝新生",
+        "distance_km": 0.96585
+      },
+      {
+        "station": "古亭",
+        "distance_km": 1.01226
+      },
+      {
+        "station": "中正紀念堂",
+        "distance_km": 1.13963
+      },
+      {
+        "station": "善導寺",
+        "distance_km": 1.28331
+      },
+      {
+        "station": "大安",
+        "distance_km": 1.42103
+      },
+      {
+        "station": "台電大樓",
+        "distance_km": 1.48602
+      },
+      {
+        "station": "台大醫院",
+        "distance_km": 1.54412
+      }
+    ],
+    "松山": [
+      {
+        "station": "後山埤",
+        "distance_km": 0.77744
+      },
+      {
+        "station": "永春",
+        "distance_km": 1.04456
+      },
+      {
+        "station": "南京三民",
+        "distance_km": 1.35924
+      },
+      {
+        "station": "市政府",
+        "distance_km": 1.49983
+      },
+      {
+        "station": "昆陽",
+        "distance_km": 1.60564
+      },
+      {
+        "station": "象山",
+        "distance_km": 2.06572
+      },
+      {
+        "station": "國父紀念館",
+        "distance_km": 2.21471
+      },
+      {
+        "station": "台北101/世貿",
+        "distance_km": 2.39582
+      }
+    ],
+    "松山機場": [
+      {
+        "station": "中山國中",
+        "distance_km": 0.82322
+      },
+      {
+        "station": "台北小巨蛋",
+        "distance_km": 1.31093
+      },
+      {
+        "station": "南京復興",
+        "distance_km": 1.51222
+      },
+      {
+        "station": "南京三民",
+        "distance_km": 1.81928
+      },
+      {
+        "station": "大直",
+        "distance_km": 1.87863
+      },
+      {
+        "station": "行天宮",
+        "distance_km": 1.9133
+      },
+      {
+        "station": "松江南京",
+        "distance_km": 2.2613
+      },
+      {
+        "station": "劍南路",
+        "distance_km": 2.40725
+      }
+    ],
+    "松江南京": [
+      {
+        "station": "行天宮",
+        "distance_km": 0.82331
+      },
+      {
+        "station": "南京復興",
+        "distance_km": 1.04053
+      },
+      {
+        "station": "忠孝新生",
+        "distance_km": 1.11983
+      },
+      {
+        "station": "善導寺",
+        "distance_km": 1.23246
+      },
+      {
+        "station": "中山",
+        "distance_km": 1.3093
+      },
+      {
+        "station": "中山國小",
+        "distance_km": 1.37087
+      },
+      {
+        "station": "雙連",
+        "distance_km": 1.41921
+      },
+      {
+        "station": "中山國中",
+        "distance_km": 1.47576
+      }
+    ],
+    "板新": [
+      {
+        "station": "BL板橋",
+        "distance_km": 0.90141
+      },
+      {
+        "station": "Y板橋",
+        "distance_km": 0.90141
+      },
+      {
+        "station": "新埔",
+        "distance_km": 1.0492
+      },
+      {
+        "station": "中原",
+        "distance_km": 1.38076
+      },
+      {
+        "station": "新埔民生",
+        "distance_km": 1.40233
+      },
+      {
+        "station": "府中",
+        "distance_km": 1.45447
+      },
+      {
+        "station": "江子翠",
+        "distance_km": 1.7525
+      },
+      {
+        "station": "橋和",
+        "distance_km": 2.11533
+      }
+    ],
+    "橋和": [
+      {
+        "station": "中和",
+        "distance_km": 0.68919
+      },
+      {
+        "station": "中原",
+        "distance_km": 0.73559
+      },
+      {
+        "station": "景安",
+        "distance_km": 1.89403
+      },
+      {
+        "station": "永安市場",
+        "distance_km": 2.10182
+      },
+      {
+        "station": "板新",
+        "distance_km": 2.11533
+      },
+      {
+        "station": "南勢角",
+        "distance_km": 2.4866
+      },
+      {
+        "station": "頂溪",
+        "distance_km": 2.7151
+      },
+      {
+        "station": "BL板橋",
+        "distance_km": 2.92006
+      }
+    ],
+    "民權西路": [
+      {
+        "station": "雙連",
+        "distance_km": 0.54863
+      },
+      {
+        "station": "中山國小",
+        "distance_km": 0.68093
+      },
+      {
+        "station": "大橋頭站",
+        "distance_km": 0.72104
+      },
+      {
+        "station": "圓山",
+        "distance_km": 0.97223
+      },
+      {
+        "station": "中山",
+        "distance_km": 1.09621
+      },
+      {
+        "station": "行天宮",
+        "distance_km": 1.39797
+      },
+      {
+        "station": "北門",
+        "distance_km": 1.74359
+      },
+      {
+        "station": "台北車站",
+        "distance_km": 1.7652
+      }
+    ],
+    "永安市場": [
+      {
+        "station": "景安",
+        "distance_km": 1.15763
+      },
+      {
+        "station": "景平",
+        "distance_km": 1.27827
+      },
+      {
+        "station": "頂溪",
+        "distance_km": 1.32255
+      },
+      {
+        "station": "南勢角",
+        "distance_km": 1.38622
+      },
+      {
+        "station": "中和",
+        "distance_km": 1.45847
+      },
+      {
+        "station": "秀朗橋",
+        "distance_km": 1.94459
+      },
+      {
+        "station": "橋和",
+        "distance_km": 2.10182
+      },
+      {
+        "station": "十四張",
+        "distance_km": 2.60982
+      }
+    ],
+    "永寧": [
+      {
+        "station": "土城",
+        "distance_km": 1.07436
+      },
+      {
+        "station": "頂埔",
+        "distance_km": 1.93057
+      },
+      {
+        "station": "海山",
+        "distance_km": 2.44537
+      },
+      {
+        "station": "亞東醫院",
+        "distance_km": 3.90056
+      },
+      {
+        "station": "府中",
+        "distance_km": 5.2072
+      },
+      {
+        "station": "BL板橋",
+        "distance_km": 5.93401
+      },
+      {
+        "station": "Y板橋",
+        "distance_km": 5.93401
+      },
+      {
+        "station": "板新",
+        "distance_km": 6.4128
+      }
+    ],
+    "永春": [
+      {
+        "station": "後山埤",
+        "distance_km": 0.7691
+      },
+      {
+        "station": "市政府",
+        "distance_km": 0.98372
+      },
+      {
+        "station": "松山",
+        "distance_km": 1.04456
+      },
+      {
+        "station": "象山",
+        "distance_km": 1.0787
+      },
+      {
+        "station": "台北101/世貿",
+        "distance_km": 1.57695
+      },
+      {
+        "station": "南京三民",
+        "distance_km": 1.69604
+      },
+      {
+        "station": "國父紀念館",
+        "distance_km": 1.85392
+      },
+      {
+        "station": "昆陽",
+        "distance_km": 2.04503
+      }
+    ],
+    "江子翠": [
+      {
+        "station": "新埔民生",
+        "distance_km": 0.73422
+      },
+      {
+        "station": "新埔",
+        "distance_km": 0.89551
+      },
+      {
+        "station": "頭前庄",
+        "distance_km": 1.53829
+      },
+      {
+        "station": "板新",
+        "distance_km": 1.7525
+      },
+      {
+        "station": "先嗇宮",
+        "distance_km": 1.7873
+      },
+      {
+        "station": "BL板橋",
+        "distance_km": 2.00233
+      },
+      {
+        "station": "Y板橋",
+        "distance_km": 2.00233
+      },
+      {
+        "station": "新莊",
+        "distance_km": 2.12498
+      }
+    ],
+    "海山": [
+      {
+        "station": "土城",
+        "distance_km": 1.45929
+      },
+      {
+        "station": "亞東醫院",
+        "distance_km": 1.49455
+      },
+      {
+        "station": "永寧",
+        "distance_km": 2.44537
+      },
+      {
+        "station": "府中",
+        "distance_km": 2.779
+      },
+      {
+        "station": "BL板橋",
+        "distance_km": 3.49865
+      },
+      {
+        "station": "Y板橋",
+        "distance_km": 3.49865
+      },
+      {
+        "station": "板新",
+        "distance_km": 3.97329
+      },
+      {
+        "station": "頂埔",
+        "distance_km": 4.19025
+      }
+    ],
+    "淡水": [
+      {
+        "station": "紅樹林",
+        "distance_km": 1.99452
+      },
+      {
+        "station": "竹圍",
+        "distance_km": 3.71855
+      },
+      {
+        "station": "忠義",
+        "distance_km": 4.96154
+      },
+      {
+        "station": "關渡",
+        "distance_km": 5.18673
+      },
+      {
+        "station": "復興崗",
+        "distance_km": 5.22814
+      },
+      {
+        "station": "北投",
+        "distance_km": 6.68571
+      },
+      {
+        "station": "新北投",
+        "distance_km": 6.7234
+      },
+      {
+        "station": "奇岩",
+        "distance_km": 7.31269
+      }
+    ],
+    "港墘": [
+      {
+        "station": "西湖",
+        "distance_km": 0.87306
+      },
+      {
+        "station": "文德",
+        "distance_km": 1.00922
+      },
+      {
+        "station": "內湖",
+        "distance_km": 1.97316
+      },
+      {
+        "station": "劍南路",
+        "distance_km": 2.0529
+      },
+      {
+        "station": "大湖公園",
+        "distance_km": 2.754
+      },
+      {
+        "station": "大直",
+        "distance_km": 2.85353
+      },
+      {
+        "station": "松山機場",
+        "distance_km": 3.01531
+      },
+      {
+        "station": "松山",
+        "distance_km": 3.33894
+      }
+    ],
+    "石牌": [
+      {
+        "station": "明德",
+        "distance_km": 0.58589
+      },
+      {
+        "station": "唭哩岸",
+        "distance_km": 1.18939
+      },
+      {
+        "station": "芝山",
+        "distance_km": 1.42759
+      },
+      {
+        "station": "奇岩",
+        "distance_km": 1.92871
+      },
+      {
+        "station": "士林",
+        "distance_km": 2.53681
+      },
+      {
+        "station": "北投",
+        "distance_km": 2.59239
+      },
+      {
+        "station": "新北投",
+        "distance_km": 2.82831
+      },
+      {
+        "station": "劍潭",
+        "distance_km": 3.46729
+      }
+    ],
+    "秀朗橋": [
+      {
+        "station": "十四張",
+        "distance_km": 0.72176
+      },
+      {
+        "station": "景平",
+        "distance_km": 0.91164
+      },
+      {
+        "station": "景美",
+        "distance_km": 1.60501
+      },
+      {
+        "station": "南勢角",
+        "distance_km": 1.6472
+      },
+      {
+        "station": "大坪林",
+        "distance_km": 1.87685
+      },
+      {
+        "station": "萬隆",
+        "distance_km": 1.88893
+      },
+      {
+        "station": "永安市場",
+        "distance_km": 1.94459
+      },
+      {
+        "station": "小碧潭",
+        "distance_km": 2.06247
+      }
+    ],
+    "科技大樓": [
+      {
+        "station": "大安",
+        "distance_km": 0.82564
+      },
+      {
+        "station": "六張犁",
+        "distance_km": 0.96441
+      },
+      {
+        "station": "大安森林公園",
+        "distance_km": 1.17848
+      },
+      {
+        "station": "信義安和",
+        "distance_km": 1.23966
+      },
+      {
+        "station": "公館",
+        "distance_km": 1.54468
+      },
+      {
+        "station": "台電大樓",
+        "distance_km": 1.66169
+      },
+      {
+        "station": "東門",
+        "distance_km": 1.71877
+      },
+      {
+        "station": "麟光",
+        "distance_km": 1.73611
+      }
+    ],
+    "竹圍": [
+      {
+        "station": "關渡",
+        "distance_km": 1.4798
+      },
+      {
+        "station": "忠義",
+        "distance_km": 1.54084
+      },
+      {
+        "station": "紅樹林",
+        "distance_km": 1.96324
+      },
+      {
+        "station": "復興崗",
+        "distance_km": 2.58977
+      },
+      {
+        "station": "淡水",
+        "distance_km": 3.71855
+      },
+      {
+        "station": "北投",
+        "distance_km": 3.97956
+      },
+      {
+        "station": "新北投",
+        "distance_km": 4.37301
+      },
+      {
+        "station": "奇岩",
+        "distance_km": 4.37429
+      }
+    ],
+    "紅樹林": [
+      {
+        "station": "竹圍",
+        "distance_km": 1.96324
+      },
+      {
+        "station": "淡水",
+        "distance_km": 1.99452
+      },
+      {
+        "station": "忠義",
+        "distance_km": 2.99686
+      },
+      {
+        "station": "復興崗",
+        "distance_km": 3.26296
+      },
+      {
+        "station": "關渡",
+        "distance_km": 3.33791
+      },
+      {
+        "station": "北投",
+        "distance_km": 4.74301
+      },
+      {
+        "station": "新北投",
+        "distance_km": 4.8539
+      },
+      {
+        "station": "奇岩",
+        "distance_km": 5.34351
+      }
+    ],
+    "芝山": [
+      {
+        "station": "明德",
+        "distance_km": 0.84335
+      },
+      {
+        "station": "士林",
+        "distance_km": 1.11654
+      },
+      {
+        "station": "石牌",
+        "distance_km": 1.42759
+      },
+      {
+        "station": "劍潭",
+        "distance_km": 2.09949
+      },
+      {
+        "station": "唭哩岸",
+        "distance_km": 2.5605
+      },
+      {
+        "station": "奇岩",
+        "distance_km": 3.29879
+      },
+      {
+        "station": "圓山",
+        "distance_km": 3.52912
+      },
+      {
+        "station": "大直",
+        "distance_km": 3.56094
+      }
+    ],
+    "菜寮": [
+      {
+        "station": "三重",
+        "distance_km": 0.84696
+      },
+      {
+        "station": "台北橋",
+        "distance_km": 0.96898
+      },
+      {
+        "station": "三重國小",
+        "distance_km": 1.31805
+      },
+      {
+        "station": "三和國中",
+        "distance_km": 1.94545
+      },
+      {
+        "station": "大橋頭站",
+        "distance_km": 2.18974
+      },
+      {
+        "station": "北門",
+        "distance_km": 2.23059
+      },
+      {
+        "station": "先嗇宮",
+        "distance_km": 2.50624
+      },
+      {
+        "station": "徐匯中學",
+        "distance_km": 2.53401
+      }
+    ],
+    "萬芳社區": [
+      {
+        "station": "木柵",
+        "distance_km": 0.50675
+      },
+      {
+        "station": "萬芳醫院",
+        "distance_km": 1.07916
+      },
+      {
+        "station": "動物園",
+        "distance_km": 1.1321
+      },
+      {
+        "station": "辛亥",
+        "distance_km": 1.35849
+      },
+      {
+        "station": "麟光",
+        "distance_km": 2.43067
+      },
+      {
+        "station": "景美",
+        "distance_km": 2.84791
+      },
+      {
+        "station": "萬隆",
+        "distance_km": 2.98156
+      },
+      {
+        "station": "大坪林",
+        "distance_km": 3.20801
+      }
+    ],
+    "萬芳醫院": [
+      {
+        "station": "辛亥",
+        "distance_km": 0.64188
+      },
+      {
+        "station": "萬芳社區",
+        "distance_km": 1.07916
+      },
+      {
+        "station": "木柵",
+        "distance_km": 1.58591
+      },
+      {
+        "station": "景美",
+        "distance_km": 1.853
+      },
+      {
+        "station": "萬隆",
+        "distance_km": 1.90396
+      },
+      {
+        "station": "麟光",
+        "distance_km": 2.13352
+      },
+      {
+        "station": "動物園",
+        "distance_km": 2.21084
+      },
+      {
+        "station": "大坪林",
+        "distance_km": 2.44657
+      }
+    ],
+    "萬隆": [
+      {
+        "station": "景美",
+        "distance_km": 1.05026
+      },
+      {
+        "station": "公館",
+        "distance_km": 1.52733
+      },
+      {
+        "station": "辛亥",
+        "distance_km": 1.84454
+      },
+      {
+        "station": "秀朗橋",
+        "distance_km": 1.88893
+      },
+      {
+        "station": "萬芳醫院",
+        "distance_km": 1.90396
+      },
+      {
+        "station": "大坪林",
+        "distance_km": 2.14144
+      },
+      {
+        "station": "十四張",
+        "distance_km": 2.25506
+      },
+      {
+        "station": "台電大樓",
+        "distance_km": 2.34508
+      }
+    ],
+    "葫洲": [
+      {
+        "station": "東湖",
+        "distance_km": 0.70729
+      },
+      {
+        "station": "大湖公園",
+        "distance_km": 1.36292
+      },
+      {
+        "station": "南港軟體園區",
+        "distance_km": 1.60875
+      },
+      {
+        "station": "內湖",
+        "distance_km": 1.81878
+      },
+      {
+        "station": "南港展覽館",
+        "distance_km": 2.18345
+      },
+      {
+        "station": "南港",
+        "distance_km": 2.28669
+      },
+      {
+        "station": "文德",
+        "distance_km": 2.36327
+      },
+      {
+        "station": "昆陽",
+        "distance_km": 2.84801
+      }
+    ],
+    "蘆洲": [
+      {
+        "station": "三民高中",
+        "distance_km": 1.08338
+      },
+      {
+        "station": "徐匯中學",
+        "distance_km": 2.01307
+      },
+      {
+        "station": "三和國中",
+        "distance_km": 2.74802
+      },
+      {
+        "station": "新北產業園區",
+        "distance_km": 3.3793
+      },
+      {
+        "station": "關渡",
+        "distance_km": 3.76794
+      },
+      {
+        "station": "三重國小",
+        "distance_km": 3.985
+      },
+      {
+        "station": "菜寮",
+        "distance_km": 4.43893
+      },
+      {
+        "station": "三重",
+        "distance_km": 4.45749
+      }
+    ],
+    "行天宮": [
+      {
+        "station": "中山國小",
+        "distance_km": 0.76718
+      },
+      {
+        "station": "松江南京",
+        "distance_km": 0.82331
+      },
+      {
+        "station": "中山國中",
+        "distance_km": 1.09996
+      },
+      {
+        "station": "雙連",
+        "distance_km": 1.28108
+      },
+      {
+        "station": "南京復興",
+        "distance_km": 1.31465
+      },
+      {
+        "station": "民權西路",
+        "distance_km": 1.39797
+      },
+      {
+        "station": "中山",
+        "distance_km": 1.50069
+      },
+      {
+        "station": "圓山",
+        "distance_km": 1.87808
+      }
+    ],
+    "西湖": [
+      {
+        "station": "港墘",
+        "distance_km": 0.87306
+      },
+      {
+        "station": "劍南路",
+        "distance_km": 1.17993
+      },
+      {
+        "station": "文德",
+        "distance_km": 1.88025
+      },
+      {
+        "station": "大直",
+        "distance_km": 2.02897
+      },
+      {
+        "station": "松山機場",
+        "distance_km": 2.5895
+      },
+      {
+        "station": "內湖",
+        "distance_km": 2.7791
+      },
+      {
+        "station": "中山國中",
+        "distance_km": 3.31132
+      },
+      {
+        "station": "南京三民",
+        "distance_km": 3.43146
+      }
+    ],
+    "西門": [
+      {
+        "station": "小南門",
+        "distance_km": 0.75628
+      },
+      {
+        "station": "台大醫院",
+        "distance_km": 0.79952
+      },
+      {
+        "station": "北門",
+        "distance_km": 0.82928
+      },
+      {
+        "station": "台北車站",
+        "distance_km": 1.06872
+      },
+      {
+        "station": "龍山寺",
+        "distance_km": 1.11434
+      },
+      {
+        "station": "中正紀念堂",
+        "distance_km": 1.30202
+      },
+      {
+        "station": "善導寺",
+        "distance_km": 1.59112
+      },
+      {
+        "station": "中山",
+        "distance_km": 1.66649
+      }
+    ],
+    "象山": [
+      {
+        "station": "台北101/世貿",
+        "distance_km": 0.70809
+      },
+      {
+        "station": "市政府",
+        "distance_km": 1.0023
+      },
+      {
+        "station": "永春",
+        "distance_km": 1.0787
+      },
+      {
+        "station": "國父紀念館",
+        "distance_km": 1.56906
+      },
+      {
+        "station": "信義安和",
+        "distance_km": 1.71355
+      },
+      {
+        "station": "後山埤",
+        "distance_km": 1.81741
+      },
+      {
+        "station": "麟光",
+        "distance_km": 1.95258
+      },
+      {
+        "station": "六張犁",
+        "distance_km": 1.99935
+      }
+    ],
+    "輔大": [
+      {
+        "station": "丹鳳",
+        "distance_km": 1.42178
+      },
+      {
+        "station": "新莊",
+        "distance_km": 1.71142
+      },
+      {
+        "station": "頭前庄",
+        "distance_km": 2.68752
+      },
+      {
+        "station": "迴龍",
+        "distance_km": 2.74094
+      },
+      {
+        "station": "幸福",
+        "distance_km": 3.10436
+      },
+      {
+        "station": "新埔民生",
+        "distance_km": 3.20291
+      },
+      {
+        "station": "新埔",
+        "distance_km": 3.42489
+      },
+      {
+        "station": "BL板橋",
+        "distance_km": 3.43626
+      }
+    ],
+    "辛亥": [
+      {
+        "station": "萬芳醫院",
+        "distance_km": 0.64188
+      },
+      {
+        "station": "萬芳社區",
+        "distance_km": 1.35849
+      },
+      {
+        "station": "麟光",
+        "distance_km": 1.50242
+      },
+      {
+        "station": "木柵",
+        "distance_km": 1.82388
+      },
+      {
+        "station": "萬隆",
+        "distance_km": 1.84454
+      },
+      {
+        "station": "六張犁",
+        "distance_km": 2.12728
+      },
+      {
+        "station": "景美",
+        "distance_km": 2.13451
+      },
+      {
+        "station": "動物園",
+        "distance_km": 2.40729
+      }
+    ],
+    "迴龍": [
+      {
+        "station": "丹鳳",
+        "distance_km": 1.35151
+      },
+      {
+        "station": "輔大",
+        "distance_km": 2.74094
+      },
+      {
+        "station": "新莊",
+        "distance_km": 4.42314
+      },
+      {
+        "station": "亞東醫院",
+        "distance_km": 4.87743
+      },
+      {
+        "station": "府中",
+        "distance_km": 5.01608
+      },
+      {
+        "station": "BL板橋",
+        "distance_km": 5.2822
+      },
+      {
+        "station": "Y板橋",
+        "distance_km": 5.2822
+      },
+      {
+        "station": "頭前庄",
+        "distance_km": 5.41008
+      }
+    ],
+    "關渡": [
+      {
+        "station": "忠義",
+        "distance_km": 0.89151
+      },
+      {
+        "station": "竹圍",
+        "distance_km": 1.4798
+      },
+      {
+        "station": "復興崗",
+        "distance_km": 2.27192
+      },
+      {
+        "station": "北投",
+        "distance_km": 3.25747
+      },
+      {
+        "station": "紅樹林",
+        "distance_km": 3.33791
+      },
+      {
+        "station": "奇岩",
+        "distance_km": 3.43023
+      },
+      {
+        "station": "蘆洲",
+        "distance_km": 3.76794
+      },
+      {
+        "station": "新北投",
+        "distance_km": 3.83664
+      }
+    ],
+    "雙連": [
+      {
+        "station": "民權西路",
+        "distance_km": 0.54863
+      },
+      {
+        "station": "中山",
+        "distance_km": 0.55448
+      },
+      {
+        "station": "中山國小",
+        "distance_km": 0.81656
+      },
+      {
+        "station": "大橋頭站",
+        "distance_km": 1.01835
+      },
+      {
+        "station": "台北車站",
+        "distance_km": 1.24484
+      },
+      {
+        "station": "行天宮",
+        "distance_km": 1.28108
+      },
+      {
+        "station": "北門",
+        "distance_km": 1.38592
+      },
+      {
+        "station": "松江南京",
+        "distance_km": 1.41921
+      }
+    ],
+    "頂埔": [
+      {
+        "station": "永寧",
+        "distance_km": 1.93057
+      },
+      {
+        "station": "土城",
+        "distance_km": 2.97806
+      },
+      {
+        "station": "海山",
+        "distance_km": 4.19025
+      },
+      {
+        "station": "亞東醫院",
+        "distance_km": 5.51971
+      },
+      {
+        "station": "府中",
+        "distance_km": 6.82155
+      },
+      {
+        "station": "迴龍",
+        "distance_km": 6.97291
+      },
+      {
+        "station": "BL板橋",
+        "distance_km": 7.55399
+      },
+      {
+        "station": "Y板橋",
+        "distance_km": 7.55399
+      }
+    ],
+    "頂溪": [
+      {
+        "station": "永安市場",
+        "distance_km": 1.32255
+      },
+      {
+        "station": "台電大樓",
+        "distance_km": 1.49589
+      },
+      {
+        "station": "古亭",
+        "distance_km": 1.63244
+      },
+      {
+        "station": "公館",
+        "distance_km": 1.89632
+      },
+      {
+        "station": "中正紀念堂",
+        "distance_km": 2.27014
+      },
+      {
+        "station": "中和",
+        "distance_km": 2.28788
+      },
+      {
+        "station": "景平",
+        "distance_km": 2.40685
+      },
+      {
+        "station": "景安",
+        "distance_km": 2.46185
+      }
+    ],
+    "頭前庄": [
+      {
+        "station": "新莊",
+        "distance_km": 0.98792
+      },
+      {
+        "station": "幸福",
+        "distance_km": 1.13962
+      },
+      {
+        "station": "先嗇宮",
+        "distance_km": 1.24092
+      },
+      {
+        "station": "江子翠",
+        "distance_km": 1.53829
+      },
+      {
+        "station": "新埔民生",
+        "distance_km": 1.61045
+      },
+      {
+        "station": "新埔",
+        "distance_km": 1.96307
+      },
+      {
+        "station": "新北產業園區",
+        "distance_km": 2.4307
+      },
+      {
+        "station": "輔大",
+        "distance_km": 2.68752
+      }
+    ],
+    "麟光": [
+      {
+        "station": "六張犁",
+        "distance_km": 0.83472
+      },
+      {
+        "station": "辛亥",
+        "distance_km": 1.50242
+      },
+      {
+        "station": "台北101/世貿",
+        "distance_km": 1.66069
+      },
+      {
+        "station": "信義安和",
+        "distance_km": 1.71524
+      },
+      {
+        "station": "科技大樓",
+        "distance_km": 1.73611
+      },
+      {
+        "station": "象山",
+        "distance_km": 1.95258
+      },
+      {
+        "station": "萬芳醫院",
+        "distance_km": 2.13352
+      },
+      {
+        "station": "大安",
+        "distance_km": 2.28832
+      }
+    ],
+    "龍山寺": [
+      {
+        "station": "小南門",
+        "distance_km": 1.02815
+      },
+      {
+        "station": "西門",
+        "distance_km": 1.11434
+      },
+      {
+        "station": "中正紀念堂",
+        "distance_km": 1.73749
+      },
+      {
+        "station": "台大醫院",
+        "distance_km": 1.77156
+      },
+      {
+        "station": "北門",
+        "distance_km": 1.86171
+      },
+      {
+        "station": "台北車站",
+        "distance_km": 2.16508
+      },
+      {
+        "station": "古亭",
+        "distance_km": 2.4479
+      },
+      {
+        "station": "善導寺",
+        "distance_km": 2.59357
+      }
+    ]
+  },
+  "station_centers": {
+    "BL板橋": {
+      "latitude": 25.01431686,
+      "longitude": 121.46326880000001,
+      "physical_name": "板橋"
+    },
+    "Y板橋": {
+      "latitude": 25.01431686,
+      "longitude": 121.46326880000001,
+      "physical_name": "板橋"
+    },
+    "七張": {
+      "latitude": 24.9759675,
+      "longitude": 121.5428545,
+      "physical_name": "七張"
+    },
+    "三和國中": {
+      "latitude": 25.076785,
+      "longitude": 121.486441,
+      "physical_name": "三和國中"
+    },
+    "三民高中": {
+      "latitude": 25.0856645,
+      "longitude": 121.473131,
+      "physical_name": "三民高中"
+    },
+    "三重": {
+      "latitude": 25.05570068,
+      "longitude": 121.48424626666667,
+      "physical_name": "三重"
+    },
+    "三重國小": {
+      "latitude": 25.0706459,
+      "longitude": 121.4967021,
+      "physical_name": "三重國小"
+    },
+    "中原": {
+      "latitude": 25.0084104,
+      "longitude": 121.4841593,
+      "physical_name": "中原"
+    },
+    "中和": {
+      "latitude": 25.00221178,
+      "longitude": 121.4964906,
+      "physical_name": "中和"
+    },
+    "中山": {
+      "latitude": 25.052689166666667,
+      "longitude": 121.52019366666667,
+      "physical_name": "中山"
+    },
+    "中山國中": {
+      "latitude": 25.06082643,
+      "longitude": 121.5439794,
+      "physical_name": "中山國中"
+    },
+    "中山國小": {
+      "latitude": 25.062652999999997,
+      "longitude": 121.526548,
+      "physical_name": "中山國小"
+    },
+    "中正紀念堂": {
+      "latitude": 25.03388895714286,
+      "longitude": 121.51748815714286,
+      "physical_name": "中正紀念堂"
+    },
+    "丹鳳": {
+      "latitude": 25.028866,
+      "longitude": 121.4224625,
+      "physical_name": "丹鳳"
+    },
+    "亞東醫院": {
+      "latitude": 24.998686666666668,
+      "longitude": 121.452613,
+      "physical_name": "亞東醫院"
+    },
+    "信義安和": {
+      "latitude": 25.033104499999997,
+      "longitude": 121.552954,
+      "physical_name": "信義安和"
+    },
+    "先嗇宮": {
+      "latitude": 25.046291516666667,
+      "longitude": 121.47142253333334,
+      "physical_name": "先嗇宮"
+    },
+    "內湖": {
+      "latitude": 25.0836905,
+      "longitude": 121.594439,
+      "physical_name": "內湖"
+    },
+    "公館": {
+      "latitude": 25.014948999999998,
+      "longitude": 121.5341865,
+      "physical_name": "公館"
+    },
+    "六張犁": {
+      "latitude": 25.023852,
+      "longitude": 121.552737,
+      "physical_name": "六張犁"
+    },
+    "劍南路": {
+      "latitude": 25.08480176,
+      "longitude": 121.55554063333334,
+      "physical_name": "劍南路"
+    },
+    "劍潭": {
+      "latitude": 25.084195666666663,
+      "longitude": 121.524962,
+      "physical_name": "劍潭"
+    },
+    "動物園": {
+      "latitude": 24.9981349,
+      "longitude": 121.5796315,
+      "physical_name": "動物園"
+    },
+    "北投": {
+      "latitude": 25.13167595,
+      "longitude": 121.49865645,
+      "physical_name": "北投"
+    },
+    "北門": {
+      "latitude": 25.049462333333334,
+      "longitude": 121.51023966666666,
+      "physical_name": "北門"
+    },
+    "十四張": {
+      "latitude": 24.984467,
+      "longitude": 121.527701,
+      "physical_name": "十四張"
+    },
+    "南京三民": {
+      "latitude": 25.051440999999997,
+      "longitude": 121.56389525,
+      "physical_name": "南京三民"
+    },
+    "南京復興": {
+      "latitude": 25.05201560125,
+      "longitude": 121.5434886625,
+      "physical_name": "南京復興"
+    },
+    "南勢角": {
+      "latitude": 24.9900592075,
+      "longitude": 121.50882949999999,
+      "physical_name": "南勢角"
+    },
+    "南港": {
+      "latitude": 25.051968000000002,
+      "longitude": 121.6068935,
+      "physical_name": "南港"
+    },
+    "南港展覽館": {
+      "latitude": 25.0550902775,
+      "longitude": 121.6176124125,
+      "physical_name": "南港展覽館"
+    },
+    "南港軟體園區": {
+      "latitude": 25.060252900000002,
+      "longitude": 121.61609745,
+      "physical_name": "南港軟體園區"
+    },
+    "古亭": {
+      "latitude": 25.026695337777774,
+      "longitude": 121.52266235555554,
+      "physical_name": "古亭"
+    },
+    "台北101/世貿": {
+      "latitude": 25.032965146000002,
+      "longitude": 121.5629329,
+      "physical_name": "台北101/世貿"
+    },
+    "台北小巨蛋": {
+      "latitude": 25.051659800000003,
+      "longitude": 121.55195219999999,
+      "physical_name": "台北小巨蛋"
+    },
+    "台北橋": {
+      "latitude": 25.062966,
+      "longitude": 121.500281,
+      "physical_name": "台北橋"
+    },
+    "台北車站": {
+      "latitude": 25.046778375,
+      "longitude": 121.517706875,
+      "physical_name": "台北車站"
+    },
+    "台大醫院": {
+      "latitude": 25.04195525,
+      "longitude": 121.51631275,
+      "physical_name": "台大醫院"
+    },
+    "台電大樓": {
+      "latitude": 25.0205534,
+      "longitude": 121.528111,
+      "physical_name": "台電大樓"
+    },
+    "唭哩岸": {
+      "latitude": 25.120781675,
+      "longitude": 121.50640415,
+      "physical_name": "唭哩岸"
+    },
+    "善導寺": {
+      "latitude": 25.044576666666668,
+      "longitude": 121.52395516666667,
+      "physical_name": "善導寺"
+    },
+    "國父紀念館": {
+      "latitude": 25.0413466,
+      "longitude": 121.55757779999999,
+      "physical_name": "國父紀念館"
+    },
+    "圓山": {
+      "latitude": 25.0712805,
+      "longitude": 121.5200705,
+      "physical_name": "圓山"
+    },
+    "土城": {
+      "latitude": 24.973209333333333,
+      "longitude": 121.44437,
+      "physical_name": "土城"
+    },
+    "士林": {
+      "latitude": 25.093483,
+      "longitude": 121.526203,
+      "physical_name": "士林"
+    },
+    "大坪林": {
+      "latitude": 24.982837000000004,
+      "longitude": 121.5417358,
+      "physical_name": "大坪林"
+    },
+    "大安": {
+      "latitude": 25.033414071666666,
+      "longitude": 121.54289406666668,
+      "physical_name": "大安"
+    },
+    "大安森林公園": {
+      "latitude": 25.033482333333335,
+      "longitude": 121.53517399999998,
+      "physical_name": "大安森林公園"
+    },
+    "大橋頭站": {
+      "latitude": 25.06336151,
+      "longitude": 121.51268795,
+      "physical_name": "大橋頭"
+    },
+    "大湖公園": {
+      "latitude": 25.0837845,
+      "longitude": 121.6022935,
+      "physical_name": "大湖公園"
+    },
+    "大直": {
+      "latitude": 25.07979453333333,
+      "longitude": 121.54692046666666,
+      "physical_name": "大直"
+    },
+    "奇岩": {
+      "latitude": 25.125427173333335,
+      "longitude": 121.50111069999998,
+      "physical_name": "奇岩"
+    },
+    "小南門": {
+      "latitude": 25.03567625,
+      "longitude": 121.51051500000001,
+      "physical_name": "小南門"
+    },
+    "小碧潭": {
+      "latitude": 24.972497500000003,
+      "longitude": 121.529923,
+      "physical_name": "小碧潭"
+    },
+    "市政府": {
+      "latitude": 25.04113625,
+      "longitude": 121.56621275,
+      "physical_name": "市政府"
+    },
+    "幸福": {
+      "latitude": 25.049942639999998,
+      "longitude": 121.46019085,
+      "physical_name": "幸福"
+    },
+    "府中": {
+      "latitude": 25.008863666666667,
+      "longitude": 121.45918266666666,
+      "physical_name": "府中"
+    },
+    "後山埤": {
+      "latitude": 25.0447525,
+      "longitude": 121.58224550000001,
+      "physical_name": "後山埤"
+    },
+    "徐匯中學": {
+      "latitude": 25.0803175,
+      "longitude": 121.4802315,
+      "physical_name": "徐匯中學"
+    },
+    "復興崗": {
+      "latitude": 25.137497,
+      "longitude": 121.4852664,
+      "physical_name": "復興崗"
+    },
+    "忠孝復興": {
+      "latitude": 25.041652400000004,
+      "longitude": 121.5441022,
+      "physical_name": "忠孝復興"
+    },
+    "忠孝敦化": {
+      "latitude": 25.0414775,
+      "longitude": 121.55031625000001,
+      "physical_name": "忠孝敦化"
+    },
+    "忠孝新生": {
+      "latitude": 25.041813157142855,
+      "longitude": 121.53276024285712,
+      "physical_name": "忠孝新生"
+    },
+    "忠義": {
+      "latitude": 25.131020550000002,
+      "longitude": 121.47340754999999,
+      "physical_name": "忠義"
+    },
+    "文德": {
+      "latitude": 25.07851221,
+      "longitude": 121.58511905,
+      "physical_name": "文德"
+    },
+    "新北投": {
+      "latitude": 25.136901,
+      "longitude": 121.5029895,
+      "physical_name": "新北投"
+    },
+    "新北產業園區": {
+      "latitude": 25.061564,
+      "longitude": 121.459774,
+      "physical_name": "新北產業園區"
+    },
+    "新埔": {
+      "latitude": 25.023206000000002,
+      "longitude": 121.46822,
+      "physical_name": "新埔"
+    },
+    "新埔民生": {
+      "latitude": 25.026125,
+      "longitude": 121.466839,
+      "physical_name": "新埔民生"
+    },
+    "新店": {
+      "latitude": 24.95784,
+      "longitude": 121.53758,
+      "physical_name": "新店"
+    },
+    "新店區公所": {
+      "latitude": 24.967689,
+      "longitude": 121.5414255,
+      "physical_name": "新店區公所"
+    },
+    "新莊": {
+      "latitude": 25.036158355,
+      "longitude": 121.45247175,
+      "physical_name": "新莊"
+    },
+    "昆陽": {
+      "latitude": 25.050473,
+      "longitude": 121.593245,
+      "physical_name": "昆陽"
+    },
+    "明德": {
+      "latitude": 25.10975666666667,
+      "longitude": 121.51880633333333,
+      "physical_name": "明德"
+    },
+    "景安": {
+      "latitude": 24.993731,
+      "longitude": 121.50456,
+      "physical_name": "景安"
+    },
+    "景平": {
+      "latitude": 24.991926,
+      "longitude": 121.51625,
+      "physical_name": "景平"
+    },
+    "景美": {
+      "latitude": 24.99264854666667,
+      "longitude": 121.54091873333334,
+      "physical_name": "景美"
+    },
+    "木柵": {
+      "latitude": 24.998174,
+      "longitude": 121.573417,
+      "physical_name": "木柵"
+    },
+    "東湖": {
+      "latitude": 25.067145943333333,
+      "longitude": 121.6113863,
+      "physical_name": "東湖"
+    },
+    "東門": {
+      "latitude": 25.033902875000003,
+      "longitude": 121.52879974999999,
+      "physical_name": "東門"
+    },
+    "松山": {
+      "latitude": 25.050127799999995,
+      "longitude": 121.57731039999999,
+      "physical_name": "松山"
+    },
+    "松山機場": {
+      "latitude": 25.063445533333333,
+      "longitude": 121.55162370000001,
+      "physical_name": "松山機場"
+    },
+    "松江南京": {
+      "latitude": 25.0518775,
+      "longitude": 121.53316037500001,
+      "physical_name": "松江南京"
+    },
+    "板新": {
+      "latitude": 25.0144914,
+      "longitude": 121.4722124,
+      "physical_name": "板新"
+    },
+    "橋和": {
+      "latitude": 25.004803,
+      "longitude": 121.490278,
+      "physical_name": "橋和"
+    },
+    "民權西路": {
+      "latitude": 25.062540742000003,
+      "longitude": 121.51978885000001,
+      "physical_name": "民權西路"
+    },
+    "永安市場": {
+      "latitude": 25.002375,
+      "longitude": 121.510962,
+      "physical_name": "永安市場"
+    },
+    "永寧": {
+      "latitude": 24.9668627925,
+      "longitude": 121.436333625,
+      "physical_name": "永寧"
+    },
+    "永春": {
+      "latitude": 25.040812600000002,
+      "longitude": 121.57597080000001,
+      "physical_name": "永春"
+    },
+    "江子翠": {
+      "latitude": 25.03024932833333,
+      "longitude": 121.47252981666668,
+      "physical_name": "江子翠"
+    },
+    "海山": {
+      "latitude": 24.9856738,
+      "longitude": 121.44890099999999,
+      "physical_name": "海山"
+    },
+    "淡水": {
+      "latitude": 25.167876323333335,
+      "longitude": 121.44562179999998,
+      "physical_name": "淡水"
+    },
+    "港墘": {
+      "latitude": 25.080097639999998,
+      "longitude": 121.57525225,
+      "physical_name": "港墘"
+    },
+    "石牌": {
+      "latitude": 25.11424165,
+      "longitude": 121.51575224999999,
+      "physical_name": "石牌"
+    },
+    "秀朗橋": {
+      "latitude": 24.990537234999998,
+      "longitude": 121.52516475,
+      "physical_name": "秀朗橋"
+    },
+    "科技大樓": {
+      "latitude": 25.026007,
+      "longitude": 121.5434655,
+      "physical_name": "科技大樓"
+    },
+    "竹圍": {
+      "latitude": 25.1369015,
+      "longitude": 121.459548,
+      "physical_name": "竹圍"
+    },
+    "紅樹林": {
+      "latitude": 25.154547065,
+      "longitude": 121.45888305,
+      "physical_name": "紅樹林"
+    },
+    "芝山": {
+      "latitude": 25.10294312,
+      "longitude": 121.5224855,
+      "physical_name": "芝山"
+    },
+    "菜寮": {
+      "latitude": 25.059851,
+      "longitude": 121.49129666666666,
+      "physical_name": "菜寮"
+    },
+    "萬芳社區": {
+      "latitude": 24.99858101,
+      "longitude": 121.5684087,
+      "physical_name": "萬芳社區"
+    },
+    "萬芳醫院": {
+      "latitude": 24.999383,
+      "longitude": 121.557737,
+      "physical_name": "萬芳醫院"
+    },
+    "萬隆": {
+      "latitude": 25.001941674999998,
+      "longitude": 121.539056175,
+      "physical_name": "萬隆"
+    },
+    "葫洲": {
+      "latitude": 25.0725218,
+      "longitude": 121.60763265,
+      "physical_name": "葫洲"
+    },
+    "蘆洲": {
+      "latitude": 25.091634866666666,
+      "longitude": 121.46462936666667,
+      "physical_name": "蘆洲"
+    },
+    "行天宮": {
+      "latitude": 25.05928167,
+      "longitude": 121.53319325,
+      "physical_name": "行天宮"
+    },
+    "西湖": {
+      "latitude": 25.082181,
+      "longitude": 121.566894,
+      "physical_name": "西湖"
+    },
+    "西門": {
+      "latitude": 25.042197,
+      "longitude": 121.508381,
+      "physical_name": "西門"
+    },
+    "象山": {
+      "latitude": 25.032785599999997,
+      "longitude": 121.56995833333333,
+      "physical_name": "象山"
+    },
+    "輔大": {
+      "latitude": 25.0327598,
+      "longitude": 121.43590400000001,
+      "physical_name": "輔大"
+    },
+    "辛亥": {
+      "latitude": 25.005119,
+      "longitude": 121.557021,
+      "physical_name": "辛亥"
+    },
+    "迴龍": {
+      "latitude": 25.0218496,
+      "longitude": 121.4115096,
+      "physical_name": "迴龍"
+    },
+    "關渡": {
+      "latitude": 25.1254505,
+      "longitude": 121.467038,
+      "physical_name": "關渡"
+    },
+    "雙連": {
+      "latitude": 25.057662,
+      "longitude": 121.5206015,
+      "physical_name": "雙連"
+    },
+    "頂埔": {
+      "latitude": 24.9595079875,
+      "longitude": 121.41898570000001,
+      "physical_name": "頂埔"
+    },
+    "頂溪": {
+      "latitude": 25.013558500000002,
+      "longitude": 121.51543000000001,
+      "physical_name": "頂溪"
+    },
+    "頭前庄": {
+      "latitude": 25.03975625,
+      "longitude": 121.46143775,
+      "physical_name": "頭前庄"
+    },
+    "麟光": {
+      "latitude": 25.018554,
+      "longitude": 121.558606,
+      "physical_name": "麟光"
+    },
+    "龍山寺": {
+      "latitude": 25.035338,
+      "longitude": 121.50031666666666,
+      "physical_name": "龍山寺"
+    }
+  },
+  "notes": [
+    "OD weights are bidirectional historical journey totals, not adjacent rail links.",
+    "Only training-period OD data determine OD neighbors.",
+    "Geographic centers are means of official entrance coordinates, not station platforms.",
+    "Distinct source labels for the same physical station are excluded from each other's geographic neighbor list."
+  ]
+}
