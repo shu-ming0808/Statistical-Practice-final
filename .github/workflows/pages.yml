@@ -3,7 +3,7 @@ name: Publish research website
 on:
   push:
     branches: [main]
-    paths: ['統計實務/app/**', '統計實務/result/green_dispatch/**', '統計實務/result/green_dispatch_diagnostics/**', '統計實務/result/green_load_profile/**', '統計實務/tests/test_public_snapshot.py', '統計實務/.gitattributes', '.github/workflows/pages.yml']
+    paths: ['進階資料採礦期末專題/output/stations/**', '統計實務/app/**', '統計實務/result/green_dispatch/**', '統計實務/result/green_dispatch_diagnostics/**', '統計實務/result/green_load_profile/**', '統計實務/tests/test_public_snapshot.py', '統計實務/.gitattributes', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -32,6 +32,10 @@ jobs:
         env:
           VITE_DATA_MODE: snapshot
           VITE_BASE_PATH: /Statistical-Practice-final/
+      - name: Add the standalone station replay
+        run: |
+          mkdir -p '統計實務/app/frontend/dist/stations'
+          cp '進階資料採礦期末專題/output/stations/index.html' '統計實務/app/frontend/dist/stations/index.html'
       - uses: actions/upload-pages-artifact@v4
         with:
           path: 統計實務/app/frontend/dist
