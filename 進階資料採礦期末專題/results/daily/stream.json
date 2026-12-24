@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-30",
+  "seed": 114225015,
+  "events": 2300162,
+  "origins": 120,
+  "places": 119,
+  "destinations": 109,
+  "after_tick_checks": 2300162,
+  "after_tick_mismatch": 0,
+  "windows": {
+    "raw": {
+      "queries": 135898,
+      "windows": 1142,
+      "numeric_bytes": 1647050,
+      "mae": 0.0,
+      "max": 0.0
+    },
+    "minute": {
+      "queries": 135898,
+      "windows": 1142,
+      "numeric_bytes": 29036,
+      "mae": 0.0,
+      "max": 0.0
+    },
+    "tiered": {
+      "queries": 135898,
+      "windows": 1142,
+      "numeric_bytes": 10472,
+      "mae": 4.074899802302706,
+      "max": 91.79999999999927
+    }
+  },
+  "frequency": [
+    {
+      "bucket": 0,
+      "peak_keys": 12769,
+      "final_keys": 12769,
+      "true_hot": 72,
+      "reported": 72,
+      "extra": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "max_undercount": 0
+    },
+    {
+      "bucket": 10000,
+      "peak_keys": 5881,
+      "final_keys": 4361,
+      "true_hot": 72,
+      "reported": 72,
+      "extra": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "max_undercount": 230
+    },
+    {
+      "bucket": 5000,
+      "peak_keys": 3900,
+      "final_keys": 2487,
+      "true_hot": 72,
+      "reported": 72,
+      "extra": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "max_undercount": 460
+    },
+    {
+      "bucket": 2000,
+      "peak_keys": 1916,
+      "final_keys": 904,
+      "true_hot": 72,
+      "reported": 76,
+      "extra": 4,
+      "recall": 1.0,
+      "precision": 0.9473684210526315,
+      "max_undercount": 1150
+    }
+  ]
+}
