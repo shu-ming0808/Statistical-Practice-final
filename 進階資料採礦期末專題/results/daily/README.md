@@ -26,3 +26,15 @@ python extension/verify_daily.py
 ## 大稻埕煙火案例
 
 另跑 `python extension/event_case.py`。僅取 2025–2026 夏季六個施放日的北門、大橋頭、雙連、民權西路，18–23 時共 144 筆，與原專案逐筆核對。fireworks_counts.csv 列出各站每小時偏高的場數。它描述這四站的活動時段，不能據此推論因果。
+
+## 全站回放
+
+完成模型回測後，從專題根目錄執行。以 GitHub Pages 的 [日常全站圖](https://shu-ming0808.github.io/Statistical-Practice-final/stations/daily/) 切換同一時點的五種模型，或在本機開啟 output/stations/daily/index.html。
+
+```sh
+python extension/view/prepare_daily.py
+cd extension/view
+npm ci
+npm run build -- --daily
+node test_daily.mjs
+```
