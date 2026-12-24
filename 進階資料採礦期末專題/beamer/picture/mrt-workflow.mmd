@@ -1,0 +1,10 @@
+flowchart LR
+    A["逐時 OD"] --> B["各站人次"]
+    B --> C["偏高事件"] --> D["跨站順序"] --> E["預測比較"]
+    B --> F["鄰站人流"] --> G["XGBoost"] --> H["空間檢定"]
+    A --> I["模擬刷卡"] --> J["滑動視窗"] --> K["容量與誤差"]
+    classDef main fill:#f8f8ff,stroke:#3333b3,stroke-width:1.4px,color:#111111
+    classDef sim fill:#ffffff,stroke:#3333b3,stroke-width:1.4px,stroke-dasharray:4 3,color:#111111
+    class A,B,C,D,E,F,G,H main
+    class I,J,K sim
+    linkStyle default stroke:#3333b3,stroke-width:1.5px

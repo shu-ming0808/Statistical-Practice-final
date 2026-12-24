@@ -1,0 +1,460 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% XeLaTeX twice. Overleaf: choose main.tex and the XeLaTeX compiler.
+\documentclass[aspectratio=43,11pt]{beamer}
+\usetheme{Madrid}
+\usepackage{fontspec,xeCJK}
+\setsansfont{TeX Gyre Heros}
+\setmainfont{TeX Gyre Termes}
+\setmonofont{Latin Modern Mono}
+% The local PDF uses the same Kai face as the supplied example.
+% On Overleaf a bundled open font avoids any dependency on Windows.
+\newcommand{\portablekai}{%
+  \setCJKmainfont[Path=fonts/,AutoFakeBold=2]{Iansui-Regular.ttf}
+  \setCJKsansfont[Path=fonts/,AutoFakeBold=2]{Iansui-Regular.ttf}
+  \setCJKmonofont[Path=fonts/,AutoFakeBold=2]{Iansui-Regular.ttf}}
+\ifdefined\UsePortableFont
+  \portablekai
+\else
+  \IfFileExists{C:/Windows/Fonts/kaiu.ttf}{%
+    \setCJKmainfont[Path=C:/Windows/Fonts/,AutoFakeBold=2]{kaiu.ttf}
+    \setCJKsansfont[Path=C:/Windows/Fonts/,AutoFakeBold=2]{kaiu.ttf}
+    \setCJKmonofont[Path=C:/Windows/Fonts/,AutoFakeBold=2]{kaiu.ttf}
+  }{\portablekai}
+\fi
+\usepackage{fix-cm,amsmath,amssymb,array,booktabs,tabularx,graphicx,colortbl,pgfplots}
+\pgfplotsset{compat=1.18}
+\graphicspath{{picture/}}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\emergencystretch}{1em}
+\definecolor{dbblue}{rgb}{.2,.2,.7}
+\definecolor{warm}{HTML}{AD4923}
+\definecolor{cool}{HTML}{174E91}
+\newcommand{\source}[1]{\vfill{\scriptsize\color{gray}#1\par}}
+
+
+\title[北捷下一小時人流預測]{臺北捷運跨站人流前兆與\\下一小時進站人次預測}
+\subtitle{序列探勘、XGBoost 與空間統計}
+\author[Shu-Ming Chang]{張書鳴}
+\institute[]{進階資料採礦期末專題}
+\date[December 2026]{}
+\hypersetup{pdfauthor={張書鳴},pdfsubject={進階資料採礦期末專題 114225015}}
+\begin{document}
+
+% 01
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% 02
+\begin{frame}{煙火散場後，北門下一小時有多少人進站？}
+\textbf{研究動機}
+\begin{itemize}
+\item 2025 年 8 月 30 日，北門 20 時有 4,912 人次。
+\item 到了 21 時，進站人次增加到 10,251。
+\item 其他站的人流變化，能不能提早看出這波人潮？
+\end{itemize}
+\medskip
+\textbf{研究問題}
+\begin{itemize}
+\item 已知本站人流，再看鄰站能改善多少？
+\item 知道哪些站先後變忙，預測會更準嗎？
+\end{itemize}
+\source{\href{https://data.taipei/dataset/detail?id=63f31c7e-7fc3-418b-bd82-b95158755b4d}{臺北捷運各站分時進出量統計，依進站與時段加總。}}
+\end{frame}
+
+% 03
+\begin{frame}{模型輸入與預測目標}
+\begin{columns}[T,onlytextwidth]
+\column{.49\textwidth}
+\centering
+\textbf{輸入 $X$}\par\smallskip
+{\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+項目 & 已知資料\\ \midrule
+本站 & 近三小時人次\\
+時間 & 星期、時段\\
+歷史 & 同時段人次\\
+他站 & 人流變化及順序\\
+\bottomrule
+\end{tabular}}
+\column{.49\textwidth}
+\centering
+\textbf{目標 $Y$}\par\smallskip
+{\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+項目 & 預測設定\\ \midrule
+單位 & 每站每小時\\
+已知 & 截至 $t$ 的資料\\
+預測 & $t+1$ 進站人次\\
+評估 & 平均絕對誤差\\
+\bottomrule
+\end{tabular}}
+\end{columns}
+\medskip
+\begin{itemize}
+\item 只取同日相鄰時段，缺漏時段不補零。
+\item 例如 01 時之後若只有 05 時資料，兩者不配對。
+\end{itemize}
+\end{frame}
+
+% 04, rendered from picture/mrt-workflow.mmd with Mermaid
+\begin{frame}{研究流程（Workflow）}
+\centering
+\includegraphics[width=.99\linewidth]{mrt-workflow.pdf}\par
+\medskip
+{\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+資料 & 用途\\ \midrule
+2017 至 2023 年 & 以有資料的月份訓練模型、挑選站對\\
+2024 年 7、8 月 & 選擇模型設定\\
+2026 年 9 至 11 月 & 回測 91 天，共 1,730 個預測時點\\
+\bottomrule
+\end{tabular}}\par
+\medskip
+\textbf{虛線框的模擬資料只用來測試串流處理。}
+\end{frame}
+
+% 05
+\begin{frame}{滑動視窗需要保留每一筆刷卡嗎？}
+\small
+\textbf{模擬一天 1,989,714 筆進站事件}
+\begin{itemize}
+\item 保留各小時的起迄人次，在小時內隨機指定時間。
+\item 每分鐘查一次各站過去 60 分鐘的進站人次。
+\end{itemize}
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+保留方式 & 峰值容量（bytes）& MAE（人次）\\ \midrule
+逐筆記錄 & 1,061,798 & 0\\
+\rowcolor{dbblue!10}
+\textbf{每分鐘計數} & \textbf{29,036} & \textbf{0}\\
+1、5、15 分鐘分層 & 10,472 & 3.74\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{整分鐘查詢下，分鐘計數省下 97.27\% 的容量。}
+\source{2025 年 8 月 30 日模擬回放。容量只計保留的數值陣列。}
+\end{frame}
+
+% 06
+\begin{frame}{如何判斷一個站的人流偏高？}
+\textbf{同一站、同一時段，分週間與週末比較。}
+\begin{itemize}
+\item 取前 14 天同類時段的中位數 $B$。
+\item 至少有 3 筆歷史資料，才判斷是否偏高。
+\end{itemize}
+\[
+ Y\geq 50 \quad\text{且}\quad Y>1.3\max(B,1)
+\]
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+2025 年 7 月 11 日 & 人次 $Y$ & 背景 $B$ & 倍數\\ \midrule
+中山 21 時 & 5,839 & 4,848.5 & 1.20\\
+\rowcolor{dbblue!10}
+中山 22 時 & 5,395 & 3,463.0 & \textbf{1.56}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{22 時人次較少，卻比平常高出 56\%。}
+\end{frame}
+
+% 07
+\begin{frame}{跨站序列如何形成？}
+\small
+\textbf{預測北門 23 時人次，觀察大橋頭和中山。}
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+時段 & 大橋頭 & 中山 & 偏高的車站\\ \midrule
+20 時 & 739 & 5,014 & 無\\
+21 時 & \textbf{659} & 5,839 & 大橋頭\\
+22 時 & \textbf{527} & \textbf{5,395} & 大橋頭、中山\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item 大橋頭 21 時先偏高，中山 22 時才偏高。
+\item 看最近三小時，同小時不排序。每站取六組常見順序。
+\end{itemize}
+\medskip
+\textbf{當天 23 時，北門有 341 人次，達到偏高門檻。}
+\source{2025 年 7 月 11 日。採用 PrefixSpan 的前綴延伸概念，限長度二。}
+\end{frame}
+
+% 08
+\begin{frame}{看到跨站順序後，下一小時有多常偏高？}
+\small
+\textbf{2026 年秋季，可判定事件的 184,093 筆資料}
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+條件 & 筆數 & 下時段偏高 & 偏高比例\\ \midrule
+全部可判定資料 & 184,093 & 12,083 & 6.56\%\\
+\rowcolor{dbblue!10}
+符合所選順序 & 14,260 & 4,487 & \textbf{31.47\%}\\
+只出現反向順序 & 3,174 & 667 & 21.01\%\\
+未出現所選站對 & 166,659 & 6,929 & 4.16\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+\[
+ \text{提升度}=\frac{4{,}487/14{,}260}{12{,}083/184{,}093}
+ \simeq 4.79
+\]
+\textbf{符合順序時，仍有近七成的時段未達偏高門檻。}
+\end{frame}
+
+% 09
+\begin{frame}{如何分開比較鄰站與先後順序？}
+\small
+\textbf{固定直方圖梯度提升樹的設定（HGB）}
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+模型 & 輸入 & 新增的資訊\\ \midrule
+A & 本站 & 時段、歷史與近期人次\\
+B & A 加兩類鄰站 & 旅次往來多或距離近的站\\
+C & B 加站對 & 兩站先後偏高，兩種方向都算\\
+D & C 加方向 & 是否符合訓練期選定的順序\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item 比較 B 與 A，檢查鄰站的幫助。
+\item 比較 D 與 C，檢查先後方向的額外幫助。
+\end{itemize}
+\source{原實驗用 119 個起站標籤。板橋分兩筆，未含廣慈／奉天宮。}
+\end{frame}
+
+% 10
+\begin{frame}{鄰站使誤差下降，順序的改善有多大？}
+\small
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+比較 & MAE 變化 & 差值 & 97.5\% 信賴區間\\ \midrule
+\rowcolor{dbblue!10}
+加入鄰站 & $61.82\to59.99$ & $-1.83$ & $[-3.09,-0.83]$\\
+再分方向 & $59.86\to59.77$ & $-0.09$ & $[-0.24,\phantom{-}0.06]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\[
+ \mathrm{MAE}=\frac{1}{n}\sum_{i=1}^{n}|Y_i-\widehat{Y}_i|
+\]
+\begin{itemize}
+\item 加入鄰站後，119 個起站標籤中有 106 個改善。
+\item 方向的差值區間包含零，尚無法確認有穩定改善。
+\end{itemize}
+\source{同時段配對。以週為單位重抽 4,000 次，校正兩項主要比較。}
+\end{frame}
+
+% 11
+\begin{frame}{XGBoost 如何預測新站人流？}
+\small
+\textbf{全站共用模型，移除站號。}
+\begin{itemize}
+\item 先估下一時段的歷史背景 $B_{t+1}$。
+\item 讓樹模型學習實際人次相對背景的偏差。
+\end{itemize}
+\[
+ r_{t+1}=\log\bigl(1+Y_{t+1}\bigr)-\log\bigl(1+B_{t+1}\bigr)
+\]
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+2024 年暑假驗證 & 樹的深度 & MAE\\ \midrule
+直接預測人次 & 4 & 58.85\\
+預測對數偏差 & 4 & 50.76\\
+\rowcolor{dbblue!10}
+預測對數偏差 & 7 & \textbf{46.71}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\source{前兩組各 250 棵樹。第三組 400 棵樹，最小子節點權重 50。}
+\end{frame}
+
+% 12
+\begin{frame}{全站預測加入地理鄰站後，誤差減少多少？}
+\small
+\textbf{固定 XGBoost 設定，一次增加一種資訊。}
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+模型輸入 & MAE（人次）& RMSE（人次）\\ \midrule
+本站 & 61.59 & 171.12\\
+本站與全網 & 59.54 & 166.54\\
+\rowcolor{dbblue!10}
+\textbf{再加地理鄰站} & \textbf{59.19} & 166.45\\
+再加路網距離 & 59.39 & \textbf{166.07}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item 地理鄰站取最近 8 站，距離越近，權重越高。
+\item 已有全網資訊時，地理鄰站再減少 0.35 人次。
+\end{itemize}
+\source{秋季回顧。加入廣慈／奉天宮，合併板橋後共 119 站、205,870 筆。}
+\end{frame}
+
+% 13
+\begin{frame}{加入地理鄰站，哪些站改善最多？}
+\small
+\textbf{119 站的 MAE 改善量，由大到小排列}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+ width=.97\textwidth,height=4.05cm,
+ xmin=.3,xmax=119.7,ymin=-4.25,ymax=4.25,
+ axis x line=middle,axis y line=left,axis line style={-},
+ xtick=\empty,ytick={-4,-2,0,2,4},ymajorgrids=true,
+ grid style={black!13},tick label style={font=\scriptsize},
+ ylabel={人次},ylabel style={font=\scriptsize},
+ ybar=0pt,bar width=1.75pt,bar shift=0pt,
+ every axis plot/.append style={bar shift=0pt,draw=none}]
+\addplot[fill=dbblue!75] table[x=station,y=gain]{picture/mrt-gains.dat};
+\addplot[fill=warm!85] table[x=station,y=loss]{picture/mrt-gains.dat};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+\item \textcolor{dbblue}{89 站改善}，南港展覽館平均少錯 3.91 人次。
+\item \textcolor{warm}{30 站變差}，台北車站平均多錯 3.73 人次。
+\end{itemize}
+\source{每條代表一站。平均改善 0.35 人次，週區塊重抽 95\% 區間為 0.14 至 0.57。}
+\end{frame}
+
+% 14
+\begin{frame}{鄰近車站的預測誤差會一起偏高或偏低嗎？}
+\small
+\textbf{以 2026 年 10 月的 XGBoost 預測為例}
+\begin{columns}[c,onlytextwidth]
+\column{.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{mrt-map.pdf}\par
+{\scriptsize\textcolor{cool}{藍色相對高估}\qquad\textcolor{warm}{橘色相對低估}}
+\column{.51\textwidth}
+\centering
+\includegraphics[width=\linewidth]{mrt-scatter.pdf}\par
+\smallskip
+$\displaystyle I=\frac{\sum_i z_i(Wz)_i}{\sum_i z_i^2}=0.472$\par
+\smallskip
+{\scriptsize 圖中黑框大圓點為木柵。}
+\end{columns}
+\medskip
+\begin{itemize}
+\item $z$ 為各站月平均對數殘差經標準化後的值。
+\item $Wz$ 為最近 5 站的 $z$ 平均，直線斜率是 Moran's $I$。
+\end{itemize}
+\end{frame}
+
+% 15
+\begin{frame}{全網有群聚，哪些站達到顯著？}
+\small
+\textbf{全域與局部 Moran's $I$}
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+月份 & 全域 $I$ & 校正後 $p$ & 局部顯著站數\\ \midrule
+9 月 & 0.238 & 0.012 & 0\\
+\rowcolor{dbblue!10}
+10 月 & 0.472 & 0.012 & 0\\
+11 月 & 0.226 & 0.012 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{10 月木柵站}
+\begin{itemize}
+\item 本站 $z=-1.20$，最近五站的平均為 $-1.57$。
+\item 局部 $p=0.00049$，校正後為 $0.175$。
+\item 三個月全網都有群聚，逐站校正後均未達顯著。
+\end{itemize}
+\source{Bonferroni 校正。全域共 12 次檢定，局部共 $119\times3=357$ 次。}
+\end{frame}
+
+% 16
+\begin{frame}{整區都沒有參與訓練，還能預測嗎？}
+\small
+\textbf{依經度分成五區，每次留一區做測試。}
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+訓練範圍 & 預測時可用的資料 & MAE\\ \midrule
+全站 & 各站近期人流 & 59.39\\
+\rowcolor{dbblue!10}
+移除一區 & 含留出區的近期人流 & \textbf{60.86}\\
+移除一區 & 僅用區外預測值做空間內插 & 680.25\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{實際新站，廣慈／奉天宮}
+\begin{itemize}
+\item 訓練時尚未通車，回測時已有近期人流。
+\item 地圖模型估計 1,730 個時段，MAE 為 40.21 人次。
+\end{itemize}
+\source{分區比較採含路網距離的模型。新站案例採全網加地理鄰站模型。}
+\end{frame}
+
+% 17
+\begin{frame}{回到北門，模型抓得到煙火散場嗎？}
+\small
+\textbf{2025 年 8 月 30 日北門進站人次}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+ width=.98\textwidth,height=4.55cm,xmin=17.7,xmax=23.3,
+ ymin=0,ymax=12350,xtick={18,19,20,21,22,23},
+ ytick={0,5000,10000},scaled y ticks=false,axis lines=left,
+ axis line style={-},ymajorgrids=true,grid style={black!12},
+ tick label style={font=\scriptsize},xlabel={時段},xlabel style={font=\scriptsize},
+ legend style={at={(.015,.975)},anchor=north west,draw=none,font=\scriptsize,fill=none},
+ legend cell align=left]
+\addplot[dbblue,very thick,mark=*,mark size=1.6pt] coordinates
+ {(18,1807)(19,1497)(20,4912)(21,10251)(22,4171)(23,1210)};
+\addlegendentry{實際人次}
+\addplot[black!70,thick,dashed,mark=square*,mark size=1.4pt] coordinates
+ {(18,1690.44)(19,1413.31)(20,1178.43)(21,3252.67)(22,2673.69)(23,1183.34)};
+\addlegendentry{雙鄰站預測}
+\node[above,font=\scriptsize,text=dbblue] at (axis cs:21,10251) {10,251};
+\node[below=2pt,font=\scriptsize] at (axis cs:21,3252.67) {3,253};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+\item 21 時低估約 \textbf{6,998} 人次。
+\item 六場煙火晚間 MAE 為 1,501，其他晚間為 48。
+\end{itemize}
+\source{原 HGB 雙鄰站模型。比較 2025、2026 年暑假 18 至 23 時。}
+\end{frame}
+
+% 18
+\begin{frame}{結論}
+\small
+\begin{enumerate}
+\item \textbf{跨站順序有助於辨認人流偏高的時段。}\\
+符合順序時，偏高比例為 31.47\%。\\
+加入方向後，人次預測的改善仍不明確。
+\medskip
+\item \textbf{地理鄰站讓 119 站中的 89 站改善。}\\
+已有全網資訊時，每站每小時平均少錯 0.35 人次。
+\medskip
+\item \textbf{廣慈／奉天宮可用通車後的近期人流預測。}\\
+煙火散場仍容易低估，可再加入事前公告的散場時間。
+\end{enumerate}
+\medskip
+\textbf{歷史回放}\quad
+\href{https://shu-ming0808.github.io/Statistical-Practice-final/stations/}{\color{dbblue}\underline{全站人流預測}}\qquad
+\href{https://shu-ming0808.github.io/Statistical-Practice-final/stations/\#spatial}{\color{dbblue}\underline{空間統計地圖}}
+\end{frame}
+\end{document}

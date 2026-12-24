@@ -1,0 +1,9 @@
+*.snm
+*.nav
+*.vrb
+*.fls
+*.fdb_latexmk
+handout.pdf
+node_modules/
+package-lock.json
+package.json

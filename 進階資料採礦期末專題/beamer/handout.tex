@@ -1,0 +1,116 @@
+% !TeX program = xelatex
+% Compile main.tex twice before building this separate A4 handout.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{fontspec,xeCJK,graphicx,fancyhdr}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}
+\IfFontExistsTF{PMingLiU}{
+ \setCJKmainfont{PMingLiU}[BoldFont=Microsoft JhengHei Bold]
+ \setCJKsansfont{Microsoft JhengHei}[BoldFont=Microsoft JhengHei Bold]
+}{
+ \setCJKmainfont[Path=fonts/,AutoFakeBold=2]{Iansui-Regular.ttf}
+ \setCJKsansfont[Path=fonts/,AutoFakeBold=2]{Iansui-Regular.ttf}
+}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{main.pdf}{\def\slidefile{main.pdf}}{\def\slidefile{print/slides.pdf}}
+\hypersetup{pdftitle={北捷人流預測逐頁講稿},pdfauthor={張書鳴}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsf{進階資料採礦}\quad 北捷人流預測逐頁講稿}
+\fancyhead[R]{\small 張書鳴\quad 114225015}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\fboxsep}{0pt}
+\setlength{\fboxrule}{.25pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\dividepages}{\par\vspace{3mm}\hrule height .3pt\vspace{3mm}}
+\newcommand{\talk}[6]{%
+\noindent\begin{minipage}[t][78mm][t]{\linewidth}
+\vspace{2.5mm}
+{\sffamily\bfseries\fontsize{12.5}{16}\selectfont 第 #1 頁\quad #2}%
+\hfill{\sffamily\small #3\,--\,#4\quad #5 秒}\par
+\vspace{4mm}%
+\begin{minipage}[t]{.423\linewidth}
+\vspace{0pt}\fbox{\includegraphics[width=.995\linewidth,page=#1]{\slidefile}}
+\end{minipage}\hfill
+\begin{minipage}[t]{.542\linewidth}
+\vspace{-1mm}
+\fontsize{11}{16.2}\selectfont #6\par
+\end{minipage}
+\end{minipage}\par}
+\begin{document}
+\talk{1}{開場}{00:00}{00:15}{15}{%
+老師、同學大家好，我是張書鳴。如果已經知道北門現在有多少人進站，再看其他站，下一小時能估得更準嗎？}
+\dividepages
+
+\talk{2}{北門煙火散場}{00:15}{00:45}{30}{%
+先看一次大稻埕煙火。當天晚上八點，北門有四千九百多人進站。下一個小時，人次就超過一萬。站務人員如果要提早調人，等到人潮出現才知道就太晚了。所以我想知道，其他站有沒有先變忙？如果有，知道誰先誰後，會不會比只看人數更有用？}
+\dividepages
+
+\talk{3}{先把預測時間講清楚}{00:45}{01:15}{30}{%
+我把每小時從同一站出發、到各站的人次加起來。假設拿得到五點這一格，就用它預測六點。凌晨一點到五點中間有空檔，這兩格不會接在一起。公開資料每月才更新，所以今天看的是歷史回測。}
+\newpage
+
+\talk{4}{研究流程}{01:15}{01:50}{35}{%
+先看實線。上面找跨站順序，中間用鄰站人流做全站預測，再檢查誤差有沒有集中在某些地方。模型用二〇一七到二〇二三年有資料的月份訓練，二〇二四年暑假選設定，最後看二〇二六年秋季。最下面的虛線是模擬刷卡，只用來測試怎麼省空間。}
+\dividepages
+
+\talk{5}{每一筆刷卡都要存嗎？}{01:50}{02:35}{45}{%
+我把一天將近兩百萬人次，依照原本的小時和起迄站，隨機分配刷卡時間。現在每分鐘都要問一次，過去一小時有多少人進站。只要查詢剛好落在整分鐘，每分鐘存一個數字就夠了，答案完全相同，保留的數值容量少了百分之九十七。如果再把舊資料合成十五分鐘一格，切到一半就得估，這時才會出現誤差。}
+\dividepages
+
+\talk{6}{為什麼人少了反而偏高？}{02:35}{03:15}{40}{%
+回到真實資料。各站的規模差很多，所以我讓每一站跟自己比。先取前十四天同時段、同類日期的中位數，有三筆以上的歷史才做判定。當下至少五十人次，而且超過背景的一點三倍，才算偏高。看表裡的中山站，十點的人比九點少，但平常十點只剩三千多人，所以這時反而高出百分之五十六。}
+\newpage
+
+\talk{7}{大橋頭和中山的先後順序}{03:15}{04:05}{50}{%
+接著把偏高的站依小時排起來。九點只有大橋頭偏高，十點大橋頭跟中山都偏高。從九點的大橋頭往後找，就能找到十點的中山。訓練期間這組順序出現過五十二天。十點這兩站同時偏高，單看這一格分不出先後。這裡借用 PrefixSpan 的前綴延伸，只找兩站的順序。當天十一點北門也偏高，但資料無法追蹤是不是同一批乘客。}
+\dividepages
+
+\talk{8}{順序能提供多少資訊？}{04:05}{04:45}{40}{%
+把這個做法套到所有站，在能判斷的資料裡，下一小時偏高的比例大約是百分之六點六。符合挑出的順序時，這個比例上升到百分之三十一點五，大概是原來的四點八倍。不過換個角度想，符合一百次，還是有將近七十次沒有偏高。所以接下來要直接比較人次估得準不準。}
+\dividepages
+
+\talk{9}{分開檢驗鄰站與順序}{04:45}{05:25}{40}{%
+這裡我固定同一種樹模型，只改它看得到的資料。先看 A 跟 B，B 多了兩類站，一類跟本站往來很多，一類離得很近。接著比較 C 跟 D，兩個模型看的是相同站對，C 只知道兩站先後偏高，D 才多知道順序有沒有符合。這樣才能把方向本身的效果拆出來。}
+\newpage
+
+\talk{10}{方向真的有幫助嗎？}{05:25}{06:10}{45}{%
+這張表的 MAE 就是每站每小時平均差幾個人次，越小越好。第一列加入鄰站，平均少錯一點八三人次。第二列再把方向分清楚，只少錯零點零九。因為同一週的站點和時段可能一起變動，我整週抽樣，重做四千次。第二列的區間跨過零，所以這次鄰站有幫助，還不能確定先後順序能讓人次預測更準。}
+\dividepages
+
+\talk{11}{為什麼新站也能用？}{06:10}{06:50}{40}{%
+接下來換一個問題。新站沒有參與過訓練，怎麼預測？我拿掉站號，讓各站共用一個 XGBoost 模型。先估這一站平常有多少人，再讓每一棵新樹修正前面幾棵樹沒估好的部分。最後把結果換回人次。表裡是暑假的驗證結果，第三組誤差最低，後面就固定用這組設定。}
+\dividepages
+
+\talk{12}{地理資訊額外貢獻多少？}{06:50}{07:35}{45}{%
+這裡有一個容易混淆的地方。前面板橋算兩筆。這裡把板橋合起來，加入廣慈奉天宮，才是地圖上的一百一十九站。看第二、三列，已經知道全網有多忙，再放進最近八站的人流，平均只少錯零點三五人次。這個改善比加入全網資訊小得多。最後再加路網距離，平均絕對誤差反而回升，所以地圖用第三列。}
+\newpage
+
+\talk{13}{哪些站變準，哪些站變差？}{07:35}{08:05}{30}{%
+一條線代表一站，往上表示誤差變小。左邊的南港展覽館改善最多，平均少錯將近四人次。最右邊的台北車站卻多錯將近四人次。整體來看，八十九站改善，三十站變差。這也讓我想知道，估錯的地方會不會剛好連成一片？}
+\dividepages
+
+\talk{14}{怎麼看 Moran 散布圖？}{08:05}{08:55}{50}{%
+先把實際和預測人次各加一，取對數後相減，再算每站整個月的平均，最後拿各站來標準化。左圖越藍，代表相對容易高估，越橘則相對容易低估。右圖每一點是一站，橫軸看自己，縱軸看最近五站的平均。看黑框的木柵，它在左下方，代表自己和附近幾站都低於全網平均。整條線往右上斜，表示相鄰站常有相似的誤差。}
+\dividepages
+
+\talk{15}{全網與單站的差別}{08:55}{09:40}{45}{%
+我把各站的殘差隨機對調，看看隨機分配時，會不會也出現這麼強的群聚。三個月全網檢定都顯著。可是如果要直接點名木柵，就要考慮一百一十九站乘上三個月，總共檢查了三百五十七次。校正後，木柵的 p 值變成零點一七五。所以可以說誤差有空間群聚，還不能斷定哪一站是顯著的熱點。}
+\newpage
+
+\talk{16}{沒有參與訓練，還能預測嗎？}{09:40}{10:25}{45}{%
+我把車站由西往東分成五區，每次只用其中四區訓練。只要預測當下還看得到這一區最近的人流，平均誤差大約六十一人次。可是如果整區連觀測都沒有，只靠外面的站依距離去估，誤差就超過六百。廣慈奉天宮是實際的新站，通車後開始有資料，平均誤差大約四十人次。關鍵是近期人流拿不拿得到。}
+\dividepages
+
+\talk{17}{煙火夜的預測誤差}{10:25}{11:00}{35}{%
+回到一開始的北門。藍線是實際人次，虛線是原本加了兩類鄰站的模型。晚上九點實際超過一萬，模型只估三千多，少了約七千人次。六場煙火晚上的平均誤差也比平常高很多。所以如果要拿來安排散場人力，光看平常全站的平均表現會太樂觀。}
+\dividepages
+
+\talk{18}{結論}{11:00}{11:30}{30}{%
+跨站順序可以提醒我們注意人流偏高的時段，但要估準人次，鄰站的人流更有用。廣慈奉天宮有近期資料後也能預測。下一步我會加入公告的散場時間，再留整場煙火做測試。謝謝大家。}
+
+\end{document}
