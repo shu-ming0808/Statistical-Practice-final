@@ -1,42 +1,58 @@
 % !TeX program = xelatex
 % !TeX encoding = UTF-8
-% XeLaTeX twice. Overleaf: choose main.tex and the XeLaTeX compiler.
-\documentclass[aspectratio=43,11pt]{beamer}
+\documentclass[aspectratio=43,10pt]{beamer}
 \usetheme{Madrid}
 \usepackage{fontspec,xeCJK}
-\setsansfont{TeX Gyre Heros}
-\setmainfont{TeX Gyre Termes}
-\setmonofont{Latin Modern Mono}
-% The local PDF uses the same Kai face as the supplied example.
-% On Overleaf a bundled open font avoids any dependency on Windows.
+% Windows uses the requested system fonts. Overleaf uses TeX Gyre.
+\newcommand{\portablelatin}{%
+  \setsansfont{TeX Gyre Heros}
+  \setmainfont{TeX Gyre Termes}
+  \setmonofont{Latin Modern Mono}}
 \newcommand{\portablekai}{%
   \setCJKmainfont[Path=fonts/,AutoFakeBold=2]{Iansui-Regular.ttf}
   \setCJKsansfont[Path=fonts/,AutoFakeBold=2]{Iansui-Regular.ttf}
   \setCJKmonofont[Path=fonts/,AutoFakeBold=2]{Iansui-Regular.ttf}}
 \ifdefined\UsePortableFont
-  \portablekai
+  \portablelatin\portablekai
 \else
-  \IfFileExists{C:/Windows/Fonts/kaiu.ttf}{%
-    \setCJKmainfont[Path=C:/Windows/Fonts/,AutoFakeBold=2]{kaiu.ttf}
-    \setCJKsansfont[Path=C:/Windows/Fonts/,AutoFakeBold=2]{kaiu.ttf}
-    \setCJKmonofont[Path=C:/Windows/Fonts/,AutoFakeBold=2]{kaiu.ttf}
-  }{\portablekai}
+  \IfFileExists{C:/Windows/Fonts/arial.ttf}{%
+    \setsansfont[Path=C:/Windows/Fonts/,BoldFont=arialbd.ttf,ItalicFont=ariali.ttf]{arial.ttf}
+    \setmainfont[Path=C:/Windows/Fonts/,BoldFont=timesbd.ttf,ItalicFont=timesi.ttf]{times.ttf}
+    \setmonofont[Path=C:/Windows/Fonts/]{consola.ttf}
+  }{\portablelatin}
+  % Prefer a user-supplied kaiu.ttf next to main.tex, as in the reference.
+  \IfFileExists{./kaiu.ttf}{%
+    \setCJKmainfont[Path=./,AutoFakeBold=2]{kaiu.ttf}
+    \setCJKsansfont[Path=./,AutoFakeBold=2]{kaiu.ttf}
+    \setCJKmonofont[Path=./,AutoFakeBold=2]{kaiu.ttf}
+  }{%
+    \IfFileExists{C:/Windows/Fonts/kaiu.ttf}{%
+      \setCJKmainfont[Path=C:/Windows/Fonts/,AutoFakeBold=2]{kaiu.ttf}
+      \setCJKsansfont[Path=C:/Windows/Fonts/,AutoFakeBold=2]{kaiu.ttf}
+      \setCJKmonofont[Path=C:/Windows/Fonts/,AutoFakeBold=2]{kaiu.ttf}
+    }{\portablekai}}
 \fi
-\usepackage{fix-cm,amsmath,amssymb,array,booktabs,tabularx,graphicx,colortbl,pgfplots}
+\usepackage{fix-cm,amsmath,amssymb,array,booktabs,tabularx,graphicx,appendixnumberbeamer,colortbl}
+\usepackage{pgfpages,tikz,pgfplots,xurl}
+\urlstyle{same}
+\renewcommand{\appendixname}{備用}
+\usetikzlibrary{arrows.meta,positioning,calc}
 \pgfplotsset{compat=1.18}
-\graphicspath{{picture/}}
+\definecolor{dbblue}{rgb}{.2,.2,.7}
 \usefonttheme{professionalfonts}
+\ifdefined\ShowSpeakerNotes
+  \setbeameroption{show notes on second screen=right}
+\else
+  \setbeameroption{hide notes}
+\fi
 \setbeamertemplate{navigation symbols}{}
 \setbeamersize{text margin left=8mm,text margin right=8mm}
-\setlength{\tabcolsep}{5pt}
-\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.18}
 \setlength{\emergencystretch}{1em}
-\definecolor{dbblue}{rgb}{.2,.2,.7}
+\newcommand{\source}[1]{\vfill{\scriptsize\color{gray}#1\par}}
+\graphicspath{{picture/}}
 \definecolor{warm}{HTML}{AD4923}
 \definecolor{cool}{HTML}{174E91}
-\newcommand{\source}[1]{\vfill{\scriptsize\color{gray}#1\par}}
-
-
 \title[北捷下一小時人流預測]{臺北捷運跨站人流前兆與\\下一小時進站人次預測}
 \subtitle{序列探勘、XGBoost 與空間統計}
 \author[Shu-Ming Chang]{張書鳴}
@@ -69,6 +85,7 @@
 
 % 03
 \begin{frame}{模型輸入與預測目標}
+\small
 \begin{columns}[T,onlytextwidth]
 \column{.49\textwidth}
 \centering

@@ -6,7 +6,7 @@
 
 ## 編譯
 
-在 Overleaf 上傳壓縮檔，主文件指定 main.tex，編譯器選 XeLaTeX。所有圖檔已附上，不需要在 Overleaf 安裝 Mermaid。中文在 Windows 上優先使用本機標楷體，其他平台使用隨附的[芫荽](https://github.com/ButTaiwan/iansui)字型，授權見 fonts/OFL.txt。封面及頁尾沿用 2026 年 12 月，日期可在 main.tex 的 date 指令更改。
+在 Overleaf 上傳壓縮檔，主文件指定 main.tex，編譯器選 XeLaTeX。所有圖檔已附上，不需要在 Overleaf 安裝 Mermaid。投影片使用 Madrid、4:3、10pt，左右邊界 8 mm。Windows 西文用 Arial、Times New Roman 和 Consolas，沒有 Windows 字型時使用 TeX Gyre 與 Latin Modern Mono。中文優先讀取 main.tex 同層的 kaiu.ttf，其次讀取 Windows 的標楷體。若兩處都沒有，改用隨附的[芫荽](https://github.com/ButTaiwan/iansui)字型，授權見 fonts/OFL.txt。投影片頁尾沿用 2026 年 12 月，日期可在 main.tex 的 date 指令更改。
 
 在 beamer 目錄執行以下指令即可編譯本機版本。講稿會依頁碼讀取同目錄的 main.pdf。
 
