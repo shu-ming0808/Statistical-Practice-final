@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.joblib
+*.parquet
+!inputs/*.parquet
+tmp/
+.env*
+*.aux
+*.log
+*.out
+*.toc
+*.xdv
+*.synctex.gz

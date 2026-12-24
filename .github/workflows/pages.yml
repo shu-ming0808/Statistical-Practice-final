@@ -3,7 +3,7 @@ name: Publish research website
 on:
   push:
     branches: [main]
-    paths: ['app/**', 'result/green_dispatch/**', 'result/green_dispatch_diagnostics/**', 'result/green_load_profile/**', 'tests/test_public_snapshot.py', '.gitattributes', '.github/workflows/pages.yml']
+    paths: ['統計實務/app/**', '統計實務/result/green_dispatch/**', '統計實務/result/green_dispatch_diagnostics/**', '統計實務/result/green_load_profile/**', '統計實務/tests/test_public_snapshot.py', '統計實務/.gitattributes', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -22,18 +22,19 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-          cache-dependency-path: app/frontend/package-lock.json
+          cache-dependency-path: 統計實務/app/frontend/package-lock.json
       - run: python3 -m unittest discover -s tests -p test_public_snapshot.py
+        working-directory: 統計實務
       - run: npm ci
-        working-directory: app/frontend
+        working-directory: 統計實務/app/frontend
       - run: npm test && npm run lint && npm run build
-        working-directory: app/frontend
+        working-directory: 統計實務/app/frontend
         env:
           VITE_DATA_MODE: snapshot
           VITE_BASE_PATH: /Statistical-Practice-final/
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: app/frontend/dist
+          path: 統計實務/app/frontend/dist
   deploy:
     needs: build
     runs-on: ubuntu-latest
