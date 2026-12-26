@@ -4,7 +4,7 @@
 
 *點圖開啟回放。2026 年 11 月 30 日，市政府站在 17–18 時有 6,276 人次進站。模型 C 預測下一小時有 10,241 人次，實際為 10,272 人次，少估 31 人次。*
 
-[119 站互動地圖](https://shu-ming0808.github.io/Statistical-Practice-final/stations/daily/) · [20 頁簡報（含 Holm 定理）](output/pdf/114225015_MRT_Beamer.pdf) · [完整 Beamer 原稿](report/daily/beamer.tex) · [Overleaf 原始檔（需自備 kaiu.ttf）](output/overleaf/114225015_MRT_Beamer_Source.zip) · [分析結果](results/daily/) · [分批版本](#課堂版分批紀錄)
+[119 站互動地圖](https://shu-ming0808.github.io/Statistical-Practice-final/stations/daily/) · [20 頁簡報（含 Holm 定理）](output/pdf/114225015_MRT_Beamer.pdf) · [逐頁講稿（7 張 A4，無縮圖）](output/pdf/114225015_MRT_20頁講稿_純文字.pdf) · [完整 Beamer 原稿](report/daily/beamer.tex) · [Overleaf 原始檔（需自備 kaiu.ttf）](output/overleaf/114225015_MRT_Beamer_Source.zip) · [分析結果](results/daily/) · [分批版本](#課堂版分批紀錄)
 
 [A4 研究報告](output/pdf/114225015_MRT_A4.pdf) · [XeLaTeX 原稿](report/daily/main.tex) · [七項配對檢定](results/benchmark/) · [簡報插圖與頁碼](report/daily/README.txt)
 
@@ -232,7 +232,7 @@ Pop-Location
 ## 詳細說明與參考資料
 
 - [臺北捷運各站分時進出量](https://data.taipei/dataset/detail?id=63f31c7e-7fc3-418b-bd82-b95158755b4d) · [捷運車站出入口座標](https://data.gov.tw/dataset/128428) · [月檔版本與校驗差異](inputs/README.md)。秋季來源檔的整檔 MD5 與伺服器標示不一致，分段檢查通過，兩次下載的 SHA-256 相同。
-- [日常實驗設計](extension/日常探勘設計.md) · [XGBoost 方法](https://arxiv.org/abs/1603.02754) · [20 頁簡報原稿](report/daily/beamer.tex) · [Mermaid 原始碼](report/daily/picture/mrt-process.mmd) · [編譯說明](report/daily/README.txt) · [舊版逐頁文字講稿](beamer/講稿.md)
+- [日常實驗設計](extension/日常探勘設計.md) · [XGBoost 方法](https://arxiv.org/abs/1603.02754) · [20 頁簡報原稿](report/daily/beamer.tex) · [Mermaid 原始碼](report/daily/picture/mrt-process.mmd) · [編譯說明](report/daily/README.txt) · [新版文字講稿](report/daily/speech.md) · [講稿排版原檔](report/daily/speech.tex) · [舊版逐頁文字講稿](beamer/講稿.md)
 - **前期分析**　[原期末報告 PDF](output/pdf/114225015_進階資料採礦期末報告.pdf) · [報告原稿](report/main.tex) · [原研究設計](研究設計.md) · [重現步驟](重現分析.md) · [延伸分析](extension/) · [原版逐時回放](https://shu-ming0808.github.io/Statistical-Practice-final/stations/) · [原版空間統計圖](https://shu-ming0808.github.io/Statistical-Practice-final/stations/#spatial)。舊版保留當時的樣本及模型設定，本頁的日常分析另外排除施放日，並在訓練前合併板橋，兩版分數不宜直接比較。
 
 <details>
@@ -249,7 +249,7 @@ Pop-Location
 
 ### 課堂版分批紀錄
 
-下列連結開啟當時的完整版本。要取用配套的投影片、講稿與字型，請選最後一筆。
+下列連結保留 18 頁簡報的歷程。新版 20 頁簡報與純文字講稿請使用頁首連結。
 
 | 完成項目 | Git 版本 |
 |---|---|
