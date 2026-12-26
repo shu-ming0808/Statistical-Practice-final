@@ -1,0 +1,9 @@
+flowchart LR
+    A["逐時起迄站人次"] --> B["模擬逐筆進站"]
+    B --> C["滑動視窗<br/>熱門站對計數"]
+    C --> D["比較儲存量<br/>與計數誤差"]
+    A --> E["彙整各站人流"]
+    E --> F["鄰站偏差<br/>跨站先後順序"]
+    F --> G["預測下一小時<br/>配對比較誤差"]
+    classDef default fill:#ffffff,stroke:#181818,color:#111111,stroke-width:1.25px
+    linkStyle default stroke:#272727,stroke-width:1.6px

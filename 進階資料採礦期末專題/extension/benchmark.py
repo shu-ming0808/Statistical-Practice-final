@@ -86,6 +86,9 @@ def fit():
     assert p.groupby(['service_date','target_hour']).size().eq(119).all()
     p = p.rename(columns=dict(local='A',system='B',spatial='C',pairs='D',ordered='E'))
     p['week'] = p.target_count_days_ago_7.fillna(p.baseline)
+    demo = p.loc[(p.site=='市政府') & p.service_date.eq('2026-11-30'),
+                 ['service_date','target_hour','target_count','A','C']].sort_values('target_hour')
+    save(demo.rename(columns={'target_count':'actual'}),'city_hall')
     ok = p.target_count_days_ago_7.notna()
     scores = []
     col = ['week','baseline','ridge','A','B','C','D','E']

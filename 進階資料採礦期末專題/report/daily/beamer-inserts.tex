@@ -1,0 +1,60 @@
+% 使用者貼上之 18 頁版本，頁碼含封面。保留原本的 Madrid 與標楷體前言。
+% 這份檔案供選取片段，請勿直接在 A4 的 main.tex 輸入整份。
+% 把 picture 資料夾放在 Beamer 主檔旁，按註解擇一貼在 frame 內。
+% PDF 是向量圖。若只選三張，建議下方的第 9、14、15 頁。
+
+% 原第 3 頁　可替換原 TikZ，兩條路徑皆標出比較目的。
+\begin{center}
+\includegraphics[width=.99\linewidth]{picture/mrt-process.pdf}
+\end{center}
+
+% 原第 5 頁　取代三行變數說明，保留模擬公式。這 92 筆時間為模擬值。
+\begin{center}
+\includegraphics[width=.94\linewidth]{picture/mrt-ticks.pdf}
+\par{\scriptsize 北門至西門的 92 筆模擬進站時間與每五分鐘人次。}
+\end{center}
+
+% 原第 9 頁　取代表格與方框。箭頭連接不同時段，虛線右方才是預測目標。
+\begin{center}
+\includegraphics[width=.98\linewidth]{picture/mrt-sequence.pdf}
+\par{\scriptsize 黑格為偏高。北門在 22 時已偏高，23 時仍偏高。}
+\end{center}
+
+% 原第 12 頁　取代原本的八個圓點以及旁邊的四點條列，保留下方加權公式。
+\begin{center}
+\includegraphics[width=.96\linewidth]{picture/mrt-neighbors.pdf}
+\par{\scriptsize 市政府站與最近八站。連線表示地理鄰近，右側為距離權重。}
+\end{center}
+
+% 原第 14 頁之後　唯一建議新增的頁面。下列 frame 可直接貼在第 14 頁的 \end{frame} 後。
+\begin{frame}{模型之間的誤差差距有多大？}
+\small
+\textbf{比較同一站、同一時段的絕對誤差，正值代表後一個模型較準。}
+\begin{center}
+\includegraphics[width=.99\linewidth]{picture/mrt-contrasts.pdf}
+\par{\scriptsize 橫線為個別 95\% 區間，實心點表示七項比較經 Holm 校正後達 5\% 顯著水準。}
+\end{center}
+\begin{itemize}
+\item C 比同一組輸入的 Ridge 少錯 13.84 人次，比 A 少錯 2.33 人次。
+\item E 比 D 少錯 0.28 人次，仍無足夠證據顯示 E 優於 C。
+\end{itemize}
+\source{2026 年秋季回測。保留同日 119 站，依七日區塊重抽 49,999 次。}
+\end{frame}
+
+% 原第 15 頁　取代原表格與三行條列，保留互動地圖連結。
+\begin{center}
+\includegraphics[width=.93\linewidth]{picture/mrt-city.pdf}
+\par{\small 18 時預測 10,241 人次，實際 10,272 人次。下圖為預測減實際。}
+\end{center}
+
+% 原第 16 頁　取代介紹 Moran's I 正負值的表格。下方僅留十月結論。
+\begin{center}
+\includegraphics[width=.88\linewidth]{picture/mrt-residuals.pdf}
+\par{\small 10 月的全域 Moran's $I=0.472$，三個月校正後 $p=0.003$。}
+\end{center}
+
+% 原第 17 頁　直接取代場次表格。
+\begin{center}
+\includegraphics[width=.94\linewidth]{picture/mrt-fireworks.pdf}
+\par{\scriptsize 各格為六場煙火中偏高的場次，顏色越深代表越常偏高。}
+\end{center}
