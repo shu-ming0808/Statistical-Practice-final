@@ -24,7 +24,7 @@ flowchart LR
 
 ## 報告與重現
 
-- **進階資料採礦**　[12 分鐘簡報](進階資料採礦期末專題/beamer/main.pdf) · [逐頁講稿](進階資料採礦期末專題/output/pdf/114225015_MRT_講稿_三頁一張.pdf) · [Overleaf 專案](進階資料採礦期末專題/output/overleaf/114225015_MRT_Overleaf.zip) · [重現分析](進階資料採礦期末專題/#重現與網站更新) · [分批版本](進階資料採礦期末專題/#課堂版分批紀錄)
+- **進階資料採礦**　[20 頁簡報（含 Holm 定理）](進階資料採礦期末專題/output/pdf/114225015_MRT_Beamer.pdf) · [A4 研究報告](進階資料採礦期末專題/output/pdf/114225015_MRT_A4.pdf) · [Overleaf 原始檔（需自備 kaiu.ttf）](進階資料採礦期末專題/output/overleaf/114225015_MRT_Beamer_Source.zip) · [舊版逐頁講稿](進階資料採礦期末專題/output/pdf/114225015_MRT_講稿_三頁一張.pdf) · [重現分析](進階資料採礦期末專題/#重現與網站更新) · [分批版本](進階資料採礦期末專題/#課堂版分批紀錄)
 - **統計實務**　[英文研究論文](統計實務/output/pdf/Dadaocheng_Metro_Demand_and_Timetable_Research_Manuscript.pdf) · [方法與重現](統計實務/process.md) · [預測與活動模擬班表](https://shu-ming0808.github.io/Statistical-Practice-final/#/research) · [前端與網站更新](統計實務/app/README.md)
 - **前期版本**　[進階資料採礦原書面報告](進階資料採礦期末專題/output/pdf/114225015_進階資料採礦期末報告.pdf) · [XGBoost 與空間檢定](進階資料採礦期末專題/extension/) · [原版回放](https://shu-ming0808.github.io/Statistical-Practice-final/stations/) · [原版空間統計圖](https://shu-ming0808.github.io/Statistical-Practice-final/stations/#spatial) · [統計實務搬移前的版本](https://github.com/shu-ming0808/Statistical-Practice-final/tree/317ac2c)
 
