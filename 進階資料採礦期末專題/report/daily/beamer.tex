@@ -1,0 +1,348 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[aspectratio=43,10pt]{beamer}
+\usetheme{Madrid}
+\usepackage{fontspec,xeCJK}
+\setsansfont{TeX Gyre Heros}
+\setmainfont{TeX Gyre Termes}
+\setmonofont{Latin Modern Mono}
+\setCJKmainfont[Path=./,AutoFakeBold=2]{kaiu.ttf}
+\setCJKsansfont[Path=./,AutoFakeBold=2]{kaiu.ttf}
+\setCJKmonofont[Path=./,AutoFakeBold=2]{kaiu.ttf}
+\usepackage{fix-cm,amsmath,amssymb,booktabs,graphicx,colortbl,tikz}
+\definecolor{dbblue}{rgb}{.2,.2,.7}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\emergencystretch}{1em}
+\newcommand{\source}[1]{\vfill{\scriptsize\color{black!65}#1\par}}
+\newcommand{\pic}[2][.98]{\begin{center}
+  \includegraphics[width=#1\linewidth]{picture/mrt-#2.pdf}
+\end{center}}
+\theoremstyle{definition}
+\newtheorem{thm}{定理}
+\title[北捷人流預測]{臺北捷運跨站人流序列探勘\\與下一小時進站人次預測}
+\subtitle{Data Stream and Sequential Pattern Mining}
+\author[Shu-Ming Chang]{張書鳴}
+\institute[]{進階資料採礦期末專題}
+\date[December 2026]{}
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{研究動機與目的}
+\textbf{現在是下午六點，市政府站接下來一小時會有多少人進站？}
+\medskip
+\begin{itemize}
+\item 先看本站最近幾個小時的人流。
+\item 再參考過去同一時段的人流，並區分平日與週末。
+\end{itemize}
+\bigskip
+\textbf{如果附近車站也陸續湧入人潮呢？}
+\begin{itemize}
+\item 假設台北101／世貿、國父紀念館和永春站先後出現人潮。
+\item 知道哪些站人多、哪一站先變多，能讓預測更準嗎？
+\end{itemize}
+\bigskip
+\textcolor{dbblue}{\textbf{我們在北捷 119 站逐時回測，檢驗跨站資訊能否降低預測誤差。}}
+\end{frame}
+
+\begin{frame}{研究流程（Workflow）}
+\pic{process}
+\bigskip
+\begin{itemize}
+\item \textbf{模擬逐筆旅次}用來測試滑動視窗與熱門站對計數。\\
+減少儲存量後，還能算得多準？
+\medskip
+\item \textbf{實際逐時人次}用來找跨站順序，再加入 XGBoost。\\
+和只看本站相比，每小時平均能少錯幾人次？
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Step 1　從逐時旅次到逐筆進站紀錄}
+\small
+\textbf{2026 年 11 月 30 日，北門往西門的逐時起迄資料（OD）}
+\begin{center}
+\begin{tabular}{cccc}\toprule
+時間 & 進站 & 出站 & 人次\\\midrule
+17:00--18:00 & 北門 & 西門 & 92\\\bottomrule
+\end{tabular}
+\par\medskip
+$\Downarrow$\quad 為這 92 趟旅次各模擬一個進站時間
+\par\medskip
+\begin{tabular}{ccc}\toprule
+模擬進站時間 & 進站 & 出站\\\midrule
+17:02:06.228 & 北門 & 西門\\
+17:02:59.588 & 北門 & 西門\\
+17:03:01.139 & 北門 & 西門\\
+$\vdots$ & $\vdots$ & $\vdots$\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{秋季共模擬 197,539,933 筆旅次，按小時與起迄站加總後全部吻合。}
+\source{原始資料只提供逐時總量，無法得知每位乘客實際刷卡的時間。}
+\end{frame}
+
+\begin{frame}{Step 1　Tick-by-Tick 模擬方法}
+\small
+以該小時的起點 $t_h$ 為準，每趟旅次獨立抽取一個毫秒偏移量。
+\[
+ U_i\overset{\mathrm{i.i.d.}}{\sim}\mathrm{Unif}\{0,\ldots,3{,}599{,}999\},
+ \qquad T_i=t_h+U_i\,\mathrm{ms}.
+\]
+\pic{ticks}
+\textbf{上方每條刻痕代表一趟旅次，下方每五分鐘加總一次。}
+\source{將所有模擬旅次按時間排序後回放。圖中的短暫高峰來自隨機抽樣。}
+\end{frame}
+
+\begin{frame}{Step 2　滑動視窗（Sliding Window）}
+\small
+\textbf{每分鐘更新最近 60 分鐘的人次，需要逐筆保存嗎？}
+\begin{center}
+\begin{tikzpicture}[scale=.88]
+\draw[->] (0,0)--(10,0);
+\foreach \x/\t in {1/17:00,3/17:20,5/17:40,7/18:00,9/18:20}
+  \draw (\x,.1)--(\x,-.1) node[below,font=\scriptsize]{\t};
+\draw[fill=dbblue!15,draw=dbblue] (1,.3) rectangle (7,.85)
+  node[midway,font=\scriptsize]{17:00--18:00};
+\draw[fill=dbblue!30,draw=dbblue] (3,1.05) rectangle (9,1.6)
+  node[midway,font=\scriptsize]{17:20--18:20};
+\end{tikzpicture}
+\par\medskip
+\begin{tabular}{lrr}\toprule
+保存方式 & 陣列容量（bytes） & 平均絕對誤差（人次）\\\midrule
+逐筆保存 & 1,647,050 & 0.00\\
+\rowcolor{dbblue!10}每分鐘合計 & 29,036 & 0.00\\
+多解析度摘要 & 10,472 & 4.07\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{查詢起訖都在整分鐘時，每分鐘合計可省下 98.24\% 容量，且結果相同。}
+\source{2026 年 11 月 30 日模擬資料，共 135,898 次查詢。}
+\end{frame}
+
+\begin{frame}{Step 2　熱門站對與 Lossy Counting}
+\small
+\textbf{如何找出占當日總旅次至少 0.1\% 的起迄站對？}
+\begin{enumerate}
+\item 每讀到一筆旅次，就把對應站對的計數加一。
+\item 每累積 $w$ 筆，所有計數減一，刪除歸零的站對。
+\item 為避免漏報，將篩選門檻放寬到 $(0.001-1/w)N$。
+\end{enumerate}
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+方法 & 最多保存組數 & 找回組數 & 多報組數\\\midrule
+精確計數 & 12,769 & 72 & 0\\
+\rowcolor{dbblue!10}$w=5{,}000$ & 3,900 & 72 & 0\\
+$w=2{,}000$ & 1,916 & 72 & 4\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{每 5,000 筆清理一次，最多保存的站對數減少 69.46\%，仍找回全部 72 組。}
+\source{採用課程簡化版。2026 年 11 月 30 日共模擬 $N=2{,}300{,}162$ 筆旅次。}
+\end{frame}
+
+\begin{frame}{Step 3　如何定義人流偏高？}
+\small
+改用\textbf{實際逐時人次}。取各站過去 14 天同一小時的中位數 $M_{i,t}$，平日與週末分開計算，至少要有三筆紀錄。
+\[
+ R_{i,t}=\frac{Y_{i,t}}{\max(1,M_{i,t})}
+\]
+當進站人次 $Y_{i,t}\ge 50$ 且 $R_{i,t}>1.3$，就標記為偏高。
+\begin{center}
+\begin{tabular}{crrrc}\toprule
+中山站 & 實際人次 & 歷史中位數 & 倍數 & 偏高\\\midrule
+21 時 & 5,839 & 4,848.5 & 1.20 & 否\\
+\rowcolor{dbblue!10}22 時 & 5,395 & 3,463.0 & 1.56 & 是\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{22 時的人數雖然較少，卻比平常同時段高出約 56\%。}
+\source{2025 年 7 月 11 日中山站。}
+\end{frame}
+
+\begin{frame}{Step 4　跨站人流的先後順序}
+\small
+\textbf{只看到 22 時為止的資料，如何判讀北門站 23 時的人流？}
+\pic{sequence}
+\begin{itemize}
+\item 21 時大橋頭偏高，22 時中山也偏高，符合「大橋頭 $\to$ 中山」。
+\item 北門在 22 時已經偏高，23 時仍然偏高，這是人潮持續的例子。
+\end{itemize}
+\source{2025 年 7 月 11 日。格內是基準倍數，黑格代表偏高。虛線右側只用來核對結果。}
+\end{frame}
+
+\begin{frame}{Step 4　用 PrefixSpan 的前綴延伸找序列}
+\small
+\begin{enumerate}
+\item 每個目標站取最近的八站，共有 $8\times7=56$ 個可能方向。
+\item 在同日連續三小時內，先找第一站偏高的時點，再往後找第二站。
+\item 同一方向每天最多計一次，每對保留出現天數較多的方向。
+\item 至少出現八天才入選，每個目標站最多保留六組。
+\end{enumerate}
+\begin{center}
+\begin{tabular}{lrr}\toprule
+北門站的候選序列 & 正向天數 & 反向天數\\\midrule
+\rowcolor{dbblue!10}大橋頭 $\to$ 中山 & 46 & 11\\
+大橋頭 $\to$ 西門 & 35 & 14\\
+大橋頭 $\to$ 雙連 & 34 & 10\\\bottomrule
+\end{tabular}
+\end{center}
+\source{只搜尋長度為二的序列。篩選時只看訓練期鄰站的順序，不使用目標站下一小時的人次。}
+\end{frame}
+
+\begin{frame}{Step 4　符合序列後，下一小時更常偏高嗎？}
+\small
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+近三小時的序列 & 觀測筆數 & 下一小時偏高筆數 & 偏高比例\\\midrule
+\rowcolor{dbblue!10}符合選定順序 & 12,768 & 4,011 & 31.41\%\\
+只符合反向 & 3,159 & 759 & 24.03\%\\
+兩者都沒有 & 155,881 & 6,201 & 3.98\%\\\midrule
+整體 & 171,808 & 10,971 & 6.39\%\\\bottomrule
+\end{tabular}
+\end{center}
+\[
+ \operatorname{Lift}=
+ \frac{4{,}011/12{,}768}{10{,}971/171{,}808}
+ \approx\textcolor{dbblue}{\mathbf{4.92}}
+\]
+\textbf{符合選定順序時，下一小時偏高的比例約為整體的 4.92 倍。}
+\par\medskip
+這能幫我們找出值得留意的時段。預測人次能否更準，還要比較模型。
+\source{2026 年秋季，只計入可判讀的站點時段。兩個方向都出現時歸入第一組。}
+\end{frame}
+
+\begin{frame}{Step 5　市政府站的八個地理鄰站}
+\small
+以兩站的地理距離 $d_{ij}$（公里）決定權重，距離越近，權重越大。
+\pic[.94]{neighbors}
+\[
+ w_{ij}\propto\frac{1}{0.1+d_{ij}},\qquad
+ \sum_{j\in N_i} w_{ij}=1,\qquad S_{i,t}=\sum_{j\in N_i}w_{ij}D_{j,t}.
+\]
+\source{$D_{j,t}$ 為鄰站人流相對歷史基準的對數偏差。連線表示地理鄰近，與捷運路線無關。}
+\end{frame}
+
+\begin{frame}{Step 6　用 XGBoost 預測下一小時進站人次}
+\small
+\textbf{各站共用一個模型，先預測相對於歷史基準 $b$ 的對數差，再換回人次。}
+\[
+ r_{i,t+1}=\log(1+Y_{i,t+1})-\log(1+b_{i,t+1})
+\]
+\begin{center}
+\begin{tabular}{lrl}\toprule
+資料期間 & 天數 & 用途\\\midrule
+2017 至 2023 年 & 328 & 訓練模型、篩選序列\\
+2024 年 7、8 月 & 59 & 驗證模型設定\\
+2026 年 9 至 11 月 & 91 & 歷史回測\\\bottomrule
+\end{tabular}
+\par\bigskip
+\textbf{119 站 $\times$ 1,730 個預測時點 $=$ 205,870 筆預測}
+\end{center}
+\source{日常分析排除 21 個大稻埕煙火施放日。秋季資料曾用於前期探索，仍需新月份驗證。}
+\end{frame}
+
+\begin{frame}{Step 6　不同方法的平均絕對誤差（MAE）}
+\small
+\begin{center}
+\begin{tabular}{llrr}\toprule
+方法 & 使用資訊 & 驗證期 & 秋季回測\\\midrule
+週期基準 & 上週同站同時段 & --- & 152.19\\
+歷史基準 & 同時段歷史中位數 & 92.66 & 115.88\\
+Ridge & 與 C 相同的輸入欄位 & 57.10 & 72.97\\\midrule
+A & 本站歷史與日曆 & 48.03 & 61.46\\
+B & A $+$ 全網人流 & 47.58 & 59.38\\
+\rowcolor{dbblue!10}C & B $+$ 地理鄰站 & \textbf{47.25} & \textbf{59.13}\\
+D & C $+$ 不分方向的站對 & 47.53 & 59.52\\
+E & D $+$ 先後順序 & 47.54 & 59.24\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{模型 C 的誤差最低。比起只看本站的 A，平均少錯 2.33 人次。}
+\source{MAE 單位為人次，越小越準。A 到 E 皆使用 400 棵樹、最大深度 7、學習率 0.05。\\上週資料缺漏時改用歷史基準。週期基準只在秋季回測。}
+\end{frame}
+
+\begin{frame}{Step 6　七項模型比較為什麼要用 Holm 校正？}
+\small
+七項比較各自的虛無假設都是「兩模型的期望絕對誤差相同」。
+\begin{thm}[Holm, 1979]
+若每個 $p$ 值在其虛無假設成立時都有效，即使檢定彼此相關，Holm 法仍能把整組檢定的家族錯誤率控制在 $\alpha$ 以內。
+\[
+ \mathrm{FWER}=\Pr(\text{至少錯拒一個真的虛無假設})\le\alpha.
+\]
+\end{thm}
+將 $m$ 個 $p$ 值由小排到大。若 $p_{(i)}\le\alpha/(m-i+1)$，就拒絕該項並繼續。首次超過門檻時，該項及後續項目都不拒絕。
+\par\medskip
+\textbf{取 $\alpha=0.05$。前五項通過，最大校正值為 0.01422。第六項比較 B 與 C。}
+\[
+ p_{(6)}=0.0325>\frac{0.05}{2}=0.025,\qquad
+ p^{\rm Holm}_{(6)}=\max\{0.01422,2\times0.0325\}=0.065.
+\]
+\textbf{因此，尚無足夠證據認定加入地理鄰站能顯著改善 B。}
+\source{\href{https://www.jstor.org/stable/4615733}{Holm (1979)}。本研究以七日為區塊配對重抽 49,999 次，取得近似雙尾 $p$ 值。}
+\end{frame}
+
+\begin{frame}{Step 6　哪些模型的預測誤差有顯著差異？}
+\small
+圖中以左側模型的 MAE 減去右側模型的 MAE，正值代表右側較準。
+\pic{contrasts}
+\begin{itemize}
+\item C 比 Ridge 平均少錯 13.84 人次，比 A 少錯 2.33 人次。
+\item 加入方向後，E 顯著優於 D，但沒有足夠證據顯示 E 優於 C。
+\end{itemize}
+\source{圖列七項中的五項。橫線是個別 95\% 信賴區間，實心點表示七項 Holm 校正後 $p<0.05$。\\另兩項為上週同時段及歷史基準各與 C 比較，均為 C 較準。兩圖橫軸刻度不同。}
+\end{frame}
+
+\begin{frame}{Step 6　市政府站下午六點的預測}
+\small
+\textbf{2026 年 11 月 30 日，18 至 19 時實際有 10,272 人次進站。}
+\pic[.93]{city}
+\centering
+只看本站的 A 少估 204 人次。模型 C 預測 10,241 人次，\textbf{少估 31 人次。}
+\par\medskip
+\href{https://shu-ming0808.github.io/Statistical-Practice-final/stations/daily/}
+{\beamergotobutton{119 站逐時回放}}
+\source{下圖為預測減實際，正值代表高估。同一天 17 時，模型 C 高估約 278 人次。}
+\end{frame}
+
+\begin{frame}{Step 7　預測偏差也會在空間上群聚嗎？}
+\small
+\textbf{2026 年 10 月，相鄰車站的偏差傾向同向。}
+\pic[.88]{residuals}
+\centering
+10 月的 Moran's $I=0.472$，經三個月份校正後 $p=0.003$。
+\source{取模型 C 各站月平均對數殘差，與最近五站比較。每月排列 999 次，三個月用 Bonferroni 校正。}
+\end{frame}
+
+\begin{frame}{活動案例　大稻埕煙火周邊四站}
+\small
+\textbf{六場煙火中，周邊四站分別在幾點出現人潮？}
+\pic{fireworks}
+\begin{itemize}
+\item 20 時，北門與大橋頭在六場活動中都偏高。
+\item 雙連在 20 時有兩場偏高，到了 21 時六場都偏高。
+\item 民權西路在 21 時僅兩場偏高，四站的人潮變化並不同步。
+\end{itemize}
+\source{2025、2026 年共六場煙火。格內為偏高場次，共 144 筆觀測，與日常回測分開。}
+\end{frame}
+
+\begin{frame}{結論}
+\textbf{串流資料需要全數保留嗎？}
+\begin{itemize}
+\item 整分鐘查詢時，分鐘合計省下 98.24\% 的陣列容量。
+\item 每 5,000 筆清理一次，仍找回全部 72 組熱門站對。
+\end{itemize}
+\medskip
+\textbf{跨站順序能告訴我們什麼？}
+\begin{itemize}
+\item 符合選定順序後，下一小時偏高的比例為整體的 4.92 倍。
+\item 適合標記值得留意的時段，還無法證明能改善模型 C。
+\end{itemize}
+\medskip
+\textbf{下一小時的人次怎麼預測？}
+\begin{itemize}
+\item 這次回測以本站、全網與鄰站合併的 C 最準，MAE 為 59.13 人次。
+\item 相較只看本站的 A，平均少錯 2.33 人次，校正後 $p=0.01422$。
+\end{itemize}
+\end{frame}
+\end{document}
