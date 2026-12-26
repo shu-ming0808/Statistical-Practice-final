@@ -12,3 +12,7 @@ tmp/
 *.toc
 *.xdv
 *.synctex.gz
+
+# Private local Kai font and personal Overleaf bundles
+/report/daily/kaiu.ttf
+/output/overleaf/114225015_MRT_A4_Kai_Overleaf.zip

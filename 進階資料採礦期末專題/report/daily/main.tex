@@ -1,0 +1,406 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{fontspec,xeCJK}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}
+\IfFileExists{./kaiu.ttf}
+  {\def\kaipath{./}}
+  {\def\kaipath{C:/Windows/Fonts/}}
+\setCJKmainfont[Path=\kaipath,AutoFakeBold=2,AutoFakeSlant=.15]{kaiu.ttf}
+\setCJKsansfont[Path=\kaipath,AutoFakeBold=2]{kaiu.ttf}
+\setCJKmonofont[Path=\kaipath,AutoFakeBold=2]{kaiu.ttf}
+\usepackage{amsmath,amssymb,booktabs,tabularx,graphicx,float,caption}
+\usepackage{setspace,fancyhdr,titlesec,enumitem,indentfirst}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={臺北捷運跨站人流序列探勘與下一小時進站人次預測},pdfauthor={張書鳴}}
+\graphicspath{{picture/}}
+\setstretch{1.22}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{.19em}
+\setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{7pt}
+\setlength{\intextsep}{6pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.20}
+\renewcommand{\tablename}{表}
+\renewcommand{\figurename}{圖}
+\renewcommand{\refname}{參考文獻}
+\captionsetup{labelsep=quad,font=small,skip=5pt}
+\titleformat{\section}{\large\bfseries}{\thesection}{.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{.85em}{.4em}
+\titlespacing*{\subsection}{0pt}{.62em}{.23em}
+\setlist{leftmargin=2em,topsep=2pt,itemsep=2pt,parsep=0pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 進階資料採礦期末專題}
+\fancyhead[R]{\small 臺北捷運跨站序列與人流預測}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\pic}[3]{\begin{figure}[H]\centering
+  \includegraphics[width=#1\linewidth]{mrt-#2.pdf}\caption{#3}\end{figure}}
+\newcommand{\tn}[1]{\par\noindent{\small #1\par}}
+\newcommand{\MAE}{\operatorname{MAE}}
+\newcommand{\Ridge}{\textnormal{Ridge}}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\thispagestyle{first}
+\begin{center}
+{\fontsize{18}{24}\selectfont\bfseries 臺北捷運跨站人流序列探勘與下一小時進站人次預測\par}
+\vspace{3pt}
+{\large 從逐筆資料摘要到全站預測的配對比較\par}
+\vspace{3pt}
+張書鳴\quad 114225015\quad 進階資料採礦期末專題
+\end{center}
+\begin{center}\textbf{摘\quad 要}\end{center}
+捷運站的人潮有明顯的上下班尖峰。若附近幾站陸續比平常擁擠，知道出現人潮的順序，能否把下一小時的進站人次估得更準？本研究先以模擬逐筆資料比較串流摘要，再以真實逐時資料探勘兩站先後偏高的序列。2026 年秋季共回測 119 站、91 天、205,870 筆預測。結合本站、全網和附近八站的 XGBoost，平均絕對誤差為 59.13 人次，較使用相同輸入欄位的 Ridge 迴歸減少 13.84 人次。以七日為區塊重抽，七項比較經 Holm 校正後，兩者的差異仍達顯著水準（$p=0.00014$）。符合常見序列時，下一小時人流偏高的比例為 31.41\%，全體為 6.39\%。然而，加入站對和方向後的誤差為 59.24 人次。序列有助於辨認值得留意的時段，目前沒有證據顯示它還能改善最佳模型的人次預測。
+
+\noindent\textbf{關鍵詞}\quad 資料串流、序列探勘、捷運人流、區塊重抽、空間自相關
+
+\section{研究動機與問題}
+2026 年 11 月 30 日星期一，市政府站從下午五點到六點共有 6,276 人次進站。若直接沿用這個數字預測六點到七點，就會低估 3,996 人次。若查過去相同時段的平日中位數，卻會得到 10,460.5 人次。兩種做法相差四千多人次，關鍵在於下班尖峰正在形成。
+
+站務人員還可能知道國父紀念館、永春及台北 101／世貿等站剛才的進站量。這些資訊有兩種用法。其一是估計附近的人流比平常多了多少，其二是觀察哪些站先後出現人潮。前者保留幅度，後者保留順序。本研究將兩種資訊分開加入模型，檢查各自的貢獻。
+
+\begin{enumerate}
+\item 若只需每分鐘更新一次近一小時進站量，能否減少儲存需求，仍維持精確計數？
+\item 附近兩站先後偏高時，目標站下一小時偏高的比例會如何改變？
+\item 在相同的站點與時段下，使用跨站資訊能少錯幾人次？差距是否超過逐日波動？
+\end{enumerate}
+
+研究以日常全站預測為主。大稻埕煙火另取周邊四站檢視，保留活動日與平常日的差別。
+
+\clearpage
+\section{資料來源與分析流程}
+\subsection{如何構成一筆預測}
+臺北捷運的分時進出量記錄日期、小時、進站、出站和人次\cite{od}。令 $x_{ij,t}$ 為時段 $t$ 從站點 $i$ 前往站點 $j$ 的旅次數。加總所有目的站，就得到本站該時段的進站總量
+\[
+Y_{i,t}=\sum_j x_{ij,t},\qquad
+\widehat Y_{i,t+1}=f(\mathcal F_t).
+\]
+其中 $\mathcal F_t$ 包含截至時段 $t$ 結束時可取得的歷史觀測和日曆資料。例如「17 時」指 17:00 至 18:00，等該時段結束，才預測 18:00 至 19:00。這是下一個小時的總量預測，沒有提前一小時得知尖峰發生的確切分鐘。
+
+板橋的兩個起站代碼先合併為同一實體站。只在同一天有連續兩個小時的觀測時建立樣本，遇到停駛或資料中斷就不接續。研究保留各站可用的時段，不限於尖峰。資料按月發布，網站呈現的是歷史回放。
+
+\subsection{時間分割與資料可得性}
+依統計實務專案的活動紀錄，從訓練、歷史基準及序列篩選中排除 21 個實際施放日。「日常」仍可能包含其他展演、連假與特殊營運情況。
+
+\begin{table}[H]\centering\small
+\caption{全站模型的資料分割。天數只計有觀測且符合分析條件的日期。}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+用途 & 觀測期間 & 天數 & 站數 & 站點時段數\\\midrule
+訓練及序列搜尋 & 2017 至 2023 年部分月份 & 328 & 118 & 706,388\\
+模型驗證 & 2024 年 7、8 月 & 59 & 118 & 132,278\\
+歷史回測 & 2026 年 9 至 11 月 & 91 & 119 & 205,870\\
+\bottomrule
+\end{tabular*}
+\end{table}
+廣慈／奉天宮在訓練期沒有觀測，回測時可使用歷史人流和各站共用的模型。秋季共有 1,730 個預測時點，每個時點 119 站。2025、2026 年夏季未列入參數擬合，過去的非施放日仍可用於計算後續歷史特徵。
+
+\subsection{逐筆處理與逐時預測}
+\pic{.96}{process}{兩條分析流程。模擬旅次只用來測試串流，預測和統計檢定均使用實際逐時資料。}
+秋季資料曾用於前期探索。這次把不同模型放回同一批觀測比較，結果可說明這批回測的表現，還需要新的月份驗證。
+
+\clearpage
+\section{逐筆進站模擬與資料串流}
+\subsection{把每小時起迄站人次展開為逐筆事件}
+若一個起迄站組合在時段 $h$ 有 $N$ 趟旅次，保留其起站、迄站與旅次數。令 $t_h$ 為整點，給每一趟旅次獨立抽取一個毫秒偏移量，形成模擬時間 $T_k$。
+\[
+ U_k\overset{\mathrm{i.i.d.}}{\sim}\operatorname{Uniform}\{0,\ldots,3{,}599{,}999\},
+ \qquad T_k=t_h+U_k\,\mathrm{ms},\quad k=1,\ldots,N.
+\]
+以 11 月 30 日北門往西門為例，17 時有 92 趟。第一筆偏移 126,228 毫秒，對應 17:02:06.228。所有站對合併後依時間排序，同一毫秒的紀錄隨機排序。以日期和 114225015 設定亂數種子。
+
+\pic{.91}{ticks}{北門往西門的模擬進站時間。每條直線代表一趟旅次，長條合計仍為 92 趟。}
+全季 197,539,933 筆模擬旅次重新加總後，與原始 25,008,960 個日期、時段及起迄站組合逐格相符。這只能確認總量，圖中半點前的小高峰來自抽樣，不能當作現場觀測。
+
+\subsection{滑動視窗的容量與誤差}
+11 月 30 日共有 2,300,162 筆模擬旅次。每收到一筆就更新該站近 60 分鐘的人次，逐筆和獨立的二分搜尋結果核對。另在 1,142 個完整視窗的整分鐘邊界查詢 119 站，得到 135,898 個答案。
+
+\begin{table}[H]\centering\small
+\caption{三種視窗的數值陣列容量峰值與計數誤差。}
+\begin{tabular*}{.89\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+保存方式 & 容量（bytes） & 平均絕對誤差（人次）\\\midrule
+完整保留時間與站碼 & 1,647,050 & 0.00\\
+每分鐘合計 & 29,036 & 0.00\\
+1、5、15 分鐘分層合計 & 10,472 & 4.07\\\bottomrule
+\end{tabular*}\end{table}
+分鐘法保存 60 格和一個合計值，共 $119\times61\times4=29{,}036$ bytes。整分鐘邊界剛好切在兩格之間，因此答案與逐筆法一致，容量減少 98.24\%。若查詢終點改為 17:02:06，最早與最後一格可能只需部分資料，這時不再保證精確。
+
+\clearpage
+\subsection{用 Lossy Counting 找熱門起迄站對}
+另一個問題是找出占全天旅次至少 0.1\% 的起迄站組合。以示範日的總量 $N=2{,}300{,}162$ 計算，精確門檻是 2,301 趟，當天共有 72 組達標。
+
+依課程簡化版 Lossy Counting，每來一趟就將該站對的計數加一。每處理 $w$ 筆，將所有正計數減一、移除歸零項目。對任一組合，若真實次數為 $f$，保留的次數為 $\tilde f$，則
+\[
+0\le f-\tilde f\le\lfloor N/w\rfloor .
+\]
+每次清理對同一組合最多扣一筆，總共只清理 $\lfloor N/w\rfloor$ 次。因此將報出門檻放寬至 $(0.001-1/w)N$，可以保留達標站對，但也可能把略低於門檻的組合報出。
+
+\begin{table}[H]\centering\small
+\caption{熱門站對的辨識結果。最大保存量計算同時存在的站對數。}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+計數方式 & 最大保存量 & 找回組數 & 多報組數 & 精確率\\\midrule
+精確計數 & 12,769 & 72 & 0 & 100.00\%\\
+每 5,000 筆清理 & 3,900 & 72 & 0 & 100.00\%\\
+每 2,000 筆清理 & 1,916 & 72 & 4 & 94.74\%\\\bottomrule
+\end{tabular*}\end{table}
+
+本日每 5,000 筆清理一次，最多保存的站對數減少 69.46\%。改成每 2,000 筆清理，保留的組合更少，但多報四組。這裡衡量的是站對數，不能直接換算成程式記憶體或執行時間的改善比例。
+
+\section{從逐時人次找出跨站序列}
+\subsection{依各站自己的基準定義偏高事件}
+從這一節起只使用真實逐時人次。前一節的站對描述一趟旅次的起點與終點，以下的站對描述兩個車站分別何時出現人潮，無法追蹤同一批旅客。
+
+對每站每個小時，先取過去 14 天相同小時、同為平日或同為週末的進站人次中位數 $M_{i,t}$。至少有三筆歷史觀測才定義事件指標
+\[
+ H_{i,t}=\mathbf{1}\{Y_{i,t}\geq 50\}
+ \,\mathbf{1}\{Y_{i,t}>1.3\max(M_{i,t},1)\}.
+\]
+例如 2025 年 7 月 11 日中山站 21 時有 5,839 人次，約為平常的 1.20 倍。22 時降到 5,395 人次，卻是平常 3,463 人次的 1.56 倍。兩個時段中，只有 22 時符合偏高條件。
+
+\begin{table}[H]\centering\small
+\caption{同一站的人次與相對水準。晚間常態人流下降得比當天更快。}
+\begin{tabular*}{.90\linewidth}{@{\extracolsep{\fill}}crrrc@{}}
+\toprule
+中山站 & 實際人次 & 歷史中位數 & 基準倍數 & 偏高事件\\\midrule
+21 時 & 5,839 & 4,848.5 & 1.204 & 否\\
+22 時 & 5,395 & 3,463.0 & 1.558 & 是\\\bottomrule
+\end{tabular*}\end{table}
+1.3 倍和 50 人次都是操作門檻，並非顯著水準。偏高可以來自日常波動，也可能與大型活動有關，無法直接解讀成設備故障或突發事件。
+
+\clearpage
+\subsection{以有限長度的前綴延伸找出常見順序}
+借用 PrefixSpan 的前綴延伸概念\cite{prefix}，將搜尋限於兩個車站。對每個目標站取距離最近的八站，共有 $\binom{8}{2}=28$ 組站對、56 個可能方向。在同日連續三小時中，找到第一站偏高後，只在更晚的小時搜尋第二站。兩站同時偏高只能構成集合，無法單靠這一格判斷順序。
+
+\pic{.96}{sequence}{2025 年 7 月 11 日。格內是當時人次相對基準的倍數，黑格代表偏高。虛線右方為目標時段。}
+
+圖中大橋頭於 21 時偏高，中山到 22 時也偏高，因此符合「大橋頭 $\to$ 中山」。北門 22 時已偏高，23 時仍偏高。這筆紀錄能說明人潮持續，無法當成首次湧入的提前預警。
+
+同一方向每天最多貢獻一次支持。兩個方向中，保留訓練期支持天數較多的一個，至少須有八天，每個目標站最多六組。北門的「大橋頭 $\to$ 中山」有 46 天，反向有 11 天。「大橋頭 $\to$ 西門」為 35 天，反向有 14 天。篩選只看兩站的先後，不使用目標站下一小時的實際值。
+
+\subsection{在秋季資料檢查序列與人潮的關係}
+只取至少一組站對可判讀、且目標站下一小時有足夠歷史背景的觀測。若兩個方向同時出現，歸入第一組。這裡每筆為一個站點時段，與上段按天計算的支持次數不同。
+
+\begin{table}[H]\centering\small
+\caption{跨站順序與下一小時人流偏高的關係。}
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+最近三小時 & 可判讀筆數 & 下一小時偏高 & 組內偏高比例\\\midrule
+符合任一選定方向 & 12,768 & 4,011 & \textbf{31.41\%}\\
+只符合反向 & 3,159 & 759 & 24.03\%\\
+兩者都沒有 & 155,881 & 6,201 & 3.98\%\\\midrule
+全體 & 171,808 & 10,971 & 6.39\%\\\bottomrule
+\end{tabular*}\end{table}
+
+若 $X$ 表示符合任一選定方向，$Y$ 表示目標站下一小時偏高，則提升度為
+\[
+\operatorname{Lift}(X\Rightarrow Y)=
+\frac{P(Y\mid X)}{P(Y)}
+\approx \frac{4{,}011/12{,}768}{10{,}971/171{,}808}\approx 4.92.
+\]
+若每次命中都發出警報，仍有 8,757 次沒有偏高，約占 68.59\%。這個比例說明序列適合協助篩選時段，不能用 4.92 倍解讀人次預測的改善幅度。
+
+\clearpage
+\section{空間資訊與預測模型}
+\subsection{全網變化與地理鄰站}
+以各站出入口的平均經緯度代表站點位置\cite{entrance}。令 $d_{ij}$ 為兩站的球面距離，單位為公里。以本站以外最近的八站組成 $N_i$，距離較近者給予較高權重。若 $D_{j,t}$ 為站點 $j$ 的人流偏差，則
+\[
+ w_{ij}=\frac{1/(0.1+d_{ij})}{\sum_{k\in N_i}1/(0.1+d_{ik})},
+ \qquad S_{i,t}=\sum_{j\in N_i}w_{ij}D_{j,t}.
+\]
+偏差為實際量與基準量各加一後的對數差，限制在 $[-2,2]$。若部分站缺值，就以可用站重新正規化。全網特徵取其他站偏差的平均，另把鄰站偏差的正負部分分開彙整。
+
+\pic{.88}{neighbors}{市政府站的地理鄰站與權重。左圖的連線表示地理鄰近，並不代表行車路線。}
+
+\subsection{如何讓模型使用相同的資訊}
+預測基準 $b_{i,t+1}$ 優先採用前 14 天同類日期、同時段的中位數。未滿三筆時用最近六筆可用同類資料的中位數，若仍缺值就沿用本站當前人次。學習目標為
+\[
+r_{i,t+1}=\log(1+Y_{i,t+1})-\log(1+b_{i,t+1}),\qquad
+\widehat Y_{i,t+1}=\max\{0,(1+b_{i,t+1})\exp(\widehat r_{i,t+1})-1\}.
+\]
+每一種設定由各站共用一個 XGBoost 模型\cite{xgb}。五種設定皆固定 400 棵樹、最大深度 7、學習率 0.05，以平方損失擬合對數差，最後換回人次比較。
+
+\begin{table}[H]\centering\small
+\caption{每一列保留前一列的欄位，只增加指定的資訊。}
+\begin{tabularx}{.96\linewidth}{@{}clX@{}}
+\toprule
+模型 & 加入資訊 & 內容\\\midrule
+A & 本站 & 最近三小時、前 1／7／14 天同時段、基準和日曆欄位。\\
+B & 全網 & 其他站最近三小時的平均人流偏差。\\
+C & 地理鄰站 & 最近八站的距離加權偏差、正負變化與可用站數。\\
+D & 站對 & 選定兩站在不同小時先後偏高，兩個方向都算。\\
+E & 選定方向 & 再標記該次先後順序是否符合訓練期保留的方向。\\
+\bottomrule
+\end{tabularx}\end{table}
+
+\clearpage
+\section{基準方法與全站預測結果}
+\subsection{簡單規則與同欄位的線性模型}
+週期基準沿用上週同站同時段的人次\cite{fpp}。秋季有 223 筆缺少這一筆歷史值，改用上一節的歷史基準。另在有完整前週資料的 205,647 筆上單獨比較，週期法與 C 的平均絕對誤差分別為 152.24 和 59.11 人次。
+
+為了檢查差距是否只來自輸入資料多寡，另以 C 的同一組原始欄位擬合 Ridge。人次欄位先加一取對數，日曆欄位做類別編碼，缺值以訓練中位數補足並加上缺值指標。標準化參數只由訓練期估計。令 $z_k$ 為轉換後的欄位，$r_k$ 為上一節的對數差，則
+\[
+(\hat\beta_0,\hat\beta)=
+\arg\min_{\beta_0,\beta}\left\{\sum_{k\in\mathrm{train}}
+(r_k-\beta_0-z_k^\top\beta)^2+\lambda\|\beta\|_2^2\right\}.
+\]
+在 $0.1,10,10^3,10^4,10^5,10^6$ 六個候選值中，2024 年驗證誤差最低的是 $\lambda=10^5$。此處損失採總和，若軟體採平均損失，懲罰係數須按訓練筆數換算。
+
+\subsection{同一批站點時段的比較}
+\begin{table}[H]\centering\small
+\caption{秋季共 205,870 筆。平均絕對誤差（MAE）與均方根誤差（RMSE）均以人次表示。}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+預測方法 & 夏季驗證 MAE & 秋季 MAE & 秋季 RMSE\\\midrule
+上週同時段，缺值退回基準 & --- & 152.19 & 480.18\\
+歷史基準 & 92.66 & 115.88 & 357.66\\
+Ridge（與 C 同欄位） & 57.10 & 72.97 & 217.25\\
+A\quad 本站 & 48.03 & 61.46 & 172.82\\
+B\quad 加全網 & 47.58 & 59.38 & 167.25\\
+\textbf{C\quad 再加地理鄰站} & \textbf{47.25} & \textbf{59.13} & \textbf{166.41}\\
+D\quad 再加站對 & 47.53 & 59.52 & 167.49\\
+E\quad 再加方向 & 47.54 & 59.24 & 167.17\\\bottomrule
+\end{tabular*}\end{table}
+\tn{週期基準只在秋季加做。驗證期為 2024 年 7、8 月，回測期為 2026 年 9 至 11 月。}
+
+\pic{.74}{city}{11 月 30 日市政府站 6 至 23 時。下圖的正值代表高估，負值代表低估。}
+市政府站 18 時實際有 10,272 人次。A 少估 204 人次，C 少估 31 人次。不過 C 在 17 時又高估約 278 人次，單一尖峰無法代表全季表現。
+
+\clearpage
+\section{預測誤差的配對檢定}
+\subsection{為何不能把二十萬筆預測當成獨立樣本？}
+同一天下雨或遇到大型活動，許多站的人流可能同時改變。相鄰小時也會共用部分歷史資料。直接對所有站點時段做獨立樣本檢定，容易低估誤差差異的不確定性。本研究採用預測準確度比較中的損失差概念\cite{dm}。先對齊同一日期、同一車站、同一小時，再保留時間相依性進行重抽。
+
+令 $R$ 為比較基準，$M$ 為待評估模型。第 $d$ 天第 $k$ 筆的實際值為 $y_{dk}$，正的損失差代表 $M$ 較準。設當天共有 $n_d$ 筆，則
+\[
+ \ell_{dk}=|y_{dk}-\hat y^{R}_{dk}|-|y_{dk}-\hat y^{M}_{dk}|,\qquad
+ L_d=\sum_{k=1}^{n_d}\ell_{dk},\qquad
+ \widehat\Delta=\frac{\sum_{d=1}^{91} L_d}{\sum_{d=1}^{91} n_d}.
+\]
+例如市政府站 18 時，若以 A 為基準、C 為待評估模型，該筆約為 $204-31=173$。全季則取所有損失差的平均。10 月 31 日比其他日期多一個有效時段，故每次抽樣都用實際抽到的總筆數作分母。
+
+\subsection{虛無假設與七日循環區塊重抽}
+關心的是同類時期兩組預測的期望絕對誤差差異 $\Delta$。既有回測已看過誤差方向，統一採用雙尾檢定，不依觀察結果更換比較方向。
+\[
+ H_0:\Delta=0,\qquad H_1:\Delta\ne0.
+\]
+\begin{enumerate}
+\item 以一天為單位，保留當日全部車站、全部時段以及所有模型的配對結果。
+\item 等機率抽出日期作為起點，取連續七天。超過第 91 天時從第一天接續。重複抽取 13 段形成 91 天，重新計算 $\widehat\Delta^{*}$。
+\item 共重抽 $B=49{,}999$ 次。以抽樣分布的第 2.5 與 97.5 百分位數形成個別 95\% 區間，雙尾近似 $p$ 值則用中心化後的差計算\cite{cbb}。
+\end{enumerate}
+\[
+p=\frac{1+\sum_{b=1}^{B}\mathbf{1}
+  \{|\widehat\Delta_b^*-\widehat\Delta|\geq |\widehat\Delta|\}}{B+1}.
+\]
+\subsection{同時比較七組預測}
+將七個 $p$ 值由小到大排列。第 $j$ 個 Holm 校正值為
+$\min\{1,\max_{k\le j}(8-k)p_{(k)}\}$，以 0.05 為判定門檻\cite{holm}。校正涵蓋本次七項比較，無法消除前期看過秋季資料所產生的選擇偏差。
+
+\begin{table}[H]\centering\small
+\caption{七項對照分別能回答的問題。比較方向一律以左方減去右方的 MAE。}
+\begin{tabularx}{.97\linewidth}{@{}lX@{}}
+\toprule
+對照 & 能回答的問題\\\midrule
+上週同時段、歷史基準各對 C & 學習模型優於直接沿用歷史人次嗎？\\
+Ridge 對 C & 使用同樣資訊，樹模型和線性修正的差距多大？\\
+A 對 C、B 對 C & 全網連同鄰站的效果，與多加鄰站的效果各有多大？\\
+D 對 E、C 對 E & 給定站對後知道方向有用嗎？整套序列資訊能否改善 C？\\
+\bottomrule
+\end{tabularx}\end{table}
+
+\clearpage
+\section{檢定結果與穩健性}
+\subsection{整體模型與個別特徵的貢獻}
+\begin{table}[H]\centering\small
+\caption{基準 MAE 減去待評估模型 MAE。差值及區間以人次表示，星號表示 Holm 校正後 $p<0.05$。}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrll@{}}
+\toprule
+比較 & 差值 & 個別 95\% 區間 & 原始 $p$ & Holm $p$ & 判定\\\midrule
+上週同時段 $-$ C & 93.059 & $[49.691,\ 143.612]$ & 0.00032 & 0.00192 & C 較準$^*$\\
+歷史基準 $-$ C & 56.750 & $[33.817,\ 89.472]$ & 0.00082 & 0.00360 & C 較準$^*$\\
+Ridge $-$ C & 13.836 & $[10.209,\ 18.361]$ & 0.00002 & 0.00014 & C 較準$^*$\\
+A $-$ C & 2.326 & $[1.092,\ 3.999]$ & 0.00474 & 0.01422 & C 較準$^*$\\
+B $-$ C & 0.248 & $[0.019,\ 0.473]$ & 0.03250 & 0.06500 & 未達顯著\\
+D $-$ E & 0.279 & $[0.120,\ 0.449]$ & 0.00072 & 0.00360 & E 較準$^*$\\
+C $-$ E & $-0.110$ & $[-0.252,\ 0.030]$ & 0.12796 & 0.12796 & 未達顯著\\\bottomrule
+\end{tabular*}\end{table}
+\pic{.96}{contrasts}{橫線為個別 95\% 區間。實心點通過七項 Holm 校正，左右刻度不同。}
+
+\textbf{模型 C 與基準。}使用同一組原始資訊，C 比 Ridge 的 MAE 低 18.96\%。與只看本站的 A 相比，C 的誤差少 3.79\%。這兩項在本次比較均達顯著水準。
+
+\textbf{地理鄰站。}B 已有全網資訊。C 比 B 平均少錯 0.248 人次，未校正的區間剛好排除零，但經七項校正後 $p=0.065$。個別區間與校正檢定的涵蓋範圍不同，不能因此宣稱地理鄰站單獨帶來顯著改善。
+
+\textbf{序列方向。}D 和 E 都使用同一批站對，加入方向後平均少錯 0.279 人次。但完整序列模型 E 和 C 相比，點估計反而多錯 0.110 人次。無法判定 E 優於 C，也無法據此認定兩者等效。
+
+\subsection{改變時間相依性的處理方式}
+將區塊改成 14 天，或以落後七天的 Bartlett 權重估計長期變異數並採常態近似\cite{nw}，七項校正後的判定皆相同。以 B 和 C 為例，兩個校正 $p$ 值分別為 0.1314 和 0.0612。另逐次移除一個完整七日區塊，C 比 Ridge 少錯 11.95 至 14.47 人次，改善並未集中於單一星期。
+
+\clearpage
+\section{空間診斷與大型活動案例}
+\subsection{哪些車站受益？模型還漏掉哪些地區差異？}
+由 B 加入近鄰資訊成為 C 後，119 站中有 85 站的 MAE 下降，34 站上升。台北車站平均少錯 3.72 人次，西門卻多錯 1.34 人次。站數能呈現改善的廣度，各站受到的共同影響則值得另行檢查。
+
+模型 C 的殘差定義為實際人次加一的對數減去預測人次加一的對數。先算各站的月平均，再依該月全網站點的平均與標準差轉為 $z_i$。令 $W$ 為五個最近鄰站的等權矩陣，每列加總為一，全域 Moran's $I$ 可寫成\cite{moran}
+\[
+  I=\frac{\sum_i z_i\sum_j w_{ij}z_j}{\sum_i z_i^2}.
+\]
+\pic{.84}{residuals}{10 月相對預測偏差。左圖符號代表本站偏差相對全網的位置，右圖各點對應一站。}
+
+每月隨機重排站點 999 次，對三個月份的雙尾檢定做 Bonferroni 校正。9、10、11 月的 $I$ 分別為 0.244、0.472、0.243，校正 $p$ 均為 0.003。這表示相鄰站的相對偏差傾向同向。殘差存在群聚，並不能保證加入任何一個鄰站特徵就能降低預測誤差。
+
+\subsection{大稻埕煙火期間的四站比較}
+另以 2025、2026 年夏季六個施放日、四站和六個時段共 144 筆作描述。基準只使用活動前的非施放日。每格數字代表六場之中該站該時段偏高的場次。
+\pic{.78}{fireworks}{大稻埕周邊四站。顏色越深，代表在該時段超過平常水準的場次越多。}
+20 時北門和大橋頭六場都偏高。雙連在 20 時只有兩場，21 時增加到六場，民權西路在 21 時則只有兩場。這些場次反映活動周邊的時間差異，無法據此判定人潮由哪一站移往哪一站。
+
+\clearpage
+\section{結論與限制}
+\subsection{依使用目的選擇方法}
+若要估計下一小時各站的進站總量，本次以模型 C 作為回放預設。相較於同樣使用歷史基準修正的 Ridge，模型 C 在 13 個連續七日區塊都得到較低的 MAE。若要了解這個差距從何而來，同樣是 XGBoost 的 A 和 B 更有幫助。從 A 到 B 少錯約 2.08 人次，從 B 到 C 則再少錯約 0.25 人次。大部分改善發生在加入全網資訊時。
+
+若要挑出值得留意的時段，序列提供另一種資訊。當兩站按常見順序先後偏高，目標站下一小時偏高的比例約為三成。未來若要做首次預警，應將「本站已經偏高」和「本站尚未偏高」分開，再檢查首次出現人潮的召回率與誤報率。
+
+對只在整分鐘查詢的系統，每分鐘合計能保留本次所有查詢的正確答案。要改做分鐘級預測，仍需要實際的分鐘觀測，不能用隨機抽出的時間來驗證分鐘級前兆。
+
+\subsection{結果適用範圍}
+配對比較保留同一日各站的相關性，仍假定每日損失差在這段期間大致穩定，且長期相依性會隨時間減弱。91 天相當於 13 個七日區塊，能支撐的時間變化有限。區塊重抽固定了已訓練模型，也沒有重新選取超參數。這些結果只描述本次模型及歷史期間，尚無法保證換季、重新訓練或活動日仍有相同改善。
+
+\noindent\textbf{重現與查閱}\quad
+\href{https://shu-ming0808.github.io/Statistical-Practice-final/stations/daily/}{\underline{119 站逐時回放}}\quad
+\href{https://github.com/shu-ming0808/Statistical-Practice-final}{\underline{分析程式、每日損失與檢定表}}。
+回放頁的模型選單可在同一日期與車站切換 A 至 E。
+
+\begingroup
+\small
+\setstretch{1.04}
+\setlength{\bibsep}{2.5pt}
+\begin{thebibliography}{10}
+\bibitem{od} 臺北大眾捷運股份有限公司。
+\href{https://data.taipei/dataset/detail?id=63f31c7e-7fc3-418b-bd82-b95158755b4d}{\underline{臺北捷運各站分時進出量統計}}。臺北市資料大平臺。
+\bibitem{entrance} 臺北大眾捷運股份有限公司。
+\href{https://data.gov.tw/dataset/128428}{\underline{臺北捷運車站出入口座標}}。政府資料開放平臺。
+\bibitem{prefix} Pei, J. et al. (2001). \href{https://ieeexplore.ieee.org/document/914830}{PrefixSpan: Mining sequential patterns efficiently by prefix-projected pattern growth}. \emph{ICDE}, 215--224.
+\bibitem{xgb} Chen, T. \& Guestrin, C. (2016). \href{https://arxiv.org/abs/1603.02754}{XGBoost: A scalable tree boosting system}. \emph{KDD}, 785--794.
+\bibitem{fpp} Hyndman, R. J. \& Athanasopoulos, G. (2021). \href{https://otexts.com/fpp3/simple-methods.html}{\emph{Forecasting: Principles and Practice}}, 3rd ed., Ch.~5.
+\bibitem{dm} Diebold, F. X. \& Mariano, R. S. (1995). \href{https://www.nber.org/papers/t0169}{Comparing predictive accuracy}. \emph{Journal of Business \& Economic Statistics}, 13(3), 253--263.
+\bibitem{cbb} \href{https://bashtage.github.io/arch/devel/bootstrap/timeseries-bootstraps.html}{\emph{arch} documentation. Time-series bootstraps}. Circular block resampling with end-to-start wraparound.
+\bibitem{holm} Holm, S. (1979). \href{https://www.jstor.org/stable/4615733}{A simple sequentially rejective multiple test procedure}. \emph{Scandinavian Journal of Statistics}, 6, 65--70.
+\bibitem{nw} Newey, W. K. \& West, K. D. (1987). \href{https://www.nber.org/papers/t0055}{A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix}. \emph{Econometrica}, 55, 703--708.
+\bibitem{moran} Moran, P. A. P. (1950). \href{https://pubmed.ncbi.nlm.nih.gov/15420245/}{Notes on continuous stochastic phenomena}. \emph{Biometrika}, 37, 17--23.
+\end{thebibliography}
+\endgroup
+\end{document}

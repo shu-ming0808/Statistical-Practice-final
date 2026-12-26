@@ -4,7 +4,9 @@
 
 *點圖開啟回放。2026 年 11 月 30 日，市政府站在 17–18 時有 6,276 人次進站。模型 C 預測下一小時有 10,241 人次，實際為 10,272 人次，少估 31 人次。*
 
-[119 站互動地圖](https://shu-ming0808.github.io/Statistical-Practice-final/stations/daily/) · [12 分鐘簡報](beamer/main.pdf) · [逐頁講稿](output/pdf/114225015_MRT_講稿_三頁一張.pdf) · [Overleaf 專案](output/overleaf/114225015_MRT_Overleaf.zip) · [分析結果](results/daily/) · [分批版本](#課堂版分批紀錄)
+[119 站互動地圖](https://shu-ming0808.github.io/Statistical-Practice-final/stations/daily/) · [12 分鐘簡報](beamer/main.pdf) · [逐頁講稿](output/pdf/114225015_MRT_講稿_三頁一張.pdf) · [簡報 Overleaf 專案](output/overleaf/114225015_MRT_Overleaf.zip) · [分析結果](results/daily/) · [分批版本](#課堂版分批紀錄)
+
+[A4 研究報告](output/pdf/114225015_MRT_A4.pdf) · [XeLaTeX 原稿](report/daily/main.tex) · [七項配對檢定](results/benchmark/) · [簡報插圖與頁碼](report/daily/README.txt)
 
 ## 研究問題與資料
 
@@ -146,6 +148,10 @@ $$
 **C 在兩期的 MAE 都最低。** 秋季從 A 加入全網後，平均少錯 2.08 人次。從 B 加入鄰站後再少錯 0.25 人次。加入順序的 E 比 D 少錯 0.28 人次，卻比 C 多錯 0.11 人次。因此目前地圖預設使用 C，同一站、同一小時也可切換其餘四種模型。
 
 以市政府站為例，11 月 30 日 18 時，A 估計 10,068 人次，少估 204 人次。C 只少估 31 人次。這一小時的改善幅度遠大於全季平均。[逐站案例](results/daily/example_18.csv) · [完整誤差表](results/daily/scores.csv) · [按週重抽的配對比較](results/daily/comparison.csv)
+
+### 基準比較與檢定
+
+採用和 C 相同的原始輸入欄位，Ridge 的 MAE 為 72.97，C 為 59.13。以七日區塊配對重抽，再對七項比較做 Holm 校正，C 相較 Ridge 平均少錯 13.84 人次（校正 p = 0.00014）。C 相較只用本站的 A 也有改善（校正 p = 0.01422）。只看從 B 加入地理鄰站的邊際差距，校正 p = 0.065，仍缺乏足夠證據。詳見[檢定與穩健性](results/benchmark/)及 [A4 報告第 8–9 頁](output/pdf/114225015_MRT_A4.pdf)。
 
 ## 哪些站受益？誤差還有空間群聚嗎？
 
