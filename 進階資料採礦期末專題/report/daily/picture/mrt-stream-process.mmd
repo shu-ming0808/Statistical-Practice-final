@@ -1,0 +1,13 @@
+flowchart LR
+    A["逐時 OD"] --> B["模擬逐筆進站"]
+    B --> C["清理站對表<br/>補回扣減人次"]
+    C --> D["固定模型 C<br/>比較補回前後"]
+    A --> E["實際進站人次"]
+    E --> F["鄰站人流<br/>跨站先後順序"]
+    F --> G["比較模型<br/>A 至 E"]
+    D --> H["下一小時<br/>預測誤差"]
+    G --> H
+    classDef default fill:#ffffff,stroke:#1f2333,color:#111111,stroke-width:1.3px
+    classDef result fill:#efeffa,stroke:#3333aa,color:#161650,stroke-width:1.5px
+    class H result
+    linkStyle default stroke:#343448,stroke-width:1.55px

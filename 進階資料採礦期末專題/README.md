@@ -4,6 +4,8 @@
 
 *點圖開啟回放。2026 年 11 月 30 日，市政府站在 17–18 時有 6,276 人次進站。模型 C 預測下一小時有 10,241 人次，實際為 10,272 人次，少估 31 人次。*
 
+**串流與預測整合版**　[21 頁簡報](output/pdf/114225015_MRT_Lossy_Beamer.pdf) · [逐頁講稿（7 張 A4）](output/pdf/114225015_MRT_Lossy_講稿.pdf) · [Beamer 原稿](report/daily/stream_beamer.tex) · [Overleaf 專案（需自備 kaiu.ttf）](output/overleaf/114225015_MRT_Lossy_Overleaf.zip) · [補回與等效檢定](results/stream_forecast/)
+
 [119 站互動地圖](https://shu-ming0808.github.io/Statistical-Practice-final/stations/daily/) · [20 頁簡報（含 Holm 定理）](output/pdf/114225015_MRT_Beamer.pdf) · [逐頁講稿（7 張 A4，無縮圖）](output/pdf/114225015_MRT_20頁講稿_純文字.pdf) · [完整 Beamer 原稿](report/daily/beamer.tex) · [Overleaf 原始檔（需自備 kaiu.ttf）](output/overleaf/114225015_MRT_Beamer_Source.zip) · [分析結果](results/daily/) · [分批版本](#課堂版分批紀錄)
 
 [A4 研究報告](output/pdf/114225015_MRT_A4.pdf) · [XeLaTeX 原稿](report/daily/main.tex) · [七項配對檢定](results/benchmark/) · [簡報插圖與頁碼](report/daily/README.txt)
@@ -33,6 +35,9 @@ flowchart LR
     A["逐時起迄站人次"] --> B["模擬逐筆進站"]
     B --> C["滑動視窗與熱門站對"]
     C --> D["比較容量與計數誤差"]
+    C --> L["按起站補回清表扣減量"]
+    L --> M["固定模型 C 檢查預測是否等效"]
+    H --> M
     A --> E["各站逐時人流"]
     E --> F["找出先後偏高的站對"]
     E --> G["本站、全網與鄰站變化"]
@@ -53,7 +58,7 @@ $$
 
 $t_h$ 是該小時的起點。以第一筆為例，17:00 加上 126,228 毫秒，得到 17:02:06.228。程式用固定值 114225015 和日期設定亂數種子，能重建相同的回放。
 
-全季 **197,539,933 筆模擬旅次**加回 25,008,960 個原始 OD 時段後，逐格人次全數吻合。這項檢查只保證總量一致。原始資料無法還原分鐘內的尖峰或旅客刷卡順序，因此後續序列挖掘和人次預測都用實際逐時資料。
+全季 **197,539,933 筆模擬旅次**加回 25,008,960 個原始 OD 時段後，逐格人次全數吻合。這項檢查只保證總量一致。原始資料無法還原分鐘內的尖峰或旅客刷卡順序，因此序列挖掘和原始模型比較採用實際逐時資料。另以模擬旅次重建逐時輸入，固定模型 C，所有版本均以實際人次評分。
 
 [模擬程式](extension/daily_ticks.py) · [北門到西門的 92 筆範例](results/daily/example_92.csv) · [每日筆數](results/daily/ticks_by_day.csv) · [逐格核對](results/daily/roundtrip.csv)
 
@@ -78,6 +83,14 @@ $t_h$ 是該小時的起點。以第一筆為例，17:00 加上 126,228 毫秒�
 | 每 2,000 筆清理 | 1,916 | 72 / 72 | 4 |
 
 清理得更頻繁可以再省空間，代價是多報四組。這裡的「站對」是一趟旅次的進站與出站。下一節的「站對」則是兩個先後出現人潮的進站站點。[逐筆回放](extension/daily_replay.py) · [視窗與計數實作](src/stream.py) · [完整結果](results/daily/stream.json)
+
+### 用站對表重建輸入，還能估準嗎？
+
+每 5,000 筆清理一次，11 月 30 日的站對尖峰數少了 69.46%。只替換當日輸入，每站每小時的 MAE 增加 635.85 人次。連續回放 91 天，平均每日尖峰站對數降幅為 70.33%，直接使用剩餘數量使 MAE 從 59.13 增至 670.09。這個降幅只衡量站對表的非零鍵數。
+
+每次清表時，按起站記住扣掉的人次。將整點站對總數的差加上該小時的扣減量，可精確還原進站量。若改用 12 位元記錄扣減量，MAE 僅多 0.0006 人次，校正後差異檢定 p = 0.82806。以 ±1 人次為示範界線，通過等效檢定（校正 p = 0.00004）。這項結果只適用於平均誤差，個別預測仍可能有落差。
+
+[91 天回測與重跑方法](results/stream_forecast/) · [按起站補回](extension/repair_counts.py) · [配對檢定](extension/repair_forecast.py) · [市政府站比較圖](report/daily/picture/mrt-stream-city.pdf)
 
 ## 跨站序列探勘
 
@@ -249,7 +262,7 @@ Pop-Location
 
 ### 課堂版分批紀錄
 
-下列連結保留 18 頁簡報的歷程。新版 20 頁簡報與純文字講稿請使用頁首連結。
+下列連結保留 18 頁簡報的歷程。新版 21 頁簡報與純文字講稿請使用頁首連結。
 
 | 完成項目 | Git 版本 |
 |---|---|
