@@ -809,16 +809,16 @@ C $-$ E
 % 17 Step 6：Forecast equivalence
 %================================================
 
-\begin{frame}{Step 6　補回人次後，預測還差多少？}
+\begin{frame}{Step 6　補回後，準度和資源用量怎麼變？}
 
 \small
 
-固定模型 C，連續回測 91 天。用真實的下一小時人次評分。
+\textbf{119 站回測 91 天}　固定模型 C，兩種位元設定做 Holm 校正。
 
 \begin{center}
 \begin{tabular}{lrrr}
 \toprule
-輸入方式 & MAE & 比原始多錯 & 差異檢定 $p$ \\
+輸入方式 & MAE & 比原始多錯 & Holm $p$ \\
 \midrule
 原始逐時人次 & 59.1317 & --- & --- \\
 只用剩餘站對 & 670.0873 & 610.9556 & --- \\
@@ -830,19 +830,66 @@ C $-$ E
 \end{tabular}
 \end{center}
 
-\textbf{沒有顯著差異，是否就夠接近？}
+\textbf{11 月 30 日回放 230 萬筆}　暖機後，單看計數階段。
 
-\begin{itemize}
-    \item 8、12 位元各與原始輸入比較，兩項另做 Holm 校正。
-    \item 以 MAE 相差不到 1 人次作為示範性的等效標準。
-    \item 12 位元的差值有 90\% 信賴區間 $[-0.0039,\,0.0050]$，\\
-    通過等效檢定（TOST，校正後 $p=0.00004$）。
-\end{itemize}
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+站對表 & 峰值配置量（KiB）& 耗時（秒）\\
+\midrule
+精確字典 & 1,163.0 & 0.159\\
+\rowcolor{dbblue!10}
+字典清表 $+$ 12 位元補回 & 605.1 & 0.302\\
+精確固定陣列 & 57.2 & 0.126\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+較精確字典少配置 \textbf{48.0\%}，耗時為 \textbf{1.90 倍}。\\
+含啟動的整個程序峰值記憶體反而增加 \textbf{5.6\%}。
 
 \end{frame}
 
 %================================================
-% 18 Step 6：Prediction Example
+% 18 Step 6：TOST
+%================================================
+
+\begin{frame}{Step 6　TOST 怎麼判斷兩種預測夠接近？}
+\small
+
+\textbf{差異檢定}問有沒有差。12 位元版的 $p=0.828$，證據不足。\\[.45em]
+\textbf{等效檢定}問差距是否小到可以接受。這裡試用 $\pm1$ 人次。
+
+\[
+\Delta=\mathrm{MAE}_{\text{補回}}-\mathrm{MAE}_{\text{原始}}
+\]
+
+\textbf{兩個單側檢定（TOST）都通過，才判定等效。}
+
+\[
+\begin{array}{lll}
+H_{01}:\Delta\leq-1 &\quad\text{對}\quad& H_{11}:\Delta>-1\\
+H_{02}:\Delta\geq 1 &\quad\text{對}\quad& H_{12}:\Delta<1
+\end{array}
+\]
+
+\begin{center}
+\begin{tabular}{lrrc}
+\toprule
+補回方式 & 差值的 90\% 信賴區間 & Holm $p$ & 等效 \\
+\midrule
+8 位元  & $[1.049,\ 1.240]$ & 0.99418 & 未通過 \\
+\rowcolor{dbblue!10}
+12 位元 & $[-0.0039,\ 0.0050]$ & 0.00004 & 通過 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{12 位元版的整段區間落在 $(-1,1)$ 內。等效指全站平均誤差。}
+\end{frame}
+
+%================================================
+% 19 Step 6：Prediction Example
 %================================================
 
 \begin{frame}{Step 6　市政府站下午六點的預測}
@@ -864,7 +911,7 @@ C $-$ E
 \end{frame}
 
 %================================================
-% 19 Step 7：Spatial Autocorrelation
+% 20 Step 7：Spatial Autocorrelation
 %================================================
 
 \begin{frame}{Step 7　預測偏差也會在空間上群聚嗎？}
@@ -886,34 +933,6 @@ C $-$ E
 \end{frame}
 
 %================================================
-% 20 Case Study：Fireworks
-%================================================
-
-\begin{frame}{活動案例　大稻埕煙火周邊四站}
-
-\small
-
-\textbf{
-六場煙火中，周邊四站分別在幾點出現人潮？
-}
-
-\pic{fireworks}
-
-\begin{itemize}
-
-    \item 20 時，北門與大橋頭在六場活動中都偏高。
-
-    \item 雙連在 20 時有兩場偏高，
-    到了 21 時六場都偏高。
-
-    \item 民權西路在 21 時僅兩場偏高，
-    四站的人潮變化並不同步。
-
-\end{itemize}
-
-\end{frame}
-
-%================================================
 % 21 Conclusion
 %================================================
 
@@ -922,9 +941,9 @@ C $-$ E
 \textbf{怎麼保留預測需要的人次？}
 
 \begin{itemize}
-    \item 每 5,000 筆清表一次，整季每日尖峰站對數平均減少 70.33\%。
-    \item 精確補回扣減量，205,870 筆預測全部相同。\\
-    用 12 位元記錄，平均每站每小時多錯 0.0006 人次。
+    \item 每日尖峰站對數平均減少 70.33\%，整體記憶體仍要實測。
+    \item 12 位元補回通過等效檢定。北捷站數固定，精確陣列更省。\\
+    如果只預測進站人次，直接為 119 站計數即可。
 \end{itemize}
 
 \medskip
@@ -945,6 +964,34 @@ C $-$ E
     \item 順序能挑出值得留意的時段，尚未證實能讓 C 估得更準。
 \end{itemize}
 
+\end{frame}
+
+%================================================
+% 22 References
+%================================================
+
+\begin{frame}{參考文獻（References）}
+\small
+\textbf{資料與課程}
+\begin{itemize}
+\item 臺北捷運公司。
+\href{https://data.taipei/dataset/detail?id=63f31c7e-7fc3-418b-bd82-b95158755b4d}{各站分時進出量統計}、\href{https://data.gov.tw/dataset/128428}{車站出入口座標}。
+\item 進階資料採礦講義 081--083。串流、時間序列與序列探勘。
+\end{itemize}
+\medskip
+\textbf{資料採礦與預測}
+\begin{itemize}
+\item \href{https://www.sciencedirect.com/science/article/pii/B978155860869650038X}{Manku \& Motwani (2002). Approximate Frequency Counts over Data Streams. \emph{VLDB}.}
+\item \href{https://www.cs.sfu.ca/~jpei/publications/span.pdf}{Pei et al. (2001). PrefixSpan: Mining Sequential Patterns Efficiently by Prefix-Projected Pattern Growth. \emph{ICDE}.}
+\item \href{https://arxiv.org/abs/1603.02754}{Chen \& Guestrin (2016). XGBoost: A Scalable Tree Boosting System. \emph{KDD}.}
+\end{itemize}
+\medskip
+\textbf{統計檢定}
+\begin{itemize}
+\item \href{https://doi.org/10.1093/biomet/37.1-2.17}{Moran (1950). Notes on Continuous Stochastic Phenomena.}
+\item \href{https://www.jstor.org/stable/4615733}{Holm (1979). A Simple Sequentially Rejective Multiple Test Procedure.}
+\item \href{https://doi.org/10.1177/1948550617697177}{Lakens (2017). Equivalence Tests: A Practical Primer for $t$ Tests, Correlations, and Meta-Analyses.}
+\end{itemize}
 \end{frame}
 
 %================================================

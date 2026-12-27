@@ -4,7 +4,7 @@
 
 *點圖開啟回放。2026 年 11 月 30 日，市政府站在 17–18 時有 6,276 人次進站。模型 C 預測下一小時有 10,241 人次，實際為 10,272 人次，少估 31 人次。*
 
-**串流與預測整合版**　[21 頁簡報](output/pdf/114225015_MRT_Lossy_Beamer.pdf) · [逐頁講稿（7 張 A4）](output/pdf/114225015_MRT_Lossy_講稿.pdf) · [Beamer 原稿](report/daily/stream_beamer.tex) · [Overleaf 專案（需自備 kaiu.ttf）](output/overleaf/114225015_MRT_Lossy_Overleaf.zip) · [補回與等效檢定](results/stream_forecast/)
+**串流與預測整合版**　[22 頁簡報](output/pdf/114225015_MRT_Lossy_Beamer.pdf) · [逐頁講稿（7 張 A4）](output/pdf/114225015_MRT_Lossy_講稿.pdf) · [Beamer 原稿](report/daily/stream_beamer.tex) · [Overleaf 專案（需自備 kaiu.ttf）](output/overleaf/114225015_MRT_Lossy_Overleaf.zip) · [補回與等效檢定](results/stream_forecast/)
 
 [119 站互動地圖](https://shu-ming0808.github.io/Statistical-Practice-final/stations/daily/) · [20 頁簡報（含 Holm 定理）](output/pdf/114225015_MRT_Beamer.pdf) · [逐頁講稿（7 張 A4，無縮圖）](output/pdf/114225015_MRT_20頁講稿_純文字.pdf) · [完整 Beamer 原稿](report/daily/beamer.tex) · [Overleaf 原始檔（需自備 kaiu.ttf）](output/overleaf/114225015_MRT_Beamer_Source.zip) · [分析結果](results/daily/) · [分批版本](#課堂版分批紀錄)
 
@@ -89,6 +89,8 @@ $t_h$ 是該小時的起點。以第一筆為例，17:00 加上 126,228 毫秒�
 每 5,000 筆清理一次，11 月 30 日的站對尖峰數少了 69.46%。只替換當日輸入，每站每小時的 MAE 增加 635.85 人次。連續回放 91 天，平均每日尖峰站對數降幅為 70.33%，直接使用剩餘數量使 MAE 從 59.13 增至 670.09。這個降幅只衡量站對表的非零鍵數。
 
 每次清表時，按起站記住扣掉的人次。將整點站對總數的差加上該小時的扣減量，可精確還原進站量。若改用 12 位元記錄扣減量，MAE 僅多 0.0006 人次，校正後差異檢定 p = 0.82806。以 ±1 人次為示範界線，通過等效檢定（校正 p = 0.00004）。這項結果只適用於平均誤差，個別預測仍可能有落差。
+
+[資源實測](results/stream_forecast/budget.md)　11 月 30 日回放中，12 位元補回比精確字典少用約 48% 的暖機後計數峰值配置量，耗時為 1.90 倍。整個程序的尖峰工作集增加 5.6%。固定大小的精確陣列更省。
 
 [91 天回測與重跑方法](results/stream_forecast/) · [按起站補回](extension/repair_counts.py) · [配對檢定](extension/repair_forecast.py) · [市政府站比較圖](report/daily/picture/mrt-stream-city.pdf)
 
@@ -262,7 +264,7 @@ Pop-Location
 
 ### 課堂版分批紀錄
 
-下列連結保留 18 頁簡報的歷程。新版 21 頁簡報與純文字講稿請使用頁首連結。
+下列連結保留 18 頁簡報的歷程。新版 22 頁簡報與純文字講稿請使用頁首連結。
 
 | 完成項目 | Git 版本 |
 |---|---|
