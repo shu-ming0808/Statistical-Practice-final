@@ -81,6 +81,9 @@ def forecast():
     demo['main_one_day'] = switched.loc[DAY]
     demo['actual'] = labels.loc[DAY]
     np.testing.assert_array_equal(switched.loc[:'2026-11-29'], predictions[EXACT].loc[:'2026-11-29'])
+    city = demo.xs('市政府', level='site')[['actual', EXACT, 'main_one_day', MAIN, CONTROL]]
+    assert len(city) == 19 and city.at[18, 'actual'] == 10272
+    save(city.reset_index(), 'city_hourly')
     save(demo.loc[(18,'市政府'), :].rename('count').rename_axis('method').reset_index(), 'city_hall')
     save(pd.DataFrame({'method':demo.columns[:-1], 'n':len(demo),
                        'mae':demo.drop(columns='actual').sub(demo.actual,axis=0).abs().mean().to_numpy()}), 'nov30')

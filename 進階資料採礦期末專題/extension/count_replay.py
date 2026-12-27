@@ -19,7 +19,7 @@ MAIN = 'daily5000'
 KEYS = ['service_date', 'source_hour', 'station']
 
 
-def summarize(keys, ends, width, size, reset=False):
+def summarize(keys, ends, width, size, reset=False, on_prune=None):
     """Return each hour-end counter snapshot, peak nonzero keys, and pruning count."""
     counter = np.zeros(size, dtype=np.int32)
     snapshots = np.empty((len(ends), size), dtype=counter.dtype)
@@ -34,6 +34,8 @@ def summarize(keys, ends, width, size, reset=False):
             counter += np.bincount(keys[start:stop], minlength=size).astype('int32')
             peak = max(peak, np.count_nonzero(counter))
             if stop == boundary:
+                if on_prune is not None:
+                    on_prune(h, counter)
                 np.maximum(counter - 1, 0, out=counter)
                 boundary += width
                 prunes += 1
@@ -84,9 +86,7 @@ def replay_day(keys, hours, origin_id, destinations, nsites):
     return scenarios, stats
 
 
-def main():
-    CACHE.mkdir(exist_ok=True, parents=True)
-    OUT.mkdir(exist_ok=True, parents=True)
+def tick_days():
     with duckdb.connect(config={'threads': 3, 'memory_limit': '1250MB'}) as db:
         reference = db.sql(f"""select service_date, source_hour, station, origin_count
             from {sql_path(TMP/'daily_counts.parquet')} where service_date >= '2026-09-01'
@@ -104,7 +104,6 @@ def main():
         destinations = len(maps['destination_station'])
         assert (len(origin_id), destinations) == (120, 109)
         manifest = pd.read_csv(ROOT/'results/daily/ticks_by_day.csv').set_index('service_date')
-        frames, summaries = [], []
         for day, group in reference.groupby('service_date', sort=True):
             date = day.strftime('%Y-%m-%d')
             path = STORE / (date + '.parquet')
@@ -122,37 +121,45 @@ def main():
             assert len(ids) == manifest.at[date, 'synthetic_ticks']
             assert np.array_equal(ids, np.arange(1, len(ids)+1, dtype='int32'))
             assert (hours[:-1] <= hours[1:]).all() and 0 <= hours[0] <= hours[-1] < 24
-            streams, counts = replay_day(records['od'], hours, origin_id, destinations, len(stations))
-            obs = group.copy()
-            s = pd.Index(stations).get_indexer(obs.station)
-            h = obs.source_hour.to_numpy()
-            assert len(obs) == len(stations)*manifest.at[date, 'source_hours']
-            for method, cube in streams.items():
-                obs[method] = cube[h, s]
-            np.testing.assert_array_equal(obs.counter119, obs.origin_count)
-            assert obs.origin_count.sum() == len(ids)
-            frames.append(obs)
-            summaries.extend(dict(service_date=date, **m) for m in counts)
-            if len(frames) % 10 == 0 or date == DAY:
-                print('Verified', len(frames), date, 'daily5000 keys', counts[1]['peak_keys'], flush=True)
-        daily = pd.DataFrame(summaries)
-        all_counts = pd.concat(frames, ignore_index=True)
-        assert len(frames) == 91 and all_counts.origin_count.sum() == 197539933
-        assert not all_counts.duplicated(KEYS).any()
-        demo = daily[daily.service_date.eq(DAY)].set_index('method')
-        original = json.loads((ROOT/'results/daily/stream.json').read_text())['frequency']
-        for entry in original:
-            width = entry['bucket']
-            if width:
-                for k in ['peak_keys','final_keys','true_hot','extra']:
-                    assert demo.at[f'daily{width}',k] == entry[k], (width, k)
-            else:
-                assert demo.at[MAIN,'days_peak_exact'] == entry['peak_keys']
+            assert len(group) == len(stations) * manifest.at[date, 'source_hours']
+            yield date, group.copy(), records['od'], hours, origin_id, destinations, stations
+
+
+def main():
+    CACHE.mkdir(exist_ok=True, parents=True)
+    OUT.mkdir(exist_ok=True, parents=True)
+    frames, summaries = [], []
+    for date, obs, od, hours, origin_id, destinations, stations in tick_days():
+        streams, counts = replay_day(od, hours, origin_id, destinations, len(stations))
+        s = pd.Index(stations).get_indexer(obs.station)
+        h = obs.source_hour.to_numpy()
+        for method, cube in streams.items():
+            obs[method] = cube[h, s]
+        np.testing.assert_array_equal(obs.counter119, obs.origin_count)
+        assert obs.origin_count.sum() == len(od)
+        frames.append(obs)
+        summaries.extend(dict(service_date=date, **m) for m in counts)
+        if len(frames) % 10 == 0 or date == DAY:
+            print('Verified', len(frames), date, 'daily5000 keys', counts[1]['peak_keys'], flush=True)
+    daily = pd.DataFrame(summaries)
+    all_counts = pd.concat(frames, ignore_index=True)
+    assert len(frames) == 91 and all_counts.origin_count.sum() == 197539933
+    assert not all_counts.duplicated(KEYS).any()
+    demo = daily[daily.service_date.eq(DAY)].set_index('method')
+    original = json.loads((ROOT/'results/daily/stream.json').read_text())['frequency']
+    for entry in original:
+        width = entry['bucket']
+        if width:
+            for k in ['peak_keys','final_keys','true_hot','extra']:
+                assert demo.at[f'daily{width}',k] == entry[k], (width, k)
+        else:
+            assert demo.at[MAIN,'days_peak_exact'] == entry['peak_keys']
+    with duckdb.connect() as db:
         db.register('hourly', all_counts)
         db.execute(f"copy hourly to {sql_path(CACHE/'hourly.parquet')} (format parquet, compression zstd)")
-        daily.to_csv(OUT/'counter_audit.csv', index=False, lineterminator='\n', float_format='%.0f')
-        print(daily.groupby('method').agg({'peak_keys':'mean', 'days_peak_exact':'mean',
-                'negative_station_hours':'sum','retained':'sum'}).to_string(), flush=True)
+    daily.to_csv(OUT/'counter_audit.csv', index=False, lineterminator='\n', float_format='%.0f')
+    print(daily.groupby('method').agg({'peak_keys':'mean', 'days_peak_exact':'mean',
+            'negative_station_hours':'sum','retained':'sum'}).to_string(), flush=True)
 
 
 if __name__ == '__main__':
