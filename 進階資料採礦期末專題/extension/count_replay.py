@@ -86,7 +86,7 @@ def replay_day(keys, hours, origin_id, destinations, nsites):
     return scenarios, stats
 
 
-def tick_days():
+def tick_days(only=None):
     with duckdb.connect(config={'threads': 3, 'memory_limit': '1250MB'}) as db:
         reference = db.sql(f"""select service_date, source_hour, station, origin_count
             from {sql_path(TMP/'daily_counts.parquet')} where service_date >= '2026-09-01'
@@ -106,6 +106,8 @@ def tick_days():
         manifest = pd.read_csv(ROOT/'results/daily/ticks_by_day.csv').set_index('service_date')
         for day, group in reference.groupby('service_date', sort=True):
             date = day.strftime('%Y-%m-%d')
+            if only is not None and date != only:
+                continue
             path = STORE / (date + '.parquet')
             if not path.exists():
                 raise FileNotFoundError(f'{path} missing. Run daily_ticks.py --all first.')
